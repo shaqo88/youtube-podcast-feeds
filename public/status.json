@@ -1,8 +1,35 @@
 {
-  "generated_at": "2026-12-03T00:00:00Z",
+  "generated_at": "2026-12-04T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7367,
+  "episode_count": 7368,
   "shows": [
+    {
+      "slug": "rav-yval-byytsh-hfvdkast",
+      "enabled": true,
+      "title": "הרב יואל בייטש - הפודקאסט",
+      "author": "הרב יואל בייטש",
+      "feed_url": "https://feeds.captivate.fm/ryoelbaitch/",
+      "website_url": "https://ryoelbaitch.captivate.fm",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%A8%D7%91-%D7%99%D7%95%D7%90%D7%9C-%D7%91%D7%99%D7%99%D7%98%D7%A9-%D7%94%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98/id1641674067?uo=4"
+      },
+      "episode_count": 238,
+      "latest_episode": {
+        "title": "כתונת הפסים, שנאת האחים, והסוד שגילה רבי מאיר בעל הנס • הרב יואל בייטש | פרשת וישב וחנוכה",
+        "published": "20261204",
+        "url": "https://episodes.captivate.fm/episode/874e6faf-535a-47d5-8d8b-6d8da86894d0.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.captivate.fm/ryoelbaitch/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
     {
       "slug": "frsht-hshbva-nfsh-vfrktykh",
       "enabled": true,
@@ -127,7 +154,7 @@
       },
       "episode_count": 147,
       "latest_episode": {
-        "title": "Persönlicher Meetingraum von ישראל יעקובוב",
+        "title": "הרה\"ג הרב וועכטר שליט\"א כ\"ג כסלו תשפ\"ז - ליקוטי שיחות ט\"ו פרשת וישב - חנוכה חלק ג'",
         "published": "20261203",
         "url": "https://pub-b400aa4c88824b35b3f15c2b1559fb97.r2.dev/wechter/buWn28Logg0-0533603a5511cd66.mp3"
       },
@@ -379,33 +406,6 @@
           "start_date": "2026-01-01",
           "delivery_mode": "",
           "scan_limit_per_tab": 300,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "rav-yval-byytsh-hfvdkast",
-      "enabled": true,
-      "title": "הרב יואל בייטש - הפודקאסט",
-      "author": "הרב יואל בייטש",
-      "feed_url": "https://feeds.captivate.fm/ryoelbaitch/",
-      "website_url": "https://ryoelbaitch.captivate.fm",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%A8%D7%91-%D7%99%D7%95%D7%90%D7%9C-%D7%91%D7%99%D7%99%D7%98%D7%A9-%D7%94%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98/id1641674067?uo=4"
-      },
-      "episode_count": 237,
-      "latest_episode": {
-        "title": "הדיאלוג המלא בין רבקה לשֵׁם בן נוח נחשף! והוא גדוש סודות נפלאים • הרב יואל בייטש | פרשת תולדות",
-        "published": "20261112",
-        "url": "https://episodes.captivate.fm/episode/d9edac82-6353-4b3f-aa61-bd04ca7c0001.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.captivate.fm/ryoelbaitch/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
           "max_episodes_per_run": null
         }
       ]
