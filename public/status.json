@@ -1,8 +1,35 @@
 {
-  "generated_at": "2026-12-04T00:00:00Z",
+  "generated_at": "2026-12-05T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7370,
+  "episode_count": 7371,
   "shows": [
+    {
+      "slug": "shyavry-rav-nchmnsvn",
+      "enabled": true,
+      "title": "שיעורי הרב נחמנסון",
+      "author": "הרב יהודה לייב נחמנסון",
+      "feed_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "website_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
+      },
+      "episode_count": 743,
+      "latest_episode": {
+        "title": "אישה שנסעה לרבי לחנוכה - היכן תדליק נר חנוכה?▪️הרב נחמנסון▪️***",
+        "published": "20261205",
+        "url": "https://media.transistor.fm/c27909e1/dc1d87d0.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
     {
       "slug": "hshychh-rav-menachem-dvbrvskyn",
       "enabled": true,
@@ -58,25 +85,25 @@
       ]
     },
     {
-      "slug": "shyavry-rav-nchmnsvn",
+      "slug": "shyavr-bayvn-abryt",
       "enabled": true,
-      "title": "שיעורי הרב נחמנסון",
-      "author": "הרב יהודה לייב נחמנסון",
-      "feed_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-      "website_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "title": "שיעור בעיון עברית",
+      "author": "Project Likkutei Sichos",
+      "feed_url": "https://feeds.captivate.fm/iyunhebrew/",
+      "website_url": "https://iyunhebrew.captivate.fm",
       "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8-%D7%91%D7%A2%D7%99%D7%95%D7%9F-%D7%A2%D7%91%D7%A8%D7%99%D7%AA/id1578330156?uo=4"
       },
-      "episode_count": 742,
+      "episode_count": 200,
       "latest_episode": {
-        "title": "למה אין \"מסכת חנוכה\"?▪️הרב נחמנסון▪️(בית כנסת חב\"ד כפר סבא)",
+        "title": "חנוכה - היום הכי עוצמתי - הרב שאול רייצס לקו\"ש חלק כה שיחת זאת חנוכה",
         "published": "20261204",
-        "url": "https://media.transistor.fm/8febdeeb/f8a50b19.mp3"
+        "url": "https://episodes.captivate.fm/episode/0400b7e1-3d9f-465f-9c46-ff17e6c79902.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
-          "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+          "identity": "https://feeds.captivate.fm/iyunhebrew/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -322,33 +349,6 @@
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/113df5958/podcast/rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "shyavr-bayvn-abryt",
-      "enabled": true,
-      "title": "שיעור בעיון עברית",
-      "author": "Project Likkutei Sichos",
-      "feed_url": "https://feeds.captivate.fm/iyunhebrew/",
-      "website_url": "https://iyunhebrew.captivate.fm",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8-%D7%91%D7%A2%D7%99%D7%95%D7%9F-%D7%A2%D7%91%D7%A8%D7%99%D7%AA/id1578330156?uo=4"
-      },
-      "episode_count": 200,
-      "latest_episode": {
-        "title": "מה ביקשתי?! קצת שלווה! - הרב שאול רייצס לקו\"ש חלק ל שיחה א לפרשת וישב",
-        "published": "20261126",
-        "url": "https://episodes.captivate.fm/episode/99525d51-cf30-4ce6-a286-e263eddc3688.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.captivate.fm/iyunhebrew/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
