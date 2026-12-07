@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T00:00:00Z",
+  "generated_at": "2026-12-07T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7374,
+  "episode_count": 7375,
   "shows": [
     {
       "slug": "shyavry-rav-nchmnsvn",
@@ -13,11 +13,11 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
       },
-      "episode_count": 744,
+      "episode_count": 745,
       "latest_episode": {
-        "title": "יש חשמל בבית – אז למה עדיין צריך \"שמש\" בחנוכייה?▪️הרב נחמנסון▪️***",
-        "published": "20261206",
-        "url": "https://media.transistor.fm/0138940d/b703b944.mp3"
+        "title": "הסוד לשינוי הגורל – איך דווקא הדאגה לאחר יכולה להביא לך ישועה?▪️קטע מהתועדות עם הרב נחמנסון▪️",
+        "published": "20261207",
+        "url": "https://media.transistor.fm/528c29f8/91feffff.mp3"
       },
       "sources": [
         {
@@ -44,7 +44,7 @@
       },
       "episode_count": 149,
       "latest_episode": {
-        "title": "Persönlicher Meetingraum von ישראל יעקובוב",
+        "title": "הרה\"ג הרב וועכטר שליט\"א כ\"ו כסלו תשפ\"ז - ליקוטי שיחות ט\"ו פרשת וישב חנוכה חלק ה'",
         "published": "20261206",
         "url": "https://pub-b400aa4c88824b35b3f15c2b1559fb97.r2.dev/wechter/FTJs49xmTno-a57fa904a5ea030d.mp3"
       },
