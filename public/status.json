@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-08T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7381,
+  "episode_count": 7385,
   "shows": [
     {
       "slug": "chsydvt-ltvrh-vmtzvvt-am-mshmavt",
@@ -23,6 +23,31 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.captivate.fm/rabbifarkash/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "rabbi-elimelech-biderman-hrh-tz-r-alymlch-bydrmn-shlyt-a",
+      "enabled": true,
+      "title": "Rabbi Elimelech Biderman הרה\"צ ר' אלימלך בידרמן שליט\"א",
+      "author": "הרה\"צ ר' אלימלך בידרמן שליט\"א",
+      "feed_url": "https://anchor.fm/s/d6ba26fc/podcast/rss",
+      "website_url": "https://anchor.fm/rabbi-elimelech",
+      "platforms": {},
+      "episode_count": 602,
+      "latest_episode": {
+        "title": "אידיש - פרשת וישב, הכנה לחנוכה כא' כסלו תשפ\"ז",
+        "published": "20261208",
+        "url": "https://anchor.fm/s/d6ba26fc/podcast/play/130965800/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-8%2F8eda6f65-a55d-7866-6163-503da63a6625.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/d6ba26fc/podcast/rss",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -96,11 +121,11 @@
         "spotify": "https://open.spotify.com/show/033DAQneeLSkx3LifrSfwU",
         "amazon": "https://music.amazon.com/podcasts/30d7c2ab-2903-4b46-9b1d-be75d2dfd281/שיעורי-הרב-וועכטר"
       },
-      "episode_count": 150,
+      "episode_count": 151,
       "latest_episode": {
-        "title": "הרה\"ג הרב וועכטר שליט\"א כ\"ז כסלו תשפ\"ז - ליקוטי שיחות חלק ט\"ו פרשת וישב חנוכה חלק ו'",
-        "published": "20261207",
-        "url": "https://pub-b400aa4c88824b35b3f15c2b1559fb97.r2.dev/wechter/nM0geQ0psmI-de277f6acdbe6c82.mp3"
+        "title": "Persönlicher Meetingraum von ישראל יעקובוב",
+        "published": "20261208",
+        "url": "https://pub-b400aa4c88824b35b3f15c2b1559fb97.r2.dev/wechter/FHisDN6dxGU-d2c9f48851e94555.mp3"
       },
       "sources": [
         {
@@ -301,31 +326,6 @@
           "delivery_mode": "",
           "scan_limit_per_tab": 300,
           "max_episodes_per_run": 15
-        }
-      ]
-    },
-    {
-      "slug": "rabbi-elimelech-biderman-hrh-tz-r-alymlch-bydrmn-shlyt-a",
-      "enabled": true,
-      "title": "Rabbi Elimelech Biderman הרה\"צ ר' אלימלך בידרמן שליט\"א",
-      "author": "הרה\"צ ר' אלימלך בידרמן שליט\"א",
-      "feed_url": "https://anchor.fm/s/d6ba26fc/podcast/rss",
-      "website_url": "https://anchor.fm/rabbi-elimelech",
-      "platforms": {},
-      "episode_count": 599,
-      "latest_episode": {
-        "title": "עברית - פרשת וישב, הכנה לחנוכה כ' כסלו תשפ\"ז",
-        "published": "20261202",
-        "url": "https://anchor.fm/s/d6ba26fc/podcast/play/130488298/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-2%2F7a5e1b6d-d0fb-b780-fbe0-67424ea7929e.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://anchor.fm/s/d6ba26fc/podcast/rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
         }
       ]
     },
