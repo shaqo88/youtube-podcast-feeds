@@ -1,8 +1,35 @@
 {
-  "generated_at": "2026-12-10T00:00:00Z",
+  "generated_at": "2026-12-11T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7392,
+  "episode_count": 7394,
   "shows": [
+    {
+      "slug": "dbr-mlchvt-rav-gynzbvrg",
+      "enabled": true,
+      "title": "דבר מלכות • הרב גינזבורג",
+      "author": "הרב חיים יוסף גינזבורג",
+      "feed_url": "https://anchor.fm/s/113df5958/podcast/rss",
+      "website_url": "https://dvar-malhut.simplecast.com",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%93%D7%91%D7%A8-%D7%9E%D7%9C%D7%9B%D7%95%D7%AA-%D7%94%D7%A8%D7%91-%D7%92%D7%99%D7%A0%D7%96%D7%91%D7%95%D7%A8%D7%92/id1758984518?uo=4"
+      },
+      "episode_count": 133,
+      "latest_episode": {
+        "title": "דבר מלכות פרשת מקץ | הרב חיים יוסף גינזבורג • תשפ״ז",
+        "published": "20261211",
+        "url": "https://anchor.fm/s/113df5958/podcast/play/131153397/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-11%2Ff4118922-fca2-a3ad-563a-7fef6bd1fc3f.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/113df5958/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
     {
       "slug": "shyavry-rav-nchmnsvn",
       "enabled": true,
@@ -13,11 +40,11 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
       },
-      "episode_count": 750,
+      "episode_count": 751,
       "latest_episode": {
-        "title": "למה אנשים מאמינים בה' – עד שזה מגיע לכסף? המסר העמוק של חנוכה▪️קטע מהתוועדות עם הרב נחמנסון▪️(נ\"צ)",
-        "published": "20261210",
-        "url": "https://media.transistor.fm/0ef37b8d/7d74aef9.mp3"
+        "title": "יוון עדיין כאן – הסודות האקטואליים של מגילת אנטיוכוס▪️הרב נחמנסון▪️(לוד)",
+        "published": "20261211",
+        "url": "https://media.transistor.fm/9f3e4271/94e3df68.mp3"
       },
       "sources": [
         {
@@ -214,33 +241,6 @@
         {
           "type": "existing_feed",
           "identity": "https://rss.buzzsprout.com/217776.rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "dbr-mlchvt-rav-gynzbvrg",
-      "enabled": true,
-      "title": "דבר מלכות • הרב גינזבורג",
-      "author": "הרב חיים יוסף גינזבורג",
-      "feed_url": "https://anchor.fm/s/113df5958/podcast/rss",
-      "website_url": "https://dvar-malhut.simplecast.com",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%93%D7%91%D7%A8-%D7%9E%D7%9C%D7%9B%D7%95%D7%AA-%D7%94%D7%A8%D7%91-%D7%92%D7%99%D7%A0%D7%96%D7%91%D7%95%D7%A8%D7%92/id1758984518?uo=4"
-      },
-      "episode_count": 132,
-      "latest_episode": {
-        "title": "דבר מלכות פרשת וישב | הרב חיים יוסף גינזבורג • תשפ״ז",
-        "published": "20261204",
-        "url": "https://anchor.fm/s/113df5958/podcast/play/130779240/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-6%2Fd283ab71-24e8-c459-6697-25184ca4af7f.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://anchor.fm/s/113df5958/podcast/rss",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
