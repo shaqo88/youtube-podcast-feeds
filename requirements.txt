@@ -1,9 +1,9 @@
-boto3==1.43.118
+boto3==1.44.18
 feedgen==1.0.0
-google-api-python-client==2.201.0
-google-auth==2.62.0
+google-api-python-client==2.203.0
+google-auth==2.63.3
 Pillow==12.3.0
-PyYAML==6.0.3
+PyYAML==6.0.4
 requests==2.34.2
 bgutil-ytdlp-pot-provider==2.0.2
 yt-dlp-getpot-wpc==1.1.2
