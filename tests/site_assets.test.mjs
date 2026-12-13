@@ -417,8 +417,8 @@ test("the redesign exposes Explore and direct Queue access", () => {
 test("catalog search is lazy, ranked, bounded, and privacy-safe", () => {
   for (const content of [app, source]) {
     assert.match(content, /function searchScore\(query, title, show, author\)/);
-    assert.match(content, /if \(query\.length < 2\)/);
-    assert.match(content, /episodeLimit = 20/);
+    assert.match(content, /const searchingEpisodes = query\.length >= 2/);
+    assert.match(content, /const pageSize = 20/);
     assert.match(content, /searchIndexPromise = fetch\(url\.href\)/);
     assert.match(content, /payload\?\.schema_version !== 1/);
   }
@@ -446,9 +446,10 @@ test("mini player expands into a swipeable modal sheet and restores focus", () =
   for (const content of [app, source]) {
     assert.match(content, /player\.setAttribute\("role", "dialog"\)/);
     assert.match(content, /player\.setAttribute\("aria-modal", "true"\)/);
-    assert.match(content, /playerExpandedTrigger\?\.isConnected\) playerExpandedTrigger\.focus/);
-    assert.match(content, /delta < -60/);
-    assert.match(content, /delta > 80/);
+    assert.match(content, /!player\.hidden && playerExpandedTrigger\?\.isConnected\) playerExpandedTrigger\.focus/);
+    assert.match(content, /element\.inert = expanded/);
+    assert.match(content, /deltaY < -60/);
+    assert.match(content, /deltaY > 80/);
     assert.match(content, /if \(player\?\.classList\.contains\("is-expanded"\)\) setPlayerExpanded\(false\)/);
   }
 });

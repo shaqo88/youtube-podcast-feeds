@@ -74,22 +74,29 @@ test("real-index rankings match the original algorithm for Hebrew input variants
 function fixture() {
   const handlers = {};
   const input = { value: "", addEventListener: (name, fn) => { handlers[name] = fn; } };
-  const status = { textContent: "" }, list = { markup: "" }, heading = { dataset: {} }, more = { addEventListener() {} };
+  const status = { textContent: "" }, list = { markup: "", innerHTML: "", closest: () => null }, heading = { dataset: {} }, more = { addEventListener() {} };
   const card = { dataset: { showSlug: "show", showTitle: "חסידות", showAuthor: "משה" } };
-  const page = { dataset: {}, isConnected: true, querySelector: selector => ({
+  const page = { dataset: {}, isConnected: true, classList: { add() {}, remove() {}, toggle() {} }, querySelector: selector => ({
     "[data-catalog-search]": input, "[data-search-status]": status,
-    "[data-search-podcast-catalog]": { querySelectorAll: () => [card], appendChild() {} },
+    "[data-search-podcast-catalog]": { closest: () => null, querySelectorAll: () => [card], appendChild() {} },
     "[data-search-episode-results]": list, "[data-search-episode-heading]": heading,
     "[data-search-more]": more,
   })[selector] };
-  let resolveIndex, rejectIndex, loads = 0, normalizations = 0;
+  let resolveIndex, rejectIndex, scheduledSearch, loads = 0, normalizations = 0;
+  const location = { href: "https://example.test/search/", search: "" };
   const pending = new Promise((resolve, reject) => { resolveIndex = resolve; rejectIndex = reject; });
   const context = {
     document: { querySelector: () => page, addEventListener() {} },
     listBindingsAbortController: null,
     loadLatestMetadata: async () => ({ shows: [{ latest: [{ id: "recent" }] }] }),
     loadSearchIndex: () => { loads++; return pending; },
-    window: { TorahPodListening: { recentEpisodes: items => items } },
+    URL, URLSearchParams, location, history: { replaceState(_, __, href) { location.href = href; } },
+    html: { lang: "he" },
+    window: {
+      TorahPodListening: { recentEpisodes: items => items },
+      setTimeout(fn) { scheduledSearch = fn; },
+      clearTimeout() { scheduledSearch = undefined; },
+    },
     t: key => key, replaceEpisodeList: (_, markup) => { list.markup = markup; },
     searchEpisodeMarkup: item => item.id,
     setupEpisodes() {}, updateVisibleEpisodeActions() {}, updateVisibleEpisodeProgress() {},
@@ -98,9 +105,19 @@ function fixture() {
   const normalize = context.normalizeSearchText;
   context.normalizeSearchText = value => { normalizations++; return normalize(value); };
   context.setupCatalogSearch();
-  return { context, page, input, status, list, more, resolveIndex, rejectIndex,
+  const advance = () => {
+    const task = scheduledSearch;
+    scheduledSearch = undefined;
+    return task?.();
+  };
+  return { context, page, input, status, list, more, resolveIndex, rejectIndex, advance,
     normalizations: () => normalizations, loads: () => loads,
-    type: query => { input.value = query; return handlers.input(); } };
+    type(query, runTimer = true) {
+      input.value = query;
+      handlers.input();
+      if (runTimer) return advance();
+    },
+  };
 }
 
 const episodes = [{ id: "match", title: "פרשת נח", show_slug: "show", published: "20261028" }];
@@ -121,8 +138,13 @@ test("warm inputs reuse prepared catalog text while retaining immediate input ha
 
 test("rapid edits use only the last query when the shared index resolves", async () => {
   const f = fixture();
-  const first = f.type("פרשת"), last = f.type("אין");
-  f.resolveIndex(episodes); await Promise.all([first, last]);
+  f.type("פרשת", false);
+  f.type("אין", false);
+  assert.equal(f.loads(), 0);
+  const last = f.advance();
+  f.resolveIndex(episodes);
+  await last;
+  assert.equal(f.loads(), 1);
   assert.equal(f.list.markup, "");
   assert.equal(f.status.textContent, "no_search_results");
 });
@@ -136,7 +158,7 @@ test("clearing and leaving ignore a pending search response", async () => {
   const g = fixture(); await new Promise(setImmediate);
   const leaving = g.type("פרשת"); g.page.isConnected = false;
   g.resolveIndex(episodes); await leaving;
-  assert.equal(g.list.markup, "recent");
+  assert.equal(g.list.markup, "");
 });
 
 test("index load failures remain visible and do not prepare broken data", async () => {

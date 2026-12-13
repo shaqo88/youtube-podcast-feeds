@@ -99,16 +99,23 @@ test("seek control follows media time and becomes usable when duration is known"
 
 test("search opens with recent episodes and loads the full index only for a query", async () => {
   const input = { value: "", addEventListener(_, handler) { this.onInput = handler; } };
-  const list = { innerHTML: "server-rendered episodes" };
+  const list = { innerHTML: "server-rendered episodes", closest: () => null };
+  const grid = { closest: () => null, querySelectorAll: () => [] };
+  const more = { addEventListener() {} };
+  const location = { href: "https://example.test/search/", search: "" };
+  let runSearch;
   const status = {};
   const heading = { dataset: {} };
-  const page = { dataset: {}, isConnected: true, querySelector: (selector) => ({
+  const page = { dataset: {}, isConnected: true, classList: { add() {}, remove() {}, toggle() {} }, querySelector: (selector) => ({
     "[data-catalog-search]": input, "[data-search-episode-results]": list,
     "[data-search-status]": status, "[data-search-episode-heading]": heading,
+    "[data-search-podcast-catalog]": grid, "[data-search-more]": more,
   })[selector] || null };
   let fullIndexLoads = 0;
   const context = { document: { querySelector: () => page, addEventListener: () => {} },
-    window: { TorahPodListening: { recentEpisodes } }, listBindingsAbortController: null,
+    URL, URLSearchParams, location, history: { replaceState(_, __, href) { location.href = href; } },
+    html: { lang: "en" }, listBindingsAbortController: null,
+    window: { TorahPodListening: { recentEpisodes }, setTimeout(fn) { runSearch = fn; }, clearTimeout() {} },
     normalizeSearchText: (value) => value.trim(), t: (key) => key,
     loadLatestMetadata: async () => ({ shows: [{ latest: [episode("recent", "a", "20261005")] }] }),
     loadSearchIndex: async () => { fullIndexLoads++; return [{ ...episode("match", "a", "20261005"), title: "Torah" }]; },
@@ -121,7 +128,9 @@ test("search opens with recent episodes and loads the full index only for a quer
   assert.equal(list.innerHTML, "recent");
   assert.equal(fullIndexLoads, 0);
   input.value = "Torah";
-  await input.onInput();
+  input.onInput();
+  assert.equal(fullIndexLoads, 0);
+  await runSearch();
   assert.equal(list.innerHTML, "match");
   assert.equal(fullIndexLoads, 1);
   input.value = "";
@@ -130,8 +139,8 @@ test("search opens with recent episodes and loads the full index only for a quer
   assert.equal(fullIndexLoads, 1);
   context.loadLatestMetadata = async () => { throw new Error("offline"); };
   await input.onInput();
-  assert.equal(list.innerHTML, "recent");
-  assert.equal(status.textContent, "episodes_failed");
+  assert.equal(list.innerHTML, "server-rendered episodes");
+  assert.equal(status.textContent, "");
 });
 
 test("fresh listeners start audibly and an explicit mute remains distinguishable from no preference", () => {

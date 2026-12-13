@@ -4,7 +4,8 @@
         <item name="android:forceDarkAllowed">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowActionBar">false</item>
-        <item name="android:windowBackground">#f7efdf</item>
+        <item name="android:windowBackground">#f7f8f5</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:colorAccent">#0f766e</item>
     </style>
     <style name="AppThemeDark" parent="@android:style/Theme.Material.NoActionBar">
