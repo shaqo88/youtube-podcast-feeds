@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -39,6 +40,7 @@ import android.widget.FrameLayout;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import org.json.JSONObject;
@@ -57,29 +59,26 @@ public class MainActivity extends Activity {
     private TextView refreshIndicator;
     private FrameLayout startupOverlay;
     private TextView startupMessage;
-    private TextView retryButton;
+    private TextView startupHeading;
+    private TextView startupVersion;
+    private Button retryButton;
+    private ProgressBar startupProgress;
+    private String retryUrl = START_URL;
+    private float pullStartX = 0f;
     private float pullStartY = 0f;
     private boolean pullTracking = false;
     private boolean pullReady = false;
     private boolean pullRefreshing = false;
     private boolean mainFrameLoadFailed = false;
-    private boolean mainFrameLoading = false;
     private boolean pageInteractive = false;
     private final Handler loadHandler = new Handler(Looper.getMainLooper());
     private final Runnable loadTimeout = () -> {
-        if (!mainFrameLoading) return;
-        // Do not mistake a slow cold WebView/page render for a failed request.
-        // Keep the launch screen until the page explicitly reports that its
-        // controls are ready; genuine main-document failures show Retry.
-        mainFrameLoading = false;
+        if (pageInteractive || mainFrameLoadFailed) return;
         finishPullRefresh();
-        if (!pageInteractive && startupMessage != null) {
-            startupMessage.setText(localizedText("עדיין טוען פודקאסטים...", "Still loading podcasts..."));
-        }
-        if (!pageInteractive && retryButton != null) {
-            retryButton.setText(localizedText("טעינה מחדש", "Reload"));
-            retryButton.setVisibility(View.VISIBLE);
-        }
+        showStartupRetry(localizedText(
+            "הטעינה נמשכת זמן רב מהרגיל. אפשר לנסות לטעון מחדש.",
+            "Torah Pod is taking longer to open. You can try reloading."
+        ));
     };
     private boolean nativeAudioReceiverRegistered = false;
     private final BroadcastReceiver nativeAudioReceiver = new BroadcastReceiver() {
@@ -156,8 +155,8 @@ public class MainActivity extends Activity {
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 authPageGeneration++;
                 mainFrameLoadFailed = false;
-                mainFrameLoading = true;
                 pageInteractive = false;
+                if (isTrustedPage(url)) retryUrl = url;
                 loadHandler.removeCallbacks(loadTimeout);
                 loadHandler.postDelayed(loadTimeout, PAGE_LOAD_TIMEOUT_MS);
                 showStartupIndicator();
@@ -169,11 +168,8 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 publishSystemTheme();
-                mainFrameLoading = false;
-                loadHandler.removeCallbacks(loadTimeout);
-                if (!mainFrameLoadFailed && pageInteractive) {
-                    hideStartupIndicator();
-                }
+                // Keep the readiness timeout active if the page script has not started.
+                if (!mainFrameLoadFailed && pageInteractive) hideStartupIndicator();
                 finishPullRefresh();
             }
 
@@ -239,24 +235,16 @@ public class MainActivity extends Activity {
         refreshIndicator = createRefreshIndicator();
         root.addView(refreshIndicator);
         startupOverlay = createStartupOverlay();
+        applyStartupColors();
         root.addView(startupOverlay);
         setContentView(root);
         root.requestApplyInsets();
         accountAuth = new NativeAccountAuth(this, this::publishAuthState);
         registerNativeAudioReceiver();
-        if (savedInstanceState == null) {
-            if (isNetworkAvailable()) {
-                webView.loadUrl(START_URL);
-            } else {
-                showLoadError();
-            }
-        } else {
-            webView.restoreState(savedInstanceState);
-            if (isNetworkAvailable()) {
-                hideStartupIndicator();
-            } else {
-                showLoadError();
-            }
+        if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
+            webView.loadUrl(START_URL);
+        } else if (isTrustedPage(webView.getUrl())) {
+            retryUrl = webView.getUrl();
         }
     }
 
@@ -264,22 +252,24 @@ public class MainActivity extends Activity {
         FrameLayout overlay = new FrameLayout(this);
         overlay.setClickable(true);
         overlay.setFocusable(true);
-        overlay.setBackgroundColor(Color.rgb(247, 239, 223));
         overlay.setVisibility(View.VISIBLE);
         overlay.setAlpha(1f);
-        overlay.setOnTouchListener((view, event) -> true);
         overlay.setLayoutParams(new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT,
             FrameLayout.LayoutParams.MATCH_PARENT
         ));
 
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(24), dp(42), dp(24), dp(24));
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        card.setPadding(dp(28), dp(24), dp(28), dp(24));
 
         TextView heading = new TextView(this);
         heading.setText("Torah Pod");
-        heading.setTextColor(Color.rgb(18, 40, 77));
+        startupHeading = heading;
         heading.setTextSize(26);
         heading.setTypeface(null, android.graphics.Typeface.BOLD);
         card.addView(heading, new LinearLayout.LayoutParams(
@@ -289,7 +279,7 @@ public class MainActivity extends Activity {
 
         TextView versionLabel = new TextView(this);
         versionLabel.setText(localizedText("גרסה ", "Version ") + installedVersionLabel());
-        versionLabel.setTextColor(Color.rgb(108, 96, 78));
+        startupVersion = versionLabel;
         versionLabel.setTextSize(13);
         versionLabel.setPadding(0, dp(4), 0, 0);
         card.addView(versionLabel, new LinearLayout.LayoutParams(
@@ -297,57 +287,40 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams.WRAP_CONTENT
         ));
 
-        ProgressBar loadingBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        loadingBar.setIndeterminate(true);
+        startupProgress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        startupProgress.setIndeterminate(true);
         LinearLayout.LayoutParams loadingBarParams = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, dp(4)
         );
         loadingBarParams.topMargin = dp(14);
-        card.addView(loadingBar, loadingBarParams);
+        card.addView(startupProgress, loadingBarParams);
 
         startupMessage = new TextView(this);
         startupMessage.setText(localizedText("טוען פודקאסטים...", "Loading podcasts..."));
-        startupMessage.setTextColor(Color.rgb(18, 40, 77));
         startupMessage.setTextSize(15);
         startupMessage.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        startupMessage.setPadding(0, dp(6), 0, dp(20));
+        startupMessage.setPadding(0, dp(12), 0, 0);
         card.addView(startupMessage, new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         ));
 
-        for (int row = 0; row < 2; row++) {
-            LinearLayout skeletonRow = new LinearLayout(this);
-            skeletonRow.setOrientation(LinearLayout.HORIZONTAL);
-            skeletonRow.addView(createLaunchSkeletonCard(), new LinearLayout.LayoutParams(
-                0, dp(150), 1f
-            ));
-            View gap = new View(this);
-            skeletonRow.addView(gap, new LinearLayout.LayoutParams(dp(14), 1));
-            skeletonRow.addView(createLaunchSkeletonCard(), new LinearLayout.LayoutParams(
-                0, dp(150), 1f
-            ));
-            LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                dp(150)
-            );
-            if (row > 0) rowParams.topMargin = dp(14);
-            card.addView(skeletonRow, rowParams);
-        }
-
         retryButton = new Button(this);
         retryButton.setText(localizedText("נסו שוב", "Try again"));
-        retryButton.setTextColor(Color.rgb(15, 118, 110));
-        retryButton.setTextSize(14);
-        retryButton.setGravity(Gravity.START);
+        retryButton.setAllCaps(false);
+        retryButton.setTextSize(15);
+        retryButton.setGravity(Gravity.CENTER);
         retryButton.setTypeface(null, android.graphics.Typeface.BOLD);
-        retryButton.setPadding(0, dp(16), 0, 0);
+        retryButton.setMinHeight(dp(48));
+        retryButton.setPadding(dp(16), 0, dp(16), 0);
         retryButton.setVisibility(View.GONE);
         retryButton.setOnClickListener(v -> {
             if (webView != null) {
+                webView.stopLoading();
                 mainFrameLoadFailed = false;
                 showStartupIndicator();
-                webView.loadUrl(START_URL);
+                if (retryUrl.equals(webView.getUrl())) webView.reload();
+                else webView.loadUrl(retryUrl);
             }
         });
         LinearLayout.LayoutParams retryParams = new LinearLayout.LayoutParams(
@@ -361,8 +334,10 @@ public class MainActivity extends Activity {
             FrameLayout.LayoutParams.MATCH_PARENT,
             FrameLayout.LayoutParams.MATCH_PARENT
         );
-        card.setLayoutParams(params);
-        overlay.addView(card);
+        scroll.addView(card, new ScrollView.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ));
+        overlay.addView(scroll, params);
         return overlay;
     }
 
@@ -383,52 +358,30 @@ public class MainActivity extends Activity {
         super.onConfigurationChanged(configuration);
         setTheme(isDeviceDark() ? R.style.AppThemeDark : R.style.AppTheme);
         publishSystemTheme();
+        applyStartupColors();
     }
 
-    private LinearLayout createLaunchSkeletonCard() {
-        LinearLayout skeleton = new LinearLayout(this);
-        skeleton.setOrientation(LinearLayout.VERTICAL);
-        skeleton.setPadding(dp(12), dp(12), dp(12), dp(12));
-        GradientDrawable background = new GradientDrawable();
-        background.setColor(Color.rgb(255, 250, 240));
-        background.setStroke(dp(1), Color.argb(46, 18, 40, 77));
-        background.setCornerRadius(dp(18));
-        skeleton.setBackground(background);
-
-        View cover = new View(this);
-        GradientDrawable coverBackground = new GradientDrawable();
-        coverBackground.setColor(Color.rgb(226, 232, 240));
-        coverBackground.setCornerRadius(dp(12));
-        cover.setBackground(coverBackground);
-        skeleton.addView(cover, new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(84)
-        ));
-
-        View titleLine = new View(this);
-        GradientDrawable titleBackground = new GradientDrawable();
-        titleBackground.setColor(Color.rgb(203, 213, 225));
-        titleBackground.setCornerRadius(dp(6));
-        titleLine.setBackground(titleBackground);
-        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(10)
-        );
-        titleParams.topMargin = dp(12);
-        skeleton.addView(titleLine, titleParams);
-
-        View subtitleLine = new View(this);
-        GradientDrawable subtitleBackground = new GradientDrawable();
-        subtitleBackground.setColor(Color.rgb(226, 232, 240));
-        subtitleBackground.setCornerRadius(dp(6));
-        subtitleLine.setBackground(subtitleBackground);
-        LinearLayout.LayoutParams subtitleParams = new LinearLayout.LayoutParams(dp(64), dp(8));
-        subtitleParams.topMargin = dp(8);
-        skeleton.addView(subtitleLine, subtitleParams);
-        return skeleton;
+    private void applyStartupColors() {
+        if (startupOverlay == null) return;
+        boolean dark = isDeviceDark();
+        int background = dark ? Color.rgb(23, 30, 28) : Color.rgb(247, 248, 245);
+        int text = dark ? Color.rgb(237, 242, 236) : Color.rgb(37, 51, 45);
+        int muted = dark ? Color.rgb(173, 188, 177) : Color.rgb(89, 103, 95);
+        int accent = dark ? Color.rgb(154, 199, 180) : Color.rgb(36, 104, 93);
+        startupOverlay.setBackgroundColor(background);
+        startupHeading.setTextColor(text);
+        startupMessage.setTextColor(text);
+        startupVersion.setTextColor(muted);
+        startupProgress.setIndeterminateTintList(ColorStateList.valueOf(accent));
+        retryButton.setTextColor(dark ? background : Color.WHITE);
+        retryButton.setBackgroundTintList(ColorStateList.valueOf(accent));
     }
 
     private void showStartupIndicator() {
         if (startupOverlay == null) return;
         startupOverlay.animate().cancel();
+        webView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        startupProgress.setVisibility(View.VISIBLE);
         if (startupMessage != null) {
             startupMessage.setText(localizedText("טוען פודקאסטים...", "Loading podcasts..."));
         }
@@ -442,17 +395,20 @@ public class MainActivity extends Activity {
 
     private void showLoadError() {
         mainFrameLoadFailed = true;
-        mainFrameLoading = false;
         loadHandler.removeCallbacks(loadTimeout);
         finishPullRefresh();
+        showStartupRetry(isNetworkAvailable()
+            ? localizedText("לא הצלחנו לפתוח את Torah Pod. נסו שוב.", "Torah Pod could not open. Try again.")
+            : localizedText("אין חיבור לאינטרנט. התחברו לרשת ונסו שוב.", "You’re offline. Connect to the internet and try again."));
+    }
+
+    private void showStartupRetry(String message) {
         if (startupOverlay == null) return;
         startupOverlay.animate().cancel();
-        if (startupMessage != null) {
-            startupMessage.setText(localizedText("לא הצלחנו להתחבר ל-Torah Pod. בדקו את החיבור ונסו שוב.", "Torah Pod could not connect. Check your connection and try again."));
-        }
-        if (retryButton != null) {
-            retryButton.setVisibility(View.VISIBLE);
-        }
+        webView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        startupProgress.setVisibility(View.INVISIBLE);
+        startupMessage.setText(message);
+        retryButton.setVisibility(View.VISIBLE);
         startupOverlay.setAlpha(1f);
         startupOverlay.setVisibility(View.VISIBLE);
     }
@@ -465,6 +421,7 @@ public class MainActivity extends Activity {
             .withEndAction(() -> {
                 if (startupOverlay != null) {
                     startupOverlay.setVisibility(View.GONE);
+                    if (webView != null) webView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
                 }
             })
             .start();
@@ -506,16 +463,22 @@ public class MainActivity extends Activity {
             if (webView == null) return false;
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
+                    pullStartX = event.getRawX();
                     pullStartY = event.getRawY();
-                    pullTracking = webView.getScrollY() == 0;
+                    pullTracking = pageInteractive && webView.getScrollY() == 0;
                     pullReady = false;
                     break;
                 case MotionEvent.ACTION_MOVE:
-                    handlePullMove(event.getRawY());
+                    handlePullMove(event.getRawX(), event.getRawY());
                     break;
                 case MotionEvent.ACTION_UP:
-                case MotionEvent.ACTION_CANCEL:
                     handlePullRelease();
+                    break;
+                case MotionEvent.ACTION_CANCEL:
+                case MotionEvent.ACTION_POINTER_DOWN:
+                    pullTracking = false;
+                    pullReady = false;
+                    hideRefreshIndicator();
                     break;
                 default:
                     break;
@@ -524,20 +487,17 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void handlePullMove(float currentY) {
-        if (pullRefreshing) return;
-        if (!pullTracking) {
-            if (webView.getScrollY() != 0) return;
-            pullStartY = currentY;
-            pullTracking = true;
-        }
-        if (webView.getScrollY() > 0) {
+    private void handlePullMove(float currentX, float currentY) {
+        if (pullRefreshing || !pullTracking) return;
+        float drag = currentY - pullStartY;
+        float horizontalDrag = Math.abs(currentX - pullStartX);
+        if (webView.getScrollY() > 0 || drag < -dp(8) || (horizontalDrag > dp(12) && horizontalDrag > drag)) {
+            pullTracking = false;
             hideRefreshIndicator();
             pullReady = false;
             return;
         }
 
-        float drag = currentY - pullStartY;
         if (drag <= dp(8)) {
             hideRefreshIndicator();
             pullReady = false;
@@ -797,7 +757,6 @@ public class MainActivity extends Activity {
                 startPlaybackService(intent);
             } else if ("ready".equals(command)) {
                 pageInteractive = true;
-                mainFrameLoading = false;
                 loadHandler.removeCallbacks(loadTimeout);
                 hideStartupIndicator();
             } else return false;

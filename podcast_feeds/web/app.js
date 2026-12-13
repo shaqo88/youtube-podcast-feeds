@@ -1582,12 +1582,21 @@
   }
 
   function setPlayerExpanded(expanded) {
-    if (!player) return;
-    if (expanded) playerExpandedTrigger = document.activeElement;
+    if (!player || player.classList.contains("is-expanded") === expanded) return;
+    const titleButton = player.querySelector("[data-player-open]");
+    if (expanded) {
+      playerExpandedTrigger = player.contains(document.activeElement) ? document.activeElement : titleButton || playerDetails;
+    }
     player.classList.toggle("is-expanded", expanded);
     document.body.classList.toggle("has-expanded-player", expanded);
-    playerDetails?.setAttribute("aria-expanded", String(expanded));
-    document.querySelector("[data-player-open]")?.setAttribute("aria-expanded", String(expanded));
+    document.querySelectorAll(".skip-link, .site-header, main, .footer, .app-bottom-nav").forEach((element) => {
+      element.inert = expanded;
+    });
+    for (const trigger of [playerDetails, titleButton]) {
+      if (!trigger) continue;
+      trigger.setAttribute("aria-expanded", String(expanded));
+      trigger.disabled = expanded;
+    }
     if (expanded) {
       player.setAttribute("role", "dialog");
       player.setAttribute("aria-modal", "true");
@@ -1597,7 +1606,8 @@
       player.removeAttribute("role");
       player.removeAttribute("aria-modal");
       player.setAttribute("aria-label", t("audio_player"));
-      if (playerExpandedTrigger?.isConnected) playerExpandedTrigger.focus();
+      if (!player.hidden && playerExpandedTrigger?.isConnected) playerExpandedTrigger.focus({ preventScroll: true });
+      else document.querySelector("main")?.focus({ preventScroll: true });
       playerExpandedTrigger = null;
     }
   }
@@ -2677,16 +2687,23 @@
     player?.addEventListener("click", (event) => {
       if (!player.classList.contains("is-expanded") && !event.target.closest("button, a, input, select")) setPlayerExpanded(true);
     });
-    let playerTouchStartY = 0;
+    let playerTouchStart = null;
     player?.addEventListener("touchstart", (event) => {
-      playerTouchStartY = event.touches[0]?.clientY || 0;
+      const expanded = player.classList.contains("is-expanded");
+      const canSwipe = expanded ? event.target.closest(".player-topbar") : !event.target.closest("input, [data-player-toggle], [data-player-skip], [data-player-mute]");
+      playerTouchStart = canSwipe && event.touches.length === 1 ? event.touches[0] : null;
     }, { passive: true });
     player?.addEventListener("touchend", (event) => {
-      const endY = event.changedTouches[0]?.clientY || playerTouchStartY;
-      const delta = endY - playerTouchStartY;
-      if (!player.classList.contains("is-expanded") && delta < -60) setPlayerExpanded(true);
-      if (player.classList.contains("is-expanded") && delta > 80) setPlayerExpanded(false);
+      const start = playerTouchStart;
+      playerTouchStart = null;
+      if (!start || event.changedTouches.length !== 1) return;
+      const end = event.changedTouches[0];
+      const deltaY = end.clientY - start.clientY;
+      if (Math.abs(deltaY) <= Math.abs(end.clientX - start.clientX)) return;
+      if (!player.classList.contains("is-expanded") && deltaY < -60) setPlayerExpanded(true);
+      if (player.classList.contains("is-expanded") && deltaY > 80) setPlayerExpanded(false);
     }, { passive: true });
+    player?.addEventListener("touchcancel", () => { playerTouchStart = null; }, { passive: true });
     resumeButton?.addEventListener("click", resumeLast);
     bindClosePress(resumeClose, closeResume);
   }
@@ -2862,69 +2879,144 @@
     if (!page || page.dataset.bound === "true") return;
     page.dataset.bound = "true";
     const input = page.querySelector("[data-catalog-search]");
+    const clear = page.querySelector("[data-search-clear]");
+    const retry = page.querySelector("[data-search-retry]");
+    const showAll = page.querySelector("[data-search-show-all]");
     const podcastGrid = page.querySelector("[data-search-podcast-catalog]");
     const episodeList = page.querySelector("[data-search-episode-results]");
+    const heading = page.querySelector("[data-search-episode-heading]");
     const status = page.querySelector("[data-search-status]");
     const more = page.querySelector("[data-search-more]");
-    let episodeLimit = 20;
+    if (!input || !podcastGrid || !episodeList || !heading || !status || !more) return;
+
+    const pageSize = 20;
+    const previewSize = showAll ? 6 : Infinity;
+    const podcastSection = podcastGrid.closest("section");
+    const episodeSection = episodeList.closest("section");
+    const originalRecent = episodeList.innerHTML;
+    const podcastCards = Array.from(podcastGrid.querySelectorAll("[data-show-card]"));
+    const showMap = new Map(podcastCards.map((card) => [card.dataset.showSlug, card]));
+    let episodeLimit = pageSize;
     let resultToken = 0;
+    let searchTimer;
     let currentMatches = [];
     let searchableEpisodes = null;
+    let showingAll = false;
 
-    const podcastCards = Array.from(podcastGrid?.querySelectorAll("[data-show-card]") || []);
-    const showMap = new Map(podcastCards.map((card) => [card.dataset.showSlug, card]));
-    const renderEpisodes = () => {
-      if (episodeList) replaceEpisodeList(episodeList, currentMatches.slice(0, episodeLimit).map((item) => searchEpisodeMarkup(item, showMap.get(item.show_slug))).join(""));
-      if (more) more.hidden = currentMatches.length <= episodeLimit;
+    const renderEpisodes = (from = 0) => {
+      const markup = currentMatches.slice(from, episodeLimit)
+        .map((item) => searchEpisodeMarkup(item, showMap.get(item.show_slug))).join("");
+      if (from) episodeList.insertAdjacentHTML("beforeend", markup);
+      else replaceEpisodeList(episodeList, markup);
+      if (episodeSection) episodeSection.hidden = !currentMatches.length;
+      page.classList.toggle("has-episodes", Boolean(currentMatches.length));
+      more.hidden = currentMatches.length <= episodeLimit;
       setupEpisodes();
       updateVisibleEpisodeActions();
       updateVisibleEpisodeProgress();
     };
-    const render = async () => {
-      const token = ++resultToken;
-      const query = normalizeSearchText(input?.value || "");
-      episodeLimit = 20;
-      const heading = page.querySelector("[data-search-episode-heading]");
-      if (heading) { heading.dataset.i18n = query.length >= 2 ? "episode_results" : "recent_catalog"; heading.textContent = t(heading.dataset.i18n); }
-      podcastCards
+
+    const renderPodcasts = (query) => {
+      const ranked = podcastCards
         .map((card) => ({ card, score: query ? searchScore(query, card.dataset.showTitle, "", card.dataset.showAuthor) : 1 }))
-        .sort((left, right) => right.score - left.score || (right.card.dataset.showLatest || "").localeCompare(left.card.dataset.showLatest || ""))
-        .forEach(({ card, score }, index) => {
-          card.hidden = score === 0 || index >= (query ? 30 : 6);
-          if (!card.hidden) podcastGrid?.appendChild(card);
-        });
-      if (query.length < 2) {
-        if (more) more.hidden = true;
-        if (status) status.textContent = query ? t("search_start") : "";
-        try {
-          const latest = await loadLatestMetadata();
+        .filter(({ score }) => score > 0)
+        .sort((left, right) => right.score - left.score || (right.card.dataset.showLatest || "").localeCompare(left.card.dataset.showLatest || ""));
+      podcastCards.forEach((card) => { card.hidden = true; });
+      const visible = ranked.slice(0, query || showingAll ? Infinity : previewSize);
+      visible.forEach(({ card }) => {
+        card.hidden = false;
+        podcastGrid.appendChild(card);
+      });
+      if (podcastSection) podcastSection.hidden = !ranked.length;
+      page.classList.toggle("has-podcasts", Boolean(ranked.length));
+      if (showAll) showAll.hidden = Boolean(query) || showingAll || ranked.length <= previewSize;
+      return ranked.length;
+    };
+
+    const render = () => {
+      window.clearTimeout(searchTimer);
+      const token = ++resultToken;
+      const query = normalizeSearchText(input.value);
+      const searchingEpisodes = query.length >= 2;
+      if (clear) clear.hidden = !input.value;
+      if (retry) retry.hidden = true;
+      more.hidden = true;
+      episodeLimit = pageSize;
+      heading.dataset.i18n = searchingEpisodes ? "episode_results" : "recent_catalog";
+      heading.textContent = t(heading.dataset.i18n);
+      const podcastCount = renderPodcasts(query);
+      if (!searchingEpisodes) {
+        if (episodeSection) episodeSection.hidden = false;
+        page.classList.add("has-episodes");
+        replaceEpisodeList(episodeList, originalRecent);
+        status.textContent = query ? t("search_start") : "";
+        loadLatestMetadata().then((latest) => {
           if (token !== resultToken || !page.isConnected) return;
-          currentMatches = window.TorahPodListening.recentEpisodes(latest.shows.flatMap((show) => show.latest), null, 20);
-          renderEpisodes();
-        } catch { if (token === resultToken && page.isConnected && status) status.textContent = t("episodes_failed"); }
+          currentMatches = window.TorahPodListening.recentEpisodes(latest.shows.flatMap((show) => show.latest), null, pageSize);
+          if (currentMatches.length) renderEpisodes();
+        }).catch(() => {
+          if (token !== resultToken || !page.isConnected || originalRecent.trim()) return;
+          status.textContent = t("episodes_failed");
+          if (retry) retry.hidden = false;
+        });
         return;
       }
-      if (status) status.textContent = t("search_loading");
-      try {
-        const episodes = await loadSearchIndex();
-        if (token !== resultToken || !page.isConnected) return;
-        // Keep the fetched records unchanged (the library also uses them).
-        // Normalization depends on catalog text, not the current query.
-        if (!searchableEpisodes) searchableEpisodes = episodes.map((item) => {
-          const show = showMap.get(item.show_slug);
-          return { item, text: prepareSearchText(item.title, show?.dataset.showTitle, show?.dataset.showAuthor) };
-        });
-        currentMatches = rankPreparedEpisodes(query, searchableEpisodes);
-        if (status) status.textContent = currentMatches.length ? "" : t("no_search_results");
-        renderEpisodes();
-      } catch {
-        if (token === resultToken && status) status.textContent = t("search_failed");
-      }
+
+      replaceEpisodeList(episodeList, "");
+      if (episodeSection) episodeSection.hidden = true;
+      page.classList.remove("has-episodes");
+      status.textContent = t("search_loading");
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const episodes = await loadSearchIndex();
+          if (token !== resultToken || !page.isConnected) return;
+          if (!searchableEpisodes) searchableEpisodes = episodes.map((item) => {
+            const show = showMap.get(item.show_slug);
+            return { item, text: prepareSearchText(item.title, show?.dataset.showTitle, show?.dataset.showAuthor) };
+          });
+          currentMatches = rankPreparedEpisodes(query, searchableEpisodes);
+          const count = podcastCount + currentMatches.length;
+          status.textContent = count
+            ? t(count === 1 ? "search_one_result" : "search_result_count").replace("{count}", count.toLocaleString(html.lang))
+            : t("no_search_results");
+          renderEpisodes();
+        } catch {
+          if (token !== resultToken || !page.isConnected) return;
+          status.textContent = t("search_failed");
+          if (retry) retry.hidden = false;
+        }
+      }, 180);
     };
-    input?.addEventListener("input", render);
-    more?.addEventListener("click", () => {
-      episodeLimit += 20;
-      renderEpisodes();
+
+    const updateQuery = () => {
+      const url = new URL(location.href);
+      const value = input.value.trim();
+      if (value) url.searchParams.set("q", value);
+      else url.searchParams.delete("q");
+      if (url.href !== location.href) history.replaceState(history.state, "", url.href);
+      render();
+    };
+    input.value = new URLSearchParams(location.search).get("q") || "";
+    input.addEventListener("input", updateQuery);
+    clear?.addEventListener("click", () => {
+      input.value = "";
+      input.focus();
+      updateQuery();
+    });
+    retry?.addEventListener("click", () => {
+      input.focus();
+      render();
+    });
+    showAll?.addEventListener("click", () => {
+      showingAll = true;
+      renderPodcasts("");
+      podcastGrid.children[previewSize]?.querySelector("h3 a")?.focus();
+    });
+    more.addEventListener("click", () => {
+      const firstNewIndex = episodeLimit;
+      episodeLimit += pageSize;
+      renderEpisodes(firstNewIndex);
+      episodeList.children[firstNewIndex]?.querySelector("h3 a")?.focus();
     });
     document.addEventListener("torahpod:languagechange", render, { signal: listBindingsAbortController?.signal });
     render();

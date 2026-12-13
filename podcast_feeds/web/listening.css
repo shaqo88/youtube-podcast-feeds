@@ -422,3 +422,119 @@ body.has-player { padding-bottom: calc(208px + var(--safe-bottom)); }
 
 /* Selected controls need a paired surface/foreground in both themes. */
 .segmented-control .button[aria-pressed="true"], .filter-toggle[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: none; }
+
+/* Search results and the desktop now-playing dialog use the available width. */
+.search-heading { padding-block-end: 18px; }
+.search-page { gap: 20px; padding-block-end: 36px; }
+.search-page > * { min-inline-size: 0; }
+.search-page .catalog-search {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+.catalog-search:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.catalog-search > svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.catalog-search .search,
+.catalog-search .search:focus {
+  border: 0;
+  padding-inline: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  font-size: 16px;
+}
+.catalog-search .search:placeholder-shown { direction: inherit; }
+.catalog-search .search::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: 24px/1 system-ui, sans-serif;
+}
+.search-clear:hover { background: var(--accent-soft); }
+.search-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-block-start: -10px;
+}
+.search-feedback:has(.search-status:empty) { margin-block-start: -20px; }
+.search-feedback .search-status { min-height: 0; margin: 0; font-size: 14px; }
+.search-podcast-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); }
+.search-podcast-grid .show-card { grid-template-columns: 60px minmax(0, 1fr); align-items: start; gap: 10px; }
+.search-podcast-grid .show-art img { width: 60px; height: 60px; border-radius: 9px; }
+.search-podcast-grid h3 { overflow-wrap: anywhere; }
+.search-episode-list { grid-template-columns: minmax(0, 1fr); }
+.search-page :is(.show-card, .episode) { animation: none; }
+
+body.has-expanded-player { overflow: hidden; }
+.app-player.is-expanded .player-details:disabled,
+.app-player.is-expanded .player-expand:disabled { opacity: 1; cursor: default; }
+@media (min-width: 901px) {
+  .search-page.has-podcasts.has-episodes {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+    align-items: start;
+    column-gap: 24px;
+  }
+  .search-page :is(.catalog-search, .search-feedback) { grid-column: 1 / -1; }
+  .app-player.is-expanded {
+    display: grid;
+    inline-size: min(860px, calc(100vw - 48px));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    grid-auto-rows: auto;
+    align-items: center;
+    gap: 8px 24px;
+    box-shadow: 0 0 0 100vmax rgba(13, 23, 19, .54), var(--shadow);
+  }
+  .app-player.is-expanded .player-topbar { grid-area: 1 / 1 / 2 / -1; }
+  .app-player.is-expanded .player-main { display: contents; }
+  .app-player.is-expanded .player-expand { grid-area: 2 / 1 / 7 / 2; }
+  .app-player.is-expanded .player-details { grid-area: 2 / 2; }
+  .app-player.is-expanded .player-seek { grid-area: 3 / 2; width: 100%; }
+  .app-player.is-expanded .player-time { grid-area: 4 / 2; }
+  .app-player.is-expanded .player-primary-controls { grid-area: 5 / 2; flex-wrap: wrap; }
+  .app-player.is-expanded .player-secondary-controls { grid-area: 6 / 2; }
+}
+
+@media (max-width: 900px) {
+  .subscriptions-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .subscriptions-grid .show-card {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .subscriptions-grid .show-art img {
+    display: block;
+    inline-size: 60px;
+    block-size: 60px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .subscriptions-grid .show-card-body { min-width: 0; padding: 0; }
+  .subscriptions-grid .show-card h3 { overflow-wrap: anywhere; }
+  .subscriptions-grid .follow-button { min-block-size: 44px; }
+  .subscriptions-grid .new-count {
+    inset-block-start: 7px;
+    inset-inline-start: 7px;
+    min-width: 22px;
+    padding: 2px 5px;
+  }
+  .subscriptions-grid .latest-line,
+  .subscriptions-grid .show-card-topline { display: none; }
+}

@@ -254,6 +254,10 @@ HE = {
     "new_episodes": "פרקים חדשים",
     "search_catalog": "חיפוש בכל תורה־פּוֹד",
     "search_catalog_placeholder": "חפשו פודקאסט, רב או פרק",
+    "search_clear": "ניקוי החיפוש",
+    "search_show_all": "כל הפודקאסטים",
+    "search_one_result": "תוצאה אחת",
+    "search_result_count": "{count} תוצאות",
     "search_start": "הקלידו לפחות שני תווים כדי לחפש בכל הפרקים.",
     "search_loading": "טוען את מאגר החיפוש…",
     "search_failed": "לא ניתן לטעון את החיפוש כרגע. בדקו את החיבור ונסו שוב.",
@@ -413,6 +417,10 @@ EN = {
     "new_episodes": "new episodes",
     "search_catalog": "Search all Torah Pod",
     "search_catalog_placeholder": "Search podcasts, speakers, or episodes",
+    "search_clear": "Clear search",
+    "search_show_all": "Show all podcasts",
+    "search_one_result": "1 result",
+    "search_result_count": "{count} results",
     "search_start": "Enter at least two characters to search every episode.",
     "search_loading": "Loading the search catalog…",
     "search_failed": "Search could not be loaded. Check your connection and try again.",
@@ -1837,6 +1845,29 @@ def _episode_published_date(episode: dict[str, Any]) -> date | None:
         return None
 
 
+def _search_page(routed_cards: str, search_recent: str, *, site_config: SiteConfig) -> str:
+    body = f"""
+    <section class="section app-page-heading search-heading"><h1 data-i18n="search_catalog">{HE["search_catalog"]}</h1></section>
+    <div class="section search-page" data-search-page>
+      <div class="catalog-search" role="search">
+        <label class="sr-only" for="catalog-search" data-i18n="search_catalog">{HE["search_catalog"]}</label>
+        {_nav_icon("search")}
+        <input class="search" id="catalog-search" type="search" dir="auto" data-catalog-search data-i18n-placeholder="search_catalog_placeholder" placeholder="{HE["search_catalog_placeholder"]}" autocomplete="off">
+        <button class="search-clear" type="button" data-search-clear data-i18n-aria="search_clear" aria-label="{HE["search_clear"]}" hidden>×</button>
+      </div>
+      <div class="search-feedback">
+        <p class="search-status" data-search-status role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="button" type="button" data-search-retry data-i18n="navigation_retry" hidden>{HE["navigation_retry"]}</button>
+      </div>
+      <section class="search-podcasts"><div class="section-heading"><h2 data-i18n="podcast_results">{HE["podcast_results"]}</h2></div><div class="grid search-podcast-grid" data-search-podcast-catalog>{routed_cards}</div>
+        <div class="load-more-row"><button class="button" type="button" data-search-show-all hidden data-i18n="search_show_all">{HE["search_show_all"]}</button></div>
+      </section>
+      <section class="search-episodes"><div class="section-heading"><h2 data-search-episode-heading data-i18n="recent_catalog">{HE["recent_catalog"]}</h2></div><div class="episode-list compact-episode-list search-episode-list" data-search-episode-results>{search_recent}</div><div class="load-more-row"><button class="button" type="button" data-search-more hidden data-i18n="show_more">{HE["show_more"]}</button></div></section>
+    </div>
+"""
+    return _page("Search", body, site_config=site_config, relative_prefix="../")
+
+
 def build_site(shows: list[ShowConfig]) -> None:
     site_config = load_site_config()
     _write_css()
@@ -1923,18 +1954,9 @@ def build_site(shows: list[ShowConfig]) -> None:
     _write_text(subscriptions_dir / "index.html", _page("Subscriptions", subscriptions_body, site_config=site_config, relative_prefix="../"))
 
     search_recent = "\n".join(_episode_item({**episode, "artwork_url": f"../{episode['artwork_url']}", "show_page_url": f"../{episode['show_page_url']}", "episode_page_url": f"../{episode['episode_page_url']}"}, id_suffix="-search") for episode in all_episodes[:20])
-    search_body = f"""
-    <section class="section app-page-heading"><p class="kicker" data-i18n="brand_name">{BRAND_HE}</p><h1 data-i18n="search_catalog">{HE["search_catalog"]}</h1></section>
-    <section class="section search-page" data-search-page>
-      <label class="search-field catalog-search"><span data-i18n="search_catalog">{HE["search_catalog"]}</span><input class="search" type="search" data-catalog-search data-i18n-placeholder="search_catalog_placeholder" placeholder="{HE['search_catalog_placeholder']}" autocomplete="off"></label>
-      <p class="search-status" data-search-status role="status" aria-live="polite"></p>
-      <section><div class="section-heading"><h2 data-search-episode-heading data-i18n="recent_catalog">{HE["recent_catalog"]}</h2></div><div class="episode-list compact-episode-list search-episode-list" data-search-episode-results>{search_recent}</div><div class="load-more-row"><button class="button" type="button" data-search-more hidden data-i18n="show_more">{HE["show_more"]}</button></div></section>
-      <section><div class="section-heading"><h2 data-i18n="podcast_results">{HE["podcast_results"]}</h2></div><div class="grid search-podcast-grid" data-search-podcast-catalog>{routed_cards}</div></section>
-    </section>
-"""
     search_dir = PUBLIC_DIR / "search"
     search_dir.mkdir(parents=True, exist_ok=True)
-    _write_text(search_dir / "index.html", _page("Search", search_body, site_config=site_config, relative_prefix="../"))
+    _write_text(search_dir / "index.html", _search_page(routed_cards, search_recent, site_config=site_config))
 
     queue_body = f"""
     <section class="section app-page-heading destination-heading"><div><p class="kicker" data-i18n="brand_name">{BRAND_HE}</p><h1 data-i18n="queue">{HE["queue"]}</h1></div><button class="button" type="button" data-queue-clear data-i18n="clear_queue">{HE["clear_queue"]}</button></section>
