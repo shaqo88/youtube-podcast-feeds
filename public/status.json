@@ -1,8 +1,35 @@
 {
-  "generated_at": "2026-12-19T00:00:00Z",
+  "generated_at": "2026-12-20T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7423,
+  "episode_count": 7425,
   "shows": [
+    {
+      "slug": "frsht-hshbva-nfsh-vfrktykh",
+      "enabled": true,
+      "title": "פרשת השבוע - נפש ופרקטיקה",
+      "author": "הרב שבתי סלבטיצקי",
+      "feed_url": "https://feeds.captivate.fm/rslavatitsky/",
+      "website_url": "https://rslavatitsky.captivate.fm",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A4%D7%A8%D7%A9%D7%AA-%D7%94%D7%A9%D7%91%D7%95%D7%A2-%D7%A0%D7%A4%D7%A9-%D7%95%D7%A4%D7%A8%D7%A7%D7%98%D7%99%D7%A7%D7%94/id1609388814?uo=4"
+      },
+      "episode_count": 309,
+      "latest_episode": {
+        "title": "אני מרגיש תקוע בחיים שלא בחרתי. מה עושים עם זה? | פרשת ויחי",
+        "published": "20261220",
+        "url": "https://episodes.captivate.fm/episode/fd45dfb2-55b4-4437-a8a7-d10d190cfb44.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.captivate.fm/rslavatitsky/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
     {
       "slug": "shyavry-rav-nchmnsvn",
       "enabled": true,
@@ -13,11 +40,11 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
       },
-      "episode_count": 762,
+      "episode_count": 763,
       "latest_episode": {
-        "title": "איך להיות אדם טוב בלי שינצלו אותך? – סוד ספירת החסד▪️הרב נחמנסון▪️(בית חב\"ד רמת גן)",
-        "published": "20261219",
-        "url": "https://media.transistor.fm/a439a017/635c12c0.mp3"
+        "title": "איך מנטרלים עין הרע ומושכים ברכה לחיים? הסוד של יוסף הצדיק (פרשת ויחי)▪️הרב נחמנסון▪️(רמת גן)",
+        "published": "20261220",
+        "url": "https://media.transistor.fm/fd319d44/79a53384.mp3"
       },
       "sources": [
         {
@@ -241,33 +268,6 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.captivate.fm/rabbifarkash/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "frsht-hshbva-nfsh-vfrktykh",
-      "enabled": true,
-      "title": "פרשת השבוע - נפש ופרקטיקה",
-      "author": "הרב שבתי סלבטיצקי",
-      "feed_url": "https://feeds.captivate.fm/rslavatitsky/",
-      "website_url": "https://rslavatitsky.captivate.fm",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A4%D7%A8%D7%A9%D7%AA-%D7%94%D7%A9%D7%91%D7%95%D7%A2-%D7%A0%D7%A4%D7%A9-%D7%95%D7%A4%D7%A8%D7%A7%D7%98%D7%99%D7%A7%D7%94/id1609388814?uo=4"
-      },
-      "episode_count": 308,
-      "latest_episode": {
-        "title": "איך מתמודדים נכון ברגע האמת כשכל מה שלמדנו פתאום נעלם? | פרשת ויגש",
-        "published": "20261214",
-        "url": "https://episodes.captivate.fm/episode/5b5bc644-b350-43bb-af76-5f01b6b2cd2b.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.captivate.fm/rslavatitsky/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
