@@ -142,6 +142,15 @@ class AndroidWrapperSourceTests(unittest.TestCase):
         self.assertIn("private void startPlaybackService(Intent intent) {\n        requestNotificationPermission();", self.source)
         self.assertNotIn("registerNativeAudioReceiver();\n        requestNotificationPermission();", self.source)
 
+    def test_android_back_dispatches_to_the_webview_before_backgrounding(self):
+        manifest = Path("android-wrapper/AndroidManifest.xml").read_text(encoding="utf-8")
+        self.assertIn('android:enableOnBackInvokedCallback="true"', manifest)
+        self.assertIn("registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback)", self.source)
+        self.assertIn("unregisterOnBackInvokedCallback(backCallback)", self.source)
+        self.assertIn("public void onBackPressed() {\n        handleAppBack();", self.source)
+        self.assertIn("window.TorahPodHandleBack()", self.source)
+        self.assertIn("moveTaskToBack(true)", self.source)
+
     def test_destroyed_webview_clears_only_the_mirrored_notification(self):
         service = Path(
             "android-wrapper/src/com/torahpod/app/NativeAudioService.java"

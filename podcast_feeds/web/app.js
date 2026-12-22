@@ -144,6 +144,7 @@
   let playerVolume = null;
   const playerMinimize = document.querySelector("[data-player-minimize]");
   const playerClose = document.querySelector("[data-player-close]");
+  let playerMiniClose = document.querySelector("[data-player-mini-close]");
   let playerDetails = document.querySelector("[data-player-details]");
   let appStatus = document.querySelector("[data-app-status]");
   const resume = document.querySelector("[data-resume]");
@@ -187,6 +188,7 @@
     pause: '<path d="M9 7v10M15 7v10"/>',
     loading: '<circle class="player-spinner" cx="12" cy="12" r="7"/>',
     stop: '<rect x="8" y="8" width="8" height="8" rx="1" fill="currentColor" stroke="none"/>',
+    close: '<path d="m7 7 10 10M17 7 7 17"/>',
   };
 
   function playerIcon(name) {
@@ -539,7 +541,7 @@
     appStatus.hidden = true;
   }
 
-  function showNavigationFailure(url, push) {
+  function showNavigationFailure(url, push, replace = false) {
     if (!appStatus) return;
     window.clearTimeout(appStatusTimer);
     appStatus.replaceChildren();
@@ -549,7 +551,7 @@
     retry.className = "button secondary";
     retry.type = "button";
     retry.textContent = t("navigation_retry");
-    retry.addEventListener("click", () => navigateTo(url, { push }));
+    retry.addEventListener("click", () => navigateTo(url, { push, replace }));
     appStatus.append(message, retry);
     appStatus.hidden = false;
   }
@@ -1704,7 +1706,8 @@
       player.setAttribute("role", "dialog");
       player.setAttribute("aria-modal", "true");
       player.setAttribute("aria-label", t("full_player"));
-      playerMinimize?.focus();
+      player.scrollTop = 0;
+      playerMinimize?.focus({ preventScroll: true });
     } else {
       player.removeAttribute("role");
       player.removeAttribute("aria-modal");
@@ -1797,6 +1800,13 @@
     if (navigate && history.length > 1) {
       history.back();
       return true;
+    }
+    if (navigate) {
+      const home = new URL(siteRootPath(), location.href);
+      if (!isSamePageUrl(home)) {
+        void navigateTo(home.href, { push: false, replace: true });
+        return true;
+      }
     }
     return false;
   }
@@ -2661,6 +2671,16 @@
   }
 
   function setupPlayerControls() {
+    if (player && !playerMiniClose) {
+      playerMiniClose = document.createElement("button");
+      playerMiniClose.className = "player-mini-close";
+      playerMiniClose.type = "button";
+      playerMiniClose.dataset.playerMiniClose = "";
+      playerMiniClose.dataset.i18nAria = "player_close";
+      playerMiniClose.setAttribute("aria-label", t("player_close"));
+      playerMiniClose.innerHTML = playerIcon("close");
+      player.appendChild(playerMiniClose);
+    }
     document.querySelector("[data-player-open]")?.addEventListener("keydown", scrollPlayerTitle);
     if (player && !playerVolume) {
       playerVolume = document.createElement("input");
@@ -2692,6 +2712,7 @@
       const nativeState = activeNativeState;
       if (player) player.hidden = true;
       setPlayerExpanded(false);
+      if (player?.contains(document.activeElement)) document.querySelector("main")?.focus({ preventScroll: true });
       invalidatePlaybackAttempt();
       clearPlaybackStatus();
       playerClosed = true;
@@ -2780,6 +2801,7 @@
       seeking = false;
     });
     bindClosePress(playerClose, closePlayer);
+    playerMiniClose?.addEventListener("click", closePlayer);
     playerDetails?.addEventListener("click", () => {
       if (!player) return;
       if (player.classList.contains("is-expanded")) return;
@@ -2792,19 +2814,36 @@
     let playerTouchStart = null;
     player?.addEventListener("touchstart", (event) => {
       const expanded = player.classList.contains("is-expanded");
-      const canSwipe = expanded ? event.target.closest(".player-topbar") : !event.target.closest("input, [data-player-toggle], [data-player-skip], [data-player-mute]");
-      playerTouchStart = canSwipe && event.touches.length === 1 ? event.touches[0] : null;
+      const canSwipe = expanded ? event.target.closest(".player-topbar") : !event.target.closest("input, [data-player-toggle], [data-player-skip], [data-player-mute], [data-player-mini-close]");
+      const title = event.target.closest("[data-player-open]");
+      playerTouchStart = canSwipe && event.touches.length === 1 ? {
+        touch: event.touches[0],
+        expanded,
+        scrollableTitle: Boolean(title && title.scrollHeight > title.clientHeight + 1),
+      } : null;
     }, { passive: true });
     player?.addEventListener("touchend", (event) => {
       const start = playerTouchStart;
       playerTouchStart = null;
       if (!start || event.changedTouches.length !== 1) return;
       const end = event.changedTouches[0];
-      const deltaY = end.clientY - start.clientY;
-      if (Math.abs(deltaY) <= Math.abs(end.clientX - start.clientX)) return;
-      if (!player.classList.contains("is-expanded") && deltaY < -60) setPlayerExpanded(true);
-      if (player.classList.contains("is-expanded") && deltaY > 80) setPlayerExpanded(false);
-    }, { passive: true });
+      const deltaX = end.clientX - start.touch.clientX;
+      const deltaY = end.clientY - start.touch.clientY;
+      const vertical = Math.abs(deltaY) > Math.abs(deltaX);
+      if (!start.expanded && !vertical && Math.abs(deltaX) > 65) {
+        event.preventDefault();
+        closePlayer();
+      } else if (vertical && !start.scrollableTitle && !start.expanded && deltaY > 65) {
+        event.preventDefault();
+        closePlayer();
+      } else if (vertical && !start.scrollableTitle && !start.expanded && deltaY < -60) {
+        event.preventDefault();
+        setPlayerExpanded(true);
+      } else if (vertical && start.expanded && deltaY > 80) {
+        event.preventDefault();
+        setPlayerExpanded(false);
+      }
+    }, { passive: false });
     player?.addEventListener("touchcancel", () => { playerTouchStart = null; }, { passive: true });
     resumeButton?.addEventListener("click", resumeLast);
     bindClosePress(resumeClose, closeResume);
@@ -3754,7 +3793,7 @@
   const navigationScroll = new Map();
   history.replaceState({ ...history.state, torahpodNavigationKey: currentNavigationKey }, "");
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  async function navigateTo(target, { push = true, restoreScroll = false } = {}) {
+  async function navigateTo(target, { push = true, restoreScroll = false, replace = false } = {}) {
     navigationScroll.set(currentNavigationKey, window.scrollY);
     const url = new URL(target, location.href);
     const requestId = ++navigationRequestId;
@@ -3801,6 +3840,9 @@
       if (push) {
         currentNavigationKey = `${Date.now()}-${requestId}`;
         history.pushState({ torahpodNavigationKey: currentNavigationKey }, "", url.href);
+      } else if (replace) {
+        currentNavigationKey = `${Date.now()}-${requestId}`;
+        history.replaceState({ torahpodNavigationKey: currentNavigationKey }, "", url.href);
       } else currentNavigationKey = history.state?.torahpodNavigationKey || currentNavigationKey;
       setupAccessibility();
       setupLanguage({ refreshUi: false });
@@ -3830,7 +3872,7 @@
     } catch (error) {
       if (requestId !== navigationRequestId) return false;
       if (error?.name === "AbortError" && !navigationTimedOut) return false;
-      showNavigationFailure(url.href, push);
+      showNavigationFailure(url.href, push, replace);
       return false;
     } finally {
       window.clearTimeout(navigationTimeout);
