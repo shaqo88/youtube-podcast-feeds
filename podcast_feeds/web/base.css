@@ -33,7 +33,7 @@
 
 body {
   margin: 0;
-  padding-block: var(--safe-top) calc(156px + var(--safe-bottom));
+  padding-block: 0 calc(156px + var(--safe-bottom));
   background:
     radial-gradient(circle at 8% 4%, rgba(199, 138, 47, 0.22), transparent 26rem),
     radial-gradient(circle at 88% 8%, rgba(15, 118, 110, 0.15), transparent 24rem),
@@ -68,7 +68,8 @@ a {
 
 .site-header {
   position: sticky;
-  top: var(--safe-top);
+  top: 0;
+  padding-block-start: var(--safe-top);
   z-index: 5;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
@@ -2524,7 +2525,7 @@ body.has-player .app-drawer {
 
 @media (max-width: 640px) {
   body {
-    padding-block: var(--safe-top) calc(238px + var(--safe-bottom));
+    padding-block: 0 calc(238px + var(--safe-bottom));
   }
 
   .nav,

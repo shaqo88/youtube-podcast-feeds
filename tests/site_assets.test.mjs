@@ -106,6 +106,8 @@ test("queue move announces position only for a successful user action", () => {
   const announcements = [];
   const moveQueueItem = appFunction("function moveQueueItem", {
     queueEntries: () => entries,
+    upcomingQueueEntries: () => entries,
+    currentQueueId: () => "",
     saveQueue: (next) => { entries = next; },
     announceQueueStatus: (message) => announcements.push(message),
     t: () => "Queue position",
@@ -131,19 +133,43 @@ test("queued audio starts without waiting for episode page navigation", async ()
 });
 
 test("queue handoff advances once and stops after the last queued item", () => {
-  let entries = [{ id: "earlier" }, { id: "current" }, { id: "last" }];
+  let entries = [{ id: "current" }, { id: "next" }, { id: "last" }];
   const played = [];
   const playNextQueuedAfter = appFunction("function playNextQueuedAfter", {
+    finishedQueueId: "",
     queueEntries: () => entries,
     saveQueue: (next) => { entries = next; },
     playQueuedEntry: (entry) => played.push(entry.id),
   });
   playNextQueuedAfter("current");
-  assert.deepEqual(entries.map((item) => item.id), ["earlier", "last"]);
-  assert.deepEqual(played, ["last"]);
+  assert.deepEqual(entries.map((item) => item.id), ["next", "last"]);
+  assert.deepEqual(played, ["next"]);
+  entries = [{ id: "last" }];
+  playNextQueuedAfter("next");
+  assert.deepEqual(played, ["next", "last"]);
   playNextQueuedAfter("last");
-  assert.deepEqual(entries.map((item) => item.id), ["earlier"]);
-  assert.deepEqual(played, ["last"]);
+  assert.deepEqual(entries, []);
+  assert.deepEqual(played, ["next", "last"]);
+});
+
+test("starting a queued episode moves it to the front and previous follows history", () => {
+  const [a, b, c] = ["a", "b", "c"].map(id => ({ id }));
+  let entries = [a, b, c];
+  const context = {
+    activeState: a, queueHistory: [], historyReplayId: "", finishedQueueId: "",
+    queueEntries: () => entries, saveQueue: next => { entries = next; }, updateQueueNavButtons: () => {},
+  };
+  const include = appFunction("function includePlaybackEntry", context);
+  context.playQueuedEntry = entry => { include(entry); context.activeState = entry; };
+  context.playQueuedEntry(b);
+  assert.deepEqual(Array.from(entries, entry => entry.id), ["b", "a", "c"]);
+  context.playQueuedEntry(c);
+  const adjacent = appFunction("function playAdjacentQueued", context);
+  adjacent(-1);
+  assert.equal(context.activeState.id, "b");
+  adjacent(-1);
+  assert.equal(context.activeState.id, "a");
+  assert.equal(context.queueHistory.length, 0);
 });
 
 test("autoplay keeps the audio element from the initial user-initiated episode", async () => {
@@ -177,6 +203,7 @@ test("autoplay keeps the audio element from the initial user-initiated episode",
     activeNativeState: null,
     closingAudio: null,
     playerClosed: false,
+    finishedQueueId: "",
     nativePlaybackRequestId: 0,
     queueEntries: () => entries,
     saveQueue: (next) => entries.splice(0, entries.length, ...next),
@@ -188,6 +215,9 @@ test("autoplay keeps the audio element from the initial user-initiated episode",
     setPlayed: () => {},
     updatePlayerProgress: () => {},
     stopNativeNotification: () => {},
+    stopOtherAudio: () => {},
+    updateVisibleEpisodeActions: () => {},
+    updateVisibleEpisodeProgress: () => {},
     recordPlaybackEvent: () => {},
     clearNativeFallback: () => {},
     loadAudio: () => {},
@@ -635,8 +665,8 @@ test("queue supports autoplay handoff, touch reorder, links, and navigation clea
     assert.match(content, /history\.back\(\)/);
     assert.match(content, /function setupHomeNavButton\(\)/);
     assert.match(content, /appStatus\.hidden = true/);
-    assert.match(content, /const currentIndex = entries\.findIndex\(\(item\) => item\.id === currentId\)/);
-    assert.match(content, /if \(currentIndex < 0\) return/);
+    assert.match(content, /function upcomingQueueEntries\(\)/);
+    assert.match(content, /const next = remaining\[0\]/);
     assert.doesNotMatch(content, /link\.textContent = `⌂ \$\{t\("home"\)\}`/);
   }
 });

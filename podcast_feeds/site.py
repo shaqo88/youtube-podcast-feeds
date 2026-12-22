@@ -1959,8 +1959,11 @@ def build_site(shows: list[ShowConfig]) -> None:
     _write_text(search_dir / "index.html", _search_page(routed_cards, search_recent, site_config=site_config))
 
     queue_body = f"""
-    <section class="section app-page-heading destination-heading"><div><p class="kicker" data-i18n="brand_name">{BRAND_HE}</p><h1 data-i18n="queue">{HE["queue"]}</h1></div><button class="button" type="button" data-queue-clear data-i18n="clear_queue">{HE["clear_queue"]}</button></section>
-    <section class="section queue-page"><div class="queue-page-list" data-queue-list></div><p class="muted destination-empty" data-queue-empty data-i18n="queue_empty">{HE["queue_empty"]}</p></section>
+    <section class="section app-page-heading destination-heading"><h1 data-i18n="queue">{HE["queue"]}</h1><div class="queue-page-toolbar"><button class="button primary" type="button" data-queue-start data-i18n="queue_play_all" hidden>ניגון התור</button><button class="button secondary" type="button" data-queue-clear data-i18n="clear_queue" hidden>{HE["clear_queue"]}</button></div></section>
+    <section class="section queue-page">
+      <div class="queue-section" data-queue-current-section hidden><h2 data-i18n="now_playing">{HE["now_playing"]}</h2><div class="queue-page-list" data-queue-current-list></div></div>
+      <div class="queue-section"><h2 data-i18n="queue_up_next">הבאים בתור</h2><div class="queue-page-list" data-queue-list></div><p class="muted destination-empty" data-queue-empty data-i18n="queue_empty">{HE["queue_empty"]}</p><a class="button secondary queue-browse" href="../search/" data-app-route="/search/" data-queue-browse data-i18n="queue_find_episodes" hidden>חיפוש פרקים</a></div>
+    </section>
 """
     queue_dir = PUBLIC_DIR / "queue"
     queue_dir.mkdir(parents=True, exist_ok=True)

@@ -31,6 +31,12 @@
       queue_position: "מיקום בתור",
       queue_removed: "הוסר מהתור",
       queue_cleared: "התור נוקה",
+      queue_up_next: "הבאים בתור",
+      queue_play_all: "ניגון התור",
+      queue_added: "נוסף לתור",
+      queue_play_next: "ינוגן הבא בתור",
+      queue_no_upcoming: "אין פרקים נוספים בתור.",
+      queue_find_episodes: "חיפוש פרקים",
       copy_feed: "העתקת קישור RSS",
       feed_copied: "קישור ה-RSS הועתק.",
       copy_feed_failed: "לא ניתן להעתיק את הקישור. אפשר לפתוח את RSS ולהעתיק משם.",
@@ -64,6 +70,12 @@
       queue_position: "Queue position",
       queue_removed: "Removed from queue",
       queue_cleared: "Queue cleared",
+      queue_up_next: "Up next",
+      queue_play_all: "Play queue",
+      queue_added: "Added to queue",
+      queue_play_next: "Episode will play next",
+      queue_no_upcoming: "No more episodes in the queue.",
+      queue_find_episodes: "Find episodes",
       copy_feed: "Copy RSS Link",
       feed_copied: "RSS link copied.",
       copy_feed_failed: "Could not copy the link. Open RSS to copy it instead.",
@@ -154,6 +166,11 @@
   let nativePlaybackRequestId = 0;
   let nativeNotificationLastSentAt = 0;
   let renderedActiveQueueId = "";
+  const queueHistory = [];
+  let historyReplayId = "";
+  let finishedQueueId = "";
+  let renderedPlaybackStatus = "";
+  let queueHistoryIdentity = window.TorahPodStorage?.identity();
   let closingAudio = null;
   let playerClosed = false;
   let seeking = false;
@@ -181,6 +198,11 @@
     playerToggle.innerHTML = playerIcon(buffering ? "loading" : playing ? "pause" : "play");
     playerToggle.setAttribute("aria-label", playing ? t("pause") : t("listen"));
     playerToggle.setAttribute("aria-busy", String(buffering));
+    const status = `${activeState?.id || ""}:${playing}:${buffering}`;
+    if (renderedPlaybackStatus !== status) {
+      renderedPlaybackStatus = status;
+      updateCurrentPlaybackButtons();
+    }
   }
 
   function updateMiniProgress(position = 0, duration = 0) {
@@ -883,7 +905,16 @@
       if (activeAudio) activeAudio.pause();
       stopNativeNotification();
     } else if (command === "ended") {
-      if (activeState?.id) playNextQueuedAfter(activeState.id);
+      if (!activeNativeState?.id) return;
+      const state = activeNativeState;
+      const payload = { ...state, position: 0, completed: true, updatedAt: Date.now() };
+      safeSet(progressKey(state.id), payload, state.storageIdentity);
+      safeSet(lastKey, payload, state.storageIdentity);
+      window.TorahPodStorage?.forceProgress();
+      activeNativeState = null;
+      activeNativePlaying = false;
+      setPlayerToggle(false);
+      playNextQueuedAfter(state.id);
     }
   };
 
@@ -1094,45 +1125,94 @@
     return queueEntries().some((item) => item.id === id);
   }
 
+  function currentQueueId() {
+    return activeState?.id === finishedQueueId ? "" : activeState?.id || "";
+  }
+
+  function upcomingQueueEntries() {
+    return queueEntries().filter((item) => item.id !== currentQueueId());
+  }
+
+  function isCurrentPlaying(id) {
+    return activeState?.id === id && (activeNativeState ? activeNativePlaying : Boolean(activeAudio && !activeAudio.paused && !activeAudio.ended));
+  }
+
+  function updateCurrentPlaybackButtons() {
+    document.querySelectorAll("[data-episode-play], [data-queue-play]").forEach((button) => {
+      const id = button.dataset.queuePlay || button.closest("[data-episode-id]")?.dataset.episodeId;
+      const playing = isCurrentPlaying(id);
+      const label = t(playing ? "pause" : "listen");
+      if (button.matches("[data-queue-play]")) {
+        button.innerHTML = playerIcon(playing ? "pause" : "play");
+        button.title = label;
+      } else {
+        button.textContent = label;
+      }
+      button.setAttribute("aria-label", label);
+    });
+  }
+
+  function toggleCurrentEpisode(id) {
+    if (activeState?.id !== id || (!activeAudio && !activeNativeState)) return false;
+    if (activeNativeState) {
+      if (!activeNativePlaying && window.TorahPodStorage?.progressHeld(id)) playNativeState(activeNativeState);
+      else {
+        try {
+          nativeAudioBridge()?.toggle();
+          activeNativePlaying = !activeNativePlaying;
+          setPlayerToggle(activeNativePlaying);
+        } catch { return false; }
+      }
+    } else if (activeAudio.paused) {
+      if (activeAudio.ended) {
+        includePlaybackEntry(activeState);
+        window.TorahPodStorage?.beginPlayback(id);
+        updateQueueUi();
+      }
+      resumeHtmlPlayback();
+    } else {
+      activeAudio.pause();
+    }
+    return true;
+  }
+
   function toggleQueued(article) {
     const state = episodeState(article);
     if (!state?.id) return;
     const entries = queueEntries();
     if (entries.some((item) => item.id === state.id)) {
       saveQueue(entries.filter((item) => item.id !== state.id));
+      announceQueueStatus(`${t("queue_removed")}: ${state.title}`);
     } else {
       saveQueue([...entries, state]);
+      announceQueueStatus(`${t("queue_added")}: ${state.title}`);
     }
   }
 
   function includePlaybackEntry(state) {
     if (!state?.id) return;
     const entries = queueEntries();
-    if (entries.some((item) => item.id === state.id)) return;
-    const activeId = activeState?.id || "";
-    const activeIndex = entries.findIndex((item) => item.id === activeId);
-    if (activeIndex >= 0) {
-      entries.splice(activeIndex + 1, 0, state);
-    } else {
-      entries.unshift(state);
+    if (activeState?.id && activeState.id !== state.id) {
+      if (historyReplayId !== state.id && activeState.storageIdentity === state.storageIdentity) {
+        queueHistory.push(activeState);
+        if (queueHistory.length > 50) queueHistory.shift();
+      }
+      historyReplayId = "";
     }
-    saveQueue(entries);
+    finishedQueueId = "";
+    if (entries[0]?.id === state.id) return;
+    const { storageIdentity, ...entry } = state;
+    saveQueue([entry, ...entries.filter((item) => item.id !== state.id)]);
   }
 
   function queueNext(article) {
     const state = episodeState(article);
     if (!state?.id) return;
-    const entries = queueEntries().filter((item) => item.id !== state.id);
-    const activeId = activeState?.id || "";
-    if (activeId && activeId !== state.id) {
-      const activeIndex = entries.findIndex((item) => item.id === activeId);
-      if (activeIndex >= 0) {
-        entries.splice(activeIndex + 1, 0, state);
-        saveQueue(entries);
-        return;
-      }
-    }
-    saveQueue([state, ...entries]);
+    if (currentQueueId() === state.id) return;
+    const current = queueEntries().find((item) => item.id === currentQueueId());
+    const entries = upcomingQueueEntries().filter((item) => item.id !== state.id);
+    saveQueue(current ? [current, state, ...entries] : [state, ...entries]);
+    announceQueueStatus(`${t("queue_play_next")}: ${state.title}`);
   }
 
   function episodeStateMap() {
@@ -1175,10 +1255,18 @@
     const state = episodeState(article);
     if (!state?.id) return;
     const queueButton = article.querySelector("[data-queue-add]");
+    const playButton = article.querySelector("[data-episode-play]");
+    const nextButton = article.querySelector("[data-queue-next]");
     const playedButton = article.querySelector("[data-toggle-played]");
     const queued = isQueued(state.id);
     const played = isPlayed(article);
     article.dataset.played = String(played);
+    if (playButton) {
+      const label = t(isCurrentPlaying(state.id) ? "pause" : "listen");
+      playButton.textContent = label;
+      playButton.setAttribute("aria-label", label);
+    }
+    if (nextButton) nextButton.disabled = state.id === currentQueueId();
     if (queueButton) {
       queueButton.textContent = queued ? t("remove_from_queue") : t("add_to_queue");
       queueButton.setAttribute("aria-pressed", String(queued));
@@ -1376,49 +1464,69 @@
   function renderQueue() {
     const list = document.querySelector("[data-queue-list]");
     const empty = document.querySelector("[data-queue-empty]");
-    if (!list) return;
     const clear = document.querySelector("[data-queue-clear]");
+    const start = document.querySelector("[data-queue-start]");
+    const browse = document.querySelector("[data-queue-browse]");
+    const currentSection = document.querySelector("[data-queue-current-section]");
+    const currentList = currentSection?.querySelector("[data-queue-current-list]");
     const focused = document.activeElement;
     const focusedRow = focused?.closest("[data-queue-id]");
-    const previousRows = Array.from(list.querySelectorAll("[data-queue-id]"));
-    const restoreFocus = list.contains(focused) || focused === clear;
+    const previousRows = Array.from(list?.querySelectorAll("[data-queue-id]") || []);
+    const restoreFocus = Boolean(list?.contains(focused) || currentList?.contains(focused) || focused === clear || focused === start);
     const action = ["data-queue-move", "data-queue-remove", "data-queue-play"].find((name) => focused?.hasAttribute(name));
     const delta = focused?.getAttribute("data-queue-delta");
-    const activeId = activeState?.id || "";
-    const items = queueEntries();
-    list.innerHTML = items.map((item, index) => {
+    const current = currentQueueId() ? activeState : null;
+    const items = upcomingQueueEntries();
+    const renderItem = (item, index, isCurrent = false) => {
       const duration = item.duration ? formatTime(item.duration) : "";
+      const saved = safeGet(progressKey(item.id));
+      const progress = saved?.position && !saved.completed ? formatTime(saved.position) : "";
       return `
-      <article class="drawer-item queue-item${item.id === activeId ? " is-current" : ""}" data-queue-id="${escapeHtml(item.id)}">
+      <article class="drawer-item queue-item${isCurrent ? " is-current" : ""}" ${isCurrent ? "" : `data-queue-id="${escapeHtml(item.id)}"`}>
         ${drawerItemImage(item.artwork || "", "")}
         <div>
-          <h3 id="queue-title-${index}"><a href="${escapeHtml(item.href || "#")}">${escapeHtml(item.title)}</a>${item.id === activeId ? ` <span class="queue-current">${t("now_playing")}</span>` : ""}</h3>
+          <h3 id="queue-title-${isCurrent ? "current" : index}"><a href="${escapeHtml(item.href || "#")}">${escapeHtml(item.title)}</a></h3>
           <p class="queue-meta">${escapeHtml(item.show || "")}${duration ? ` · ${escapeHtml(duration)}` : ""}</p>
+          ${progress && !isCurrent ? `<p class="queue-progress">${t("saved_progress")}: ${escapeHtml(progress)}</p>` : ""}
         </div>
-        <div class="drawer-actions" role="group" aria-labelledby="queue-title-${index}">
+        <div class="drawer-actions" role="group" aria-labelledby="queue-title-${isCurrent ? "current" : index}">
+          <button class="button primary icon-button queue-play-button" type="button" data-queue-play="${escapeHtml(item.id)}" aria-label="${t("listen")}" title="${t("listen")}">${playerIcon("play")}</button>
+          ${isCurrent ? "" : `
           <span class="queue-drag-handle" data-queue-drag-handle aria-hidden="true" title="${t("reorder_queue")}">⋮⋮</span>
-          <button class="button primary icon-button queue-play-button" type="button" data-queue-play="${escapeHtml(item.id)}" aria-label="${t("listen")}" title="${t("listen")}"><span aria-hidden="true">▶</span><span class="sr-only">${t("listen")}</span></button>
           <button class="button secondary icon-button" type="button" data-queue-move="${escapeHtml(item.id)}" data-queue-delta="-1" aria-label="${t("move_up")}" title="${t("move_up")}" ${index === 0 ? "disabled" : ""}><span aria-hidden="true">↑</span><span class="sr-only">${t("move_up")}</span></button>
           <button class="button secondary icon-button" type="button" data-queue-move="${escapeHtml(item.id)}" data-queue-delta="1" aria-label="${t("move_down")}" title="${t("move_down")}" ${index === items.length - 1 ? "disabled" : ""}><span aria-hidden="true">↓</span><span class="sr-only">${t("move_down")}</span></button>
-          <button class="button secondary icon-button" type="button" data-queue-remove="${escapeHtml(item.id)}" aria-label="${t("remove_from_queue")}" title="${t("remove_from_queue")}"><span aria-hidden="true">×</span><span class="sr-only">${t("remove_from_queue")}</span></button>
+          <button class="button secondary icon-button" type="button" data-queue-remove="${escapeHtml(item.id)}" aria-label="${t("remove_from_queue")}" title="${t("remove_from_queue")}"><span aria-hidden="true">×</span><span class="sr-only">${t("remove_from_queue")}</span></button>`}
         </div>
       </article>
     `;
-    }).join("");
-    bindQueueDrag(list);
-    if (empty) empty.hidden = items.length > 0;
+    };
+    if (currentSection && currentList) {
+      currentSection.hidden = !current;
+      currentList.innerHTML = current ? renderItem(current, 0, true) : "";
+    }
+    if (list) {
+      list.innerHTML = items.map((item, index) => renderItem(item, index)).join("");
+      bindQueueDrag(list);
+    }
+    if (empty) {
+      empty.hidden = items.length > 0;
+      empty.textContent = t(current ? "queue_no_upcoming" : "queue_empty");
+    }
     if (clear) clear.hidden = items.length === 0;
+    if (start) start.hidden = Boolean(current) || items.length === 0;
+    if (browse) browse.hidden = Boolean(current) || items.length > 0;
     // A rerender must not send keyboard users back to the document body.
-    if (restoreFocus) {
+    if (restoreFocus && list) {
       const rows = Array.from(list.querySelectorAll("[data-queue-id]"));
       const row = rows.find((node) => node.dataset.queueId === focusedRow?.dataset.queueId)
         || rows[Math.min(previousRows.indexOf(focusedRow), rows.length - 1)];
       const selector = action ? `[${action}]${delta ? `[data-queue-delta="${delta}"]` : ""}:not([disabled])` : "a[href]";
+      const currentFocused = focused?.dataset.queuePlay === current?.id || focused === start;
       const target = focused === clear && !clear.hidden ? clear
-        : row?.querySelector(selector) || row?.querySelector("button:not([disabled])") || empty;
+        : (currentFocused && currentList?.querySelector("[data-queue-play]")) || row?.querySelector(selector) || row?.querySelector("button:not([disabled])") || empty;
       if (target) {
         if (target === empty) target.setAttribute("tabindex", "-1");
-        target.focus();
+        target.focus({ preventScroll: true });
       }
     }
     document.querySelectorAll("[data-queue-count]").forEach((node) => {
@@ -1437,6 +1545,7 @@
     document.querySelectorAll("[data-queue-preview-empty]").forEach((node) => {
       node.hidden = items.length > 0;
     });
+    updateCurrentPlaybackButtons();
   }
 
   function updateQueueUi() {
@@ -1457,10 +1566,7 @@
 
   async function playQueuedEntry(entry, previousAudio = null) {
     if (!entry?.id) return;
-    if (nativeAudioBridge() && entry.src) {
-      playNativeState(entry);
-      return;
-    }
+    if (nativeAudioBridge() && entry.src && playNativeState(entry)) return;
     // Queue entries carry the audio URL; start playback without a page fetch.
     if (entry.src) {
       playHtmlState(entry, { reuseAudio: previousAudio });
@@ -1489,18 +1595,19 @@
   }
 
   function clearQueue() {
-    saveQueue([]);
+    saveQueue(queueEntries().filter((item) => item.id === currentQueueId()));
     announceQueueStatus(t("queue_cleared"));
   }
 
   function moveQueueItem(id, delta) {
-    const entries = queueEntries();
+    const current = queueEntries().find((item) => item.id === currentQueueId());
+    const entries = upcomingQueueEntries();
     const index = entries.findIndex((item) => item.id === id);
     const nextIndex = index + delta;
     if (index < 0 || nextIndex < 0 || nextIndex >= entries.length) return;
     const [item] = entries.splice(index, 1);
     entries.splice(nextIndex, 0, item);
-    saveQueue(entries);
+    saveQueue(current ? [current, ...entries] : entries);
     announceQueueStatus(`${item.title}. ${t("queue_position")}: ${nextIndex + 1} / ${entries.length}`);
   }
 
@@ -1518,16 +1625,17 @@
     const finish = (event, save) => {
       if (!drag || (event && event.pointerId !== drag.pointerId)) return;
       drag.source.classList.remove("is-dragging");
-      try { drag.source.releasePointerCapture(drag.pointerId); } catch {}
+      try { list.releasePointerCapture(drag.pointerId); } catch {}
       const moved = drag.moved;
       drag = null;
       if (save && moved) {
         const entries = queueEntries();
+        const current = entries.find((item) => item.id === currentQueueId());
         const ordered = Array.from(list.querySelectorAll("[data-queue-id]"))
           .map((node) => entries.find((item) => item.id === node.dataset.queueId))
           .filter(Boolean);
-        saveQueue(ordered);
-      }
+        saveQueue(current ? [current, ...ordered] : ordered);
+      } else if (moved) renderQueue();
     };
     list.addEventListener("pointerdown", (event) => {
       const handle = event.target.closest?.("[data-queue-drag-handle]");
@@ -1535,7 +1643,7 @@
       if (!source || event.button > 0) return;
       drag = { pointerId: event.pointerId, source, moved: false };
       source.classList.add("is-dragging");
-      source.setPointerCapture?.(event.pointerId);
+      list.setPointerCapture?.(event.pointerId);
       event.preventDefault();
     });
     list.addEventListener("pointermove", (event) => {
@@ -1550,35 +1658,30 @@
     });
     list.addEventListener("pointerup", (event) => finish(event, true));
     list.addEventListener("pointercancel", (event) => finish(event, false));
+    list.addEventListener("lostpointercapture", (event) => finish(event, false));
   }
 
   function playNextQueuedAfter(currentId, previousAudio = null) {
-    const entries = queueEntries();
-    const currentIndex = entries.findIndex((item) => item.id === currentId);
-    if (currentIndex < 0) return;
-    const remaining = entries.filter((item) => item.id !== currentId);
+    finishedQueueId = currentId || "";
+    const remaining = queueEntries().filter((item) => item.id !== currentId);
     saveQueue(remaining);
-    // Items before the one that just ended are still queued, but they should
-    // not restart automatically after the listener reaches the end.
-    const next = remaining[currentIndex];
+    const next = remaining[0];
     if (next) playQueuedEntry(next, previousAudio);
   }
 
   function updateQueueNavButtons() {
-    const entries = queueEntries();
-    const activeId = activeState?.id || "";
-    const index = entries.findIndex((item) => item.id === activeId);
-    if (playerPrev) playerPrev.disabled = index <= 0;
-    if (playerNext) playerNext.disabled = index < 0 || index >= entries.length - 1;
+    if (playerPrev) playerPrev.disabled = queueHistory.length === 0;
+    if (playerNext) playerNext.disabled = upcomingQueueEntries().length === 0;
   }
 
   function playAdjacentQueued(delta) {
-    const entries = queueEntries();
-    const activeId = activeState?.id || "";
-    const index = entries.findIndex((item) => item.id === activeId);
-    const next = entries[index + delta];
-    if (!next) return;
-    playQueuedEntry(next);
+    if (delta < 0 && queueHistory.length) {
+      const previous = queueHistory.pop();
+      historyReplayId = previous.id;
+      playQueuedEntry(previous);
+      updateQueueNavButtons();
+    }
+    if (delta > 0 && upcomingQueueEntries().length) playNextQueuedAfter(currentQueueId());
   }
 
   function setPlayerExpanded(expanded) {
@@ -1755,6 +1858,7 @@
   function saveCurrentProgress(audio, article) {
     const state = episodeState(article);
     if (!state?.id || !audio || !Number.isFinite(audio.currentTime)) return null;
+    if (!audio.ended && !audio.currentTime && audio.readyState === 0) return savedProgress(article);
     const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : state.duration;
     const payload = {
       ...state,
@@ -1762,7 +1866,7 @@
       duration,
       updatedAt: Date.now(),
     };
-    if (duration && duration - payload.position < 20) {
+    if (audio.ended) {
       payload.position = 0;
       payload.completed = true;
     }
@@ -1777,6 +1881,7 @@
 
   function saveCurrentStateProgress(audio, state) {
     if (!state?.id || !audio || !Number.isFinite(audio.currentTime)) return null;
+    if (!audio.ended && !audio.currentTime && audio.readyState === 0) return safeGet(progressKey(state.id));
     const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : state.duration;
     const payload = {
       ...state,
@@ -1784,7 +1889,7 @@
       duration,
       updatedAt: Date.now(),
     };
-    if (duration && duration - payload.position < 20) {
+    if (audio.ended) {
       payload.position = 0;
       payload.completed = true;
     }
@@ -1901,7 +2006,7 @@
     activeNativePlaying = false;
     activeAudio = audio;
     activeEpisode = article;
-    activeState = episodeState(article);
+    activeState = { ...episodeState(article), storageIdentity: audio.storageIdentity };
     if (!player || !activeState) return;
     document.body.classList.add("has-player");
     playerTitle.textContent = activeState.title;
@@ -2163,6 +2268,7 @@
     state = { ...state, storageIdentity: window.TorahPodStorage?.identity() };
     const bridge = nativeAudioBridge();
     if (!bridge || !state?.src) return false;
+    stopOtherAudio(null);
     state.position = playbackStartPosition(state);
     window.TorahPodStorage?.beginPlayback(state.id);
     recordPlaybackEvent("native-play-request", { id: state.id, title: state.title });
@@ -2171,7 +2277,7 @@
     clearPlaybackStatus();
     closingAudio = null;
     playerClosed = false;
-    stopOtherAudio(null);
+    includePlaybackEntry(state);
     rememberCurrentState(state);
     setNativePlayerState(state);
     try {
@@ -2189,7 +2295,6 @@
   function playNativeEpisode(article) {
     const state = episodeState(article);
     if (!state?.src) return false;
-    includePlaybackEntry(state);
     return playNativeState(state);
   }
 
@@ -2202,6 +2307,7 @@
   function playHtmlState(state, { decoderRetry = false, reuseAudio = null } = {}) {
     if (!state?.src) return false;
     state = { ...state, storageIdentity: window.TorahPodStorage?.identity() };
+    stopOtherAudio(reuseAudio);
     const startPosition = playbackStartPosition(state);
     window.TorahPodStorage?.beginPlayback(state.id);
     recordPlaybackEvent("html-state-play-request", { id: state.id, title: state.title });
@@ -2277,6 +2383,9 @@
       if (!audio.ended || audio !== activeAudio || closingAudio === audio) return;
       recordPlaybackEvent("audio-ended", { id: state.id, title: state.title });
       saveCurrentStateProgress(audio, state);
+      updateVisibleEpisodeActions();
+      updateVisibleEpisodeProgress();
+      setPlayerStateForState(audio, state);
       stopNativeNotification();
       playNextQueuedAfter(state.id || "", audio);
     }, listeners);
@@ -2314,6 +2423,7 @@
       } else if (activeState) {
         saveCurrentStateProgress(activeAudio, activeState);
       }
+      if (activeAudio.parentElement === audioDock) activeAudio.remove();
     }
   }
 
@@ -2322,11 +2432,11 @@
     if (audio.dataset.progressRestored === "true") return;
     const saved = savedProgress(article);
     const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Number(article.dataset.episodeDuration || 0);
-    if (saved && saved.position > 10 && (!duration || duration - saved.position > 20)) {
+    if (saved && !saved.completed && saved.position > 0 && (!duration || saved.position < duration)) {
       try {
         audio.currentTime = saved.position;
       } catch {
-        // Some streams only become seekable after more metadata arrives.
+        return;
       }
     }
     audio.dataset.progressRestored = "true";
@@ -2336,7 +2446,7 @@
     const saved = safeGet(progressKey(state.id));
     const position = Number(saved?.position || 0), duration = Number(state.duration || saved?.duration || 0);
     if (!Number.isFinite(position)) return 0;
-    return saved?.completed || position <= 10 || (duration && duration - position <= 20) ? 0 : Math.min(position, 86400);
+    return saved?.completed || position <= 0 || (duration && position >= duration) ? 0 : Math.min(position, 86400);
   }
 
   function playEpisode(article) {
@@ -2345,6 +2455,7 @@
     if (playNativeEpisode(article)) return;
     const audio = audioForEpisode(article);
     if (!audio) return;
+    stopOtherAudio(audio);
     closingAudio = null;
     playerClosed = false;
     if (activeNativeState) {
@@ -2370,7 +2481,7 @@
     loadAudio(audio);
     restoreProgress(audio, article);
     rememberCurrentEpisode(audio, article);
-    const state = requestedState || episodeState(article);
+    const state = { ...(requestedState || episodeState(article)), storageIdentity: audio.storageIdentity };
     includePlaybackEntry(state);
     setPendingHtmlPlayerState(audio, state, article);
     recordPlaybackEvent("pending-player-shown", { id: state.id, title: state.title });
@@ -2437,6 +2548,10 @@
   function resumeLast() {
     const saved = resumableEpisode();
     if (!saved?.id) return;
+    if (saved.src) {
+      if (!toggleCurrentEpisode(saved.id)) playQueuedEntry(saved);
+      return;
+    }
     const article = Array.from(document.querySelectorAll("[data-episode-id]"))
       .find((candidate) => candidate.dataset.episodeId === saved.id);
     if (article) {
@@ -2495,9 +2610,8 @@
     audio.addEventListener("pause", () => {
       const state = episodeState(article);
       recordPlaybackEvent("audio-pause", { id: state?.id, title: state?.title, position: audio.currentTime });
-      if (playerClosed && closingAudio === audio) return;
+      if (audio !== activeAudio || closingAudio === audio) return;
       saveCurrentProgress(audio, article);
-      if (closingAudio === audio) return;
       if (audio === activeAudio) {
         setPlayerState(audio, article);
         syncNativeNotification(audio, episodeState(article), false, { force: true });
@@ -2574,6 +2688,7 @@
     const closePlayer = () => {
       const audio = activeAudio;
       const article = activeEpisode;
+      const state = activeState;
       const nativeState = activeNativeState;
       if (player) player.hidden = true;
       setPlayerExpanded(false);
@@ -2592,7 +2707,9 @@
       if (audio) {
         closingAudio = audio;
         audio.pause();
-        saveCurrentProgress(audio, article);
+        if (article) saveCurrentProgress(audio, article);
+        else if (state) saveCurrentStateProgress(audio, state);
+        if (audio.parentElement === audioDock) audio.remove();
         stopNativeNotification();
       }
       if (nativeState) {
@@ -2629,23 +2746,8 @@
     };
 
     playerToggle?.addEventListener("click", () => {
-      if (activeNativeState) {
-        if (!activeNativePlaying && window.TorahPodStorage?.progressHeld(activeNativeState.id)) {
-          playNativeState(activeNativeState);
-          return;
-        }
-        try {
-          nativeAudioBridge()?.toggle();
-          activeNativePlaying = !activeNativePlaying;
-          setPlayerToggle(activeNativePlaying);
-        } catch {
-          // Native toggle is best-effort.
-        }
-        return;
-      }
-      if (!activeAudio) return;
-      if (activeAudio.paused) resumeHtmlPlayback();
-      else activeAudio.pause();
+      if (!activeState || toggleCurrentEpisode(activeState.id)) return;
+      playQueuedEntry(activeState);
     });
     playerPrev?.addEventListener("click", () => playAdjacentQueued(-1));
     playerNext?.addEventListener("click", () => playAdjacentQueued(1));
@@ -3313,7 +3415,7 @@
         if (!article) return;
         event.preventDefault();
         if (episodeAction.matches("[data-episode-play]")) {
-          playEpisode(article);
+          if (!toggleCurrentEpisode(article.dataset.episodeId)) playEpisode(article);
         } else if (episodeAction.matches("[data-queue-add]")) {
           toggleQueued(article);
         } else if (episodeAction.matches("[data-queue-next]")) {
@@ -3404,11 +3506,17 @@
       const playQueue = event.target.closest?.("[data-queue-play]");
       if (playQueue) {
         event.preventDefault();
-        const entry = queueEntries().find((item) => item.id === playQueue.dataset.queuePlay);
+        const id = playQueue.dataset.queuePlay;
+        const entry = id === currentQueueId() ? activeState : queueEntries().find((item) => item.id === id);
         if (entry) {
           closeDrawers();
-          playQueuedEntry(entry);
+          if (!toggleCurrentEpisode(entry.id)) playQueuedEntry(entry);
         }
+        return;
+      }
+      if (event.target.closest?.("[data-queue-start]")) {
+        const entry = upcomingQueueEntries()[0];
+        if (entry) playQueuedEntry(entry);
       }
     });
     document.addEventListener("keydown", (event) => {
@@ -4027,6 +4135,12 @@
   }
 
   document.addEventListener("torahpod:storagechange", () => {
+    const identity = window.TorahPodStorage?.identity();
+    if (queueHistoryIdentity !== identity) {
+      queueHistoryIdentity = identity;
+      queueHistory.length = 0;
+      historyReplayId = "";
+    }
     updateFollowButtons();
     updateLibraryAndQueueUi();
     updateVisibleEpisodeActions();
