@@ -16,7 +16,9 @@ test('playback start uses current stored cloud progress and ignores completed or
   assert.equal(context.resume({id:'example',duration:300}),36);
   saved={position:36,duration:300,completed:true};assert.equal(context.resume({id:'example'}),0);
   saved={position:'corrupt'};assert.equal(context.resume({id:'example'}),0);
-  saved={position:290,duration:300};assert.equal(context.resume({id:'example'}),0);
+  saved={position:290,duration:300};assert.equal(context.resume({id:'example'}),290);
+  saved={position:300,duration:300};assert.equal(context.resume({id:'example'}),0);
+  saved={position:5,duration:12};assert.equal(context.resume({id:'example'}),5);
 });
 
 test("Android device theme and explicit override remain independent", () => {
