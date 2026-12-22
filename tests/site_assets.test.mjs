@@ -101,6 +101,22 @@ test("Escape without overlays preserves the route; Android Back still navigates"
   assert.equal(backs, 1);
 });
 
+test("Android Back replaces a directly opened destination with Home when no history exists", () => {
+  const calls = [];
+  const location = { href: "https://torah-pod.pages.dev/queue/" };
+  const handleAppBack = appFunction("function handleAppBack", {
+    document: { activeElement: { closest: () => null }, querySelector: () => null },
+    wideEpisodeMenus: { matches: false }, player: null,
+    history: { length: 1 }, location, URL,
+    siteRootPath: () => "/", isSamePageUrl: (url) => url.href === location.href,
+    navigateTo: (url, options) => calls.push([url, options.push, options.replace]),
+  });
+  assert.equal(handleAppBack(), true);
+  assert.deepEqual(calls, [["https://torah-pod.pages.dev/", false, true]]);
+  location.href = "https://torah-pod.pages.dev/";
+  assert.equal(handleAppBack(), false);
+});
+
 test("queue move announces position only for a successful user action", () => {
   let entries = [{ id: "first", title: "First" }, { id: "second", title: "Second" }];
   const announcements = [];
@@ -526,10 +542,10 @@ test("in-place navigation rejects invalid responses and only the newest request 
     assert.match(content, /navigationTimedOut = true/);
     assert.match(content, /window\.clearTimeout\(navigationTimeout\)/);
     assert.match(content, /error\?\.name === "AbortError" && !navigationTimedOut/);
-    assert.match(content, /function showNavigationFailure\(url, push\)/);
+    assert.match(content, /function showNavigationFailure\(url, push, replace = false\)/);
     assert.match(content, /retry\.textContent = t\("navigation_retry"\)/);
-    assert.match(content, /navigateTo\(url, \{ push \}\)/);
-    assert.match(content, /showNavigationFailure\(url\.href, push\)/);
+    assert.match(content, /navigateTo\(url, \{ push, replace \}\)/);
+    assert.match(content, /showNavigationFailure\(url\.href, push, replace\)/);
   }
 });
 

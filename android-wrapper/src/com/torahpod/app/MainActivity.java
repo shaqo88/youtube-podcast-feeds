@@ -27,6 +27,8 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import android.webkit.JsPromptResult;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
@@ -48,6 +50,8 @@ import org.json.JSONObject;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
+    private OnBackInvokedCallback backCallback;
+    private boolean handlingBack;
     private static final String START_URL = BuildConfig.TRUSTED_ORIGIN + "/";
     private static final int PULL_REFRESH_THRESHOLD_DP = 92;
     // A cold WebView startup or first uncached Pages response can take longer
@@ -67,6 +71,7 @@ public class MainActivity extends Activity {
     private float pullStartX = 0f;
     private float pullStartY = 0f;
     private boolean pullTracking = false;
+    private int pullGesture = 0;
     private boolean pullReady = false;
     private boolean pullRefreshing = false;
     private boolean mainFrameLoadFailed = false;
@@ -240,6 +245,10 @@ public class MainActivity extends Activity {
         root.addView(startupOverlay);
         setContentView(root);
         root.requestApplyInsets();
+        if (Build.VERSION.SDK_INT >= 33) {
+            backCallback = this::handleAppBack;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
+        }
         accountAuth = new NativeAccountAuth(this, this::publishAuthState);
         registerNativeAudioReceiver();
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
@@ -466,17 +475,32 @@ public class MainActivity extends Activity {
                 case MotionEvent.ACTION_DOWN:
                     pullStartX = event.getRawX();
                     pullStartY = event.getRawY();
-                    pullTracking = pageInteractive && webView.getScrollY() == 0;
+                    pullTracking = false;
                     pullReady = false;
+                    int gesture = ++pullGesture;
+                    if (pageInteractive && webView.getScrollY() == 0 && webView.getWidth() > 0 && webView.getHeight() > 0) {
+                        double x = event.getX() / webView.getWidth();
+                        double y = event.getY() / webView.getHeight();
+                        // The player owns scrolling and dismissal gestures, including while the page is at its top.
+                        webView.evaluateJavascript(
+                            "!document.querySelector('[data-player].is-expanded') && "
+                                + "!document.elementFromPoint(innerWidth*" + x + ",innerHeight*" + y + ")?.closest('[data-player]')",
+                            value -> {
+                                if (gesture == pullGesture && "true".equals(value)) pullTracking = true;
+                            }
+                        );
+                    }
                     break;
                 case MotionEvent.ACTION_MOVE:
                     handlePullMove(event.getRawX(), event.getRawY());
                     break;
                 case MotionEvent.ACTION_UP:
+                    pullGesture++;
                     handlePullRelease();
                     break;
                 case MotionEvent.ACTION_CANCEL:
                 case MotionEvent.ACTION_POINTER_DOWN:
+                    pullGesture++;
                     pullTracking = false;
                     pullReady = false;
                     hideRefreshIndicator();
@@ -775,25 +799,36 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        handleAppBack();
+    }
+
+    private void handleAppBack() {
+        if (handlingBack || isFinishing()) return;
         if (webView == null) {
-            super.onBackPressed();
+            moveTaskToBack(true);
             return;
         }
+        handlingBack = true;
         webView.evaluateJavascript(
             "(window.TorahPodHandleBack && window.TorahPodHandleBack()) === true",
             value -> {
+                handlingBack = false;
+                if (isFinishing() || isDestroyed()) return;
                 if ("true".equals(value)) return;
                 if (webView != null && webView.canGoBack()) {
                     webView.goBack();
                     return;
                 }
-                MainActivity.super.onBackPressed();
+                moveTaskToBack(true);
             }
         );
     }
 
     @Override
     protected void onDestroy() {
+        if (Build.VERSION.SDK_INT >= 33 && backCallback != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+        }
         loadHandler.removeCallbacks(loadTimeout);
         if (accountAuth != null) accountAuth.close();
         unregisterNativeAudioReceiver();

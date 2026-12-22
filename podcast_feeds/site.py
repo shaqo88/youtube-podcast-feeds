@@ -925,6 +925,7 @@ def _page(title: str, body: str, *, site_config: SiteConfig, relative_prefix: st
       <button class="player-queue-nav" type="button" data-player-next data-i18n-aria="next_queue" aria-label="{HE["next_queue"]}">{_ui_icon("next")}</button>
       <button class="player-mute" type="button" data-player-mute aria-pressed="false" aria-label="{HE['mute']}">{_ui_icon("volume")}</button>
     </div>
+    <button class="player-mini-close" type="button" data-player-mini-close data-i18n-aria="player_close" aria-label="{HE["player_close"]}">{_ui_icon("close")}</button>
     <div class="player-secondary-controls">
       <button class="player-speed" type="button" data-player-speed data-i18n-aria="playback_speed" aria-label="{HE["playback_speed"]}">1x</button>
       <a class="player-queue-link" href="{queue}" data-app-route="/queue/">{_ui_icon("queue")}<span data-i18n="open_queue">{HE["open_queue"]}</span></a>
