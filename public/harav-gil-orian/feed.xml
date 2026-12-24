@@ -14,7 +14,7 @@
       <link>https://youtube.com/@haravgil</link>
     </image>
     <language>he</language>
-    <lastBuildDate>Thu, 19 Nov 2026 02:43:48 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:01:57 +0000</lastBuildDate>
     <itunes:author>הרב גיל אוריאן</itunes:author>
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Judaism" />
@@ -25,6 +25,16 @@
       <itunes:name>Torah Pod</itunes:name>
       <itunes:email>torahyoupod@gmail.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>הרב גיל  מאמר ויגש אילו יהודה תרס״ו שיעו 1</title>
+      <link>https://www.youtube.com/watch?v=Tld95tsC9wA</link>
+      <description>הרב גיל  מאמר ויגש אילו יהודה תרס״ו שיעו 1</description>
+      <guid isPermaLink="false">yt:video:Tld95tsC9wA</guid>
+      <enclosure url="https://pub-b400aa4c88824b35b3f15c2b1559fb97.r2.dev/harav-gil-orian/Tld95tsC9wA-9de0a3de7010d6e6.mp3" length="38353196" type="audio/mpeg" />
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <itunes:duration>4794</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+    </item>
     <item>
       <title>הרב גיל המשך תרס״ו תקעו בחודש שופר שיעור 3</title>
       <link>https://www.youtube.com/watch?v=i8xstlxd_Ys</link>
