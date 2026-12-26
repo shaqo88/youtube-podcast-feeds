@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-26T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7466,
+  "episode_count": 7470,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -13,16 +13,70 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1921,
+      "episode_count": 1922,
       "latest_episode": {
-        "title": "בגלות הכי חשוכה - הגאולה כבר נובטת 🌱 הרב אלימלך בידרמן • פרשת שמות תשפ״ז (2027) | עלונימייל",
+        "title": "אין רגע בלי השגחה - הסוד שמשנה הכול 👁️ הרב זמיר כהן • פרשת שמות תשפ״ז (2027) | עלונימייל",
         "published": "20261226",
-        "url": "https://media.transistor.fm/d66c6551/dde01c74.mp3"
+        "url": "https://media.transistor.fm/894644f2/76de246a.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://feeds.transistor.fm/alonimail",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "hynvka-rav-shlmh-yhvdh-bary",
+      "enabled": true,
+      "title": "הינוקא - הרב שלמה יהודה בארי",
+      "author": "הינוקא",
+      "feed_url": "https://anchor.fm/s/fe83d818/podcast/rss",
+      "website_url": "https://podcasters.spotify.com/pod/show/---9258",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
+      },
+      "episode_count": 182,
+      "latest_episode": {
+        "title": "הדאגות לא פותרות כלום | הגאון הינוקא בשיחה מרגשת בבית הרפואה שיבא - תל השומר",
+        "published": "20261226",
+        "url": "https://anchor.fm/s/fe83d818/podcast/play/131990970/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440213615-44100-2-a5454dc0f072e.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/fe83d818/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "shyavry-rav-nchmnsvn",
+      "enabled": true,
+      "title": "שיעורי הרב נחמנסון",
+      "author": "הרב יהודה לייב נחמנסון",
+      "feed_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "website_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
+      },
+      "episode_count": 773,
+      "latest_episode": {
+        "title": "האמנות של הצבת גבולות – על פי תורת החסידות (סוד ספירת הגבורה)▪️הרב נחמנסון▪️(בית חב\"ד רמת גן)",
+        "published": "20261226",
+        "url": "https://media.transistor.fm/5264de60/ca0226ce.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -58,33 +112,6 @@
       ]
     },
     {
-      "slug": "hynvka-rav-shlmh-yhvdh-bary",
-      "enabled": true,
-      "title": "הינוקא - הרב שלמה יהודה בארי",
-      "author": "הינוקא",
-      "feed_url": "https://anchor.fm/s/fe83d818/podcast/rss",
-      "website_url": "https://podcasters.spotify.com/pod/show/---9258",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
-      },
-      "episode_count": 180,
-      "latest_episode": {
-        "title": "מעלת העליות והגבהת הספר תורה - שאלות ותשובות בהלכה ובהשקפה עם הגאון הינוקא",
-        "published": "20261225",
-        "url": "https://anchor.fm/s/fe83d818/podcast/play/131998645/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440224668-44100-2-de96e856d7159.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://anchor.fm/s/fe83d818/podcast/rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
       "slug": "rabbi-elimelech-biderman-hrh-tz-r-alymlch-bydrmn-shlyt-a",
       "enabled": true,
       "title": "Rabbi Elimelech Biderman הרה\"צ ר' אלימלך בידרמן שליט\"א",
@@ -102,33 +129,6 @@
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/d6ba26fc/podcast/rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "shyavry-rav-nchmnsvn",
-      "enabled": true,
-      "title": "שיעורי הרב נחמנסון",
-      "author": "הרב יהודה לייב נחמנסון",
-      "feed_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-      "website_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
-      },
-      "episode_count": 772,
-      "latest_episode": {
-        "title": "יהודי טעה ובישל בשבת - מה עושים עם האוכל?▪️הרב נחמנסון▪️(בית כנסת חב\"ד כפר סבא)",
-        "published": "20261225",
-        "url": "https://media.transistor.fm/eb4c9fcc/32c337a6.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -177,7 +177,7 @@
       },
       "episode_count": 17,
       "latest_episode": {
-        "title": "הרב גיל  מאמר ויגש אילו יהודה תרס״ו שיעו 1",
+        "title": "הרב גיל המשך תרס״ו מאמר ויגש אילו יהודה שיעור 1",
         "published": "20261224",
         "url": "https://pub-b400aa4c88824b35b3f15c2b1559fb97.r2.dev/harav-gil-orian/Tld95tsC9wA-9de0a3de7010d6e6.mp3"
       },
