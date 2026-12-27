@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-27T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7475,
+  "episode_count": 7478,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -13,16 +13,43 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1924,
+      "episode_count": 1925,
       "latest_episode": {
-        "title": "קופסה שמתחממת מעצמה בפריז - מותר בשבת? 🥫 הרב יצחק יוסף • פרשת ויחי תשפ״ז (2026) | עלונימייל",
+        "title": "עשית הכול ועדיין חשוך? היסוד של החפץ חיים ✨ הרב שניר גואטה • פרשת שמות תשפ״ז (2027) | עלונימייל",
         "published": "20261227",
-        "url": "https://media.transistor.fm/f53a26fa/b6024035.mp3"
+        "url": "https://media.transistor.fm/601e3a76/58b96a1f.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://feeds.transistor.fm/alonimail",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "frsht-hshbva-nfsh-vfrktykh",
+      "enabled": true,
+      "title": "פרשת השבוע - נפש ופרקטיקה",
+      "author": "הרב שבתי סלבטיצקי",
+      "feed_url": "https://feeds.captivate.fm/rslavatitsky/",
+      "website_url": "https://rslavatitsky.captivate.fm",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A4%D7%A8%D7%A9%D7%AA-%D7%94%D7%A9%D7%91%D7%95%D7%A2-%D7%A0%D7%A4%D7%A9-%D7%95%D7%A4%D7%A8%D7%A7%D7%98%D7%99%D7%A7%D7%94/id1609388814?uo=4"
+      },
+      "episode_count": 310,
+      "latest_episode": {
+        "title": "איך ממשיכים להאמין בה׳ כשהלב צועק למה? | פרשת שמות",
+        "published": "20261227",
+        "url": "https://episodes.captivate.fm/episode/d20bd684-da5e-472e-b60b-fcbc03866b44.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.captivate.fm/rslavatitsky/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -67,7 +94,7 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
       },
-      "episode_count": 774,
+      "episode_count": 775,
       "latest_episode": {
         "title": "איך להפסיק לחיות לפי מה שאחרים חושבים עליך?▪️הרב נחמנסון▪️(בית חב\"ד רמת גן)",
         "published": "20261227",
@@ -403,33 +430,6 @@
         {
           "type": "existing_feed",
           "identity": "https://rss.buzzsprout.com/217776.rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "frsht-hshbva-nfsh-vfrktykh",
-      "enabled": true,
-      "title": "פרשת השבוע - נפש ופרקטיקה",
-      "author": "הרב שבתי סלבטיצקי",
-      "feed_url": "https://feeds.captivate.fm/rslavatitsky/",
-      "website_url": "https://rslavatitsky.captivate.fm",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A4%D7%A8%D7%A9%D7%AA-%D7%94%D7%A9%D7%91%D7%95%D7%A2-%D7%A0%D7%A4%D7%A9-%D7%95%D7%A4%D7%A8%D7%A7%D7%98%D7%99%D7%A7%D7%94/id1609388814?uo=4"
-      },
-      "episode_count": 309,
-      "latest_episode": {
-        "title": "אני מרגיש תקוע בחיים שלא בחרתי. מה עושים עם זה? | פרשת ויחי",
-        "published": "20261220",
-        "url": "https://episodes.captivate.fm/episode/fd45dfb2-55b4-4437-a8a7-d10d190cfb44.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.captivate.fm/rslavatitsky/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
