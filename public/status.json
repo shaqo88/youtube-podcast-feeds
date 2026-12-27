@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-27T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7479,
+  "episode_count": 7481,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -13,11 +13,11 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1926,
+      "episode_count": 1927,
       "latest_episode": {
-        "title": "מילה אחת טובה משנה חיים 💬 הרב מאיר אבוחצירא • פרשת ויחי תשפ״ז (2026) | עלונימייל",
+        "title": "למה מתפללים בקברי צדיקים ומה מותר לבקש? ✨ הרב מרדכי נויגרשל • פרשת שמות תשפ״ז (2027) | עלונימייל",
         "published": "20261227",
-        "url": "https://media.transistor.fm/27807c1c/6d232a69.mp3"
+        "url": "https://media.transistor.fm/4939217c/a1de693c.mp3"
       },
       "sources": [
         {
@@ -67,7 +67,7 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
       },
-      "episode_count": 184,
+      "episode_count": 185,
       "latest_episode": {
         "title": "מסירות הנפש של רבי נתן מברסלב | הגאון הינוקא לכבוד יומא דהילולא עשרה בטבת",
         "published": "20261227",
@@ -77,6 +77,33 @@
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/fe83d818/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "lchyvt-chsydvt-mamry-chsydvt",
+      "enabled": true,
+      "title": "לחיות חסידות - מאמרי חסידות",
+      "author": "הרב אשר פרקש",
+      "feed_url": "https://feeds.captivate.fm/rabbi_osher_farkash_maamarim/",
+      "website_url": "https://rabbi_osher_farkash_maamarim.captivate.fm",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%9C%D7%97%D7%99%D7%95%D7%AA-%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA-%D7%9E%D7%90%D7%9E%D7%A8%D7%99-%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/id1521182392?uo=4"
+      },
+      "episode_count": 1000,
+      "latest_episode": {
+        "title": "(מאמר ד״ה באתי לגני תשכ״ז חלק ב (סיכום סעיפים ד-ז",
+        "published": "20261227",
+        "url": "https://episodes.captivate.fm/episode/b9e61f02-4050-4d70-b247-be0fab445c57.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.captivate.fm/rabbi_osher_farkash_maamarim/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -242,33 +269,6 @@
           "start_date": "2026-01-01",
           "delivery_mode": "",
           "scan_limit_per_tab": 300,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "lchyvt-chsydvt-mamry-chsydvt",
-      "enabled": true,
-      "title": "לחיות חסידות - מאמרי חסידות",
-      "author": "הרב אשר פרקש",
-      "feed_url": "https://feeds.captivate.fm/rabbi_osher_farkash_maamarim/",
-      "website_url": "https://rabbi_osher_farkash_maamarim.captivate.fm",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%9C%D7%97%D7%99%D7%95%D7%AA-%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA-%D7%9E%D7%90%D7%9E%D7%A8%D7%99-%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/id1521182392?uo=4"
-      },
-      "episode_count": 1000,
-      "latest_episode": {
-        "title": "מאמר ד״ה באתי לגני תשכ״ז - עיונים א",
-        "published": "20261224",
-        "url": "https://episodes.captivate.fm/episode/471290f1-5872-4f2e-a998-329a64c86b74.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.captivate.fm/rabbi_osher_farkash_maamarim/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
           "max_episodes_per_run": null
         }
       ]
