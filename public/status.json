@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T00:00:00Z",
+  "generated_at": "2026-12-27T00:00:00Z",
   "show_count": 22,
-  "episode_count": 7470,
+  "episode_count": 7475,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -13,11 +13,11 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1922,
+      "episode_count": 1924,
       "latest_episode": {
-        "title": "אין רגע בלי השגחה - הסוד שמשנה הכול 👁️ הרב זמיר כהן • פרשת שמות תשפ״ז (2027) | עלונימייל",
-        "published": "20261226",
-        "url": "https://media.transistor.fm/894644f2/76de246a.mp3"
+        "title": "קופסה שמתחממת מעצמה בפריז - מותר בשבת? 🥫 הרב יצחק יוסף • פרשת ויחי תשפ״ז (2026) | עלונימייל",
+        "published": "20261227",
+        "url": "https://media.transistor.fm/f53a26fa/b6024035.mp3"
       },
       "sources": [
         {
@@ -40,16 +40,43 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
       },
-      "episode_count": 182,
+      "episode_count": 184,
       "latest_episode": {
-        "title": "הדאגות לא פותרות כלום | הגאון הינוקא בשיחה מרגשת בבית הרפואה שיבא - תל השומר",
-        "published": "20261226",
-        "url": "https://anchor.fm/s/fe83d818/podcast/play/131990970/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440213615-44100-2-a5454dc0f072e.mp3"
+        "title": "מסירות הנפש של רבי נתן מברסלב | הגאון הינוקא לכבוד יומא דהילולא עשרה בטבת",
+        "published": "20261227",
+        "url": "https://anchor.fm/s/fe83d818/podcast/play/131991347/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440214226-44100-2-27d5d2139506c.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/fe83d818/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "shyavry-rav-nchmnsvn",
+      "enabled": true,
+      "title": "שיעורי הרב נחמנסון",
+      "author": "הרב יהודה לייב נחמנסון",
+      "feed_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "website_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
+      },
+      "episode_count": 774,
+      "latest_episode": {
+        "title": "איך להפסיק לחיות לפי מה שאחרים חושבים עליך?▪️הרב נחמנסון▪️(בית חב\"ד רמת גן)",
+        "published": "20261227",
+        "url": "https://media.transistor.fm/ffa42c9e/65a4e2b3.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -77,33 +104,6 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.captivate.fm/iyunhebrew/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "shyavry-rav-nchmnsvn",
-      "enabled": true,
-      "title": "שיעורי הרב נחמנסון",
-      "author": "הרב יהודה לייב נחמנסון",
-      "feed_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-      "website_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
-      },
-      "episode_count": 773,
-      "latest_episode": {
-        "title": "האמנות של הצבת גבולות – על פי תורת החסידות (סוד ספירת הגבורה)▪️הרב נחמנסון▪️(בית חב\"ד רמת גן)",
-        "published": "20261226",
-        "url": "https://media.transistor.fm/5264de60/ca0226ce.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -254,7 +254,7 @@
       "feed_url": "https://torah-pod.pages.dev/nachmanson/feed.xml",
       "website_url": "https://www.youtube.com/channel/UCo1meCzdI-qJLYl_wtQpFSQ",
       "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%90%D7%9C%D7%97%D7%A0%D7%9F-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1876969234?uo=4",
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%90%D7%9C%D7%97%D7%A0%D7%9F-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1879359742?uo=4",
         "spotify": "https://open.spotify.com/show/4L5uYe7yGitsip9lnh44yL",
         "amazon": "https://music.amazon.com/podcasts/c845e46a-4f59-4ca1-9894-4cdd26dfca78"
       },
