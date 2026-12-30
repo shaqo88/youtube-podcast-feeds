@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-30T00:00:00Z",
   "show_count": 34,
-  "episode_count": 17685,
+  "episode_count": 17706,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -13,7 +13,7 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1933,
+      "episode_count": 1934,
       "latest_episode": {
         "title": "פרעה ידע מי הציל את מצרים - אז למה כפר בטובה? 🙏 הרב יגאל כהן • פרשת שמות תשפ״ז (2027) | עלונימייל",
         "published": "20261230",
@@ -31,6 +31,31 @@
       ]
     },
     {
+      "slug": "best-shiurim",
+      "enabled": true,
+      "title": "BEST SHIURIM",
+      "author": "BEST SHIURIM",
+      "feed_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+      "website_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+      "platforms": {},
+      "episode_count": 3668,
+      "latest_episode": {
+        "title": "Rab Yosef Tawil - Muktzé Majmat Jesarón Kis",
+        "published": "20261230",
+        "url": "https://www.ivoox.com/rab-yosef-tawil-muktze-majmat-jesaron-kis_mf_186104267_feed_1.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
       "slug": "hynvka-rav-shlmh-yhvdh-bary",
       "enabled": true,
       "title": "הינוקא - הרב שלמה יהודה בארי",
@@ -40,16 +65,68 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
       },
-      "episode_count": 191,
+      "episode_count": 193,
       "latest_episode": {
-        "title": "הינוקא הרב שלמה יהודה - בשיעור מיוחד בחיתום השנה למערכת \"קו הינוקא\" - The Yenouka",
+        "title": "הינוקא • תיעוד רגעים משמחת חג במעמד הקבלת פני רבו וברכת חג בהשתתפות מרנן ורבנן | סוכות תש\"פ ירושלים",
         "published": "20261230",
-        "url": "https://anchor.fm/s/fe83d818/podcast/play/132012720/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440244646-44100-2-29ee5857317cd8.mp3"
+        "url": "https://anchor.fm/s/fe83d818/podcast/play/132012950/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440245249-44100-2-acc105304de6b8.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/fe83d818/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "rabbi-elimelech-biderman-hrh-tz-r-alymlch-bydrmn-shlyt-a",
+      "enabled": true,
+      "title": "Rabbi Elimelech Biderman הרה\"צ ר' אלימלך בידרמן שליט\"א",
+      "author": "הרה\"צ ר' אלימלך בידרמן שליט\"א",
+      "feed_url": "https://anchor.fm/s/d6ba26fc/podcast/rss",
+      "website_url": "https://anchor.fm/rabbi-elimelech",
+      "platforms": {},
+      "episode_count": 608,
+      "latest_episode": {
+        "title": "אידיש - פרשת שמות כ' טבת תשפ\"ז",
+        "published": "20261230",
+        "url": "https://anchor.fm/s/d6ba26fc/podcast/play/132659246/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-30%2F7bb4fb8b-633c-9760-63c6-81a2d7bf24e7.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/d6ba26fc/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "rav-g-yykvbsvn-hfvdkast",
+      "enabled": true,
+      "title": "הרב ג'ייקובסון • הפודקאסט",
+      "author": "הרב יוסף יצחק ג'ייקובסון",
+      "feed_url": "https://feeds.captivate.fm/rjacobson/",
+      "website_url": "https://rjacobson.captivate.fm",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%A8%D7%91-%D7%92%D7%99%D7%99%D7%A7%D7%95%D7%91%D7%A1%D7%95%D7%9F-%D7%94%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98/id1603284558?uo=4"
+      },
+      "episode_count": 310,
+      "latest_episode": {
+        "title": "מה קורה כשמפסיקים לפחד לנסות? שיעור מטלטל מבת פרעה | פרשת שמות",
+        "published": "20261230",
+        "url": "https://episodes.captivate.fm/episode/4eb82107-5699-43e1-a7be-b89d28394f82.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.captivate.fm/rjacobson/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -77,6 +154,56 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "tanya-rabbi-gordon",
+      "enabled": true,
+      "title": "Tanya With Rabbi Gordon",
+      "author": "Rabbi Gordon",
+      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "platforms": {},
+      "episode_count": 21,
+      "latest_episode": {
+        "title": "Tanya: Chapter 12 - Part 2",
+        "published": "20261230",
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4993891.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830186283&sig=NM1rMb%2bp4FKNY8Ut2eJ5LJXOiYo%3d"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "tora-cast",
+      "enabled": true,
+      "title": "Тора-каст",
+      "author": "Rabbi Velvel Belinsky",
+      "feed_url": "https://feeds.castos.com/q4kp1",
+      "website_url": "https://feeds.castos.com/q4kp1",
+      "platforms": {},
+      "episode_count": 150,
+      "latest_episode": {
+        "title": "Зачем евреи ходят в синагогу?",
+        "published": "20261230",
+        "url": "https://episodes.castos.com/606355e9c64958-27059064/2713911/c1e-o3korfn9j11igx68z-dmm06848ir8g-s1df80.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.castos.com/q4kp1",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -114,23 +241,23 @@
       ]
     },
     {
-      "slug": "best-shiurim",
+      "slug": "yy-jacobson-all-classes",
       "enabled": true,
-      "title": "BEST SHIURIM",
-      "author": "BEST SHIURIM",
-      "feed_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
-      "website_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+      "title": "Rabbi YY Jacobson — All Classes",
+      "author": "Rabbi YY Jacobson",
+      "feed_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
+      "website_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
       "platforms": {},
-      "episode_count": 3654,
+      "episode_count": 1590,
       "latest_episode": {
-        "title": "Rab Shlomo Benhamu - El secreto de Elhanan #2",
-        "published": "20261229",
-        "url": "https://www.ivoox.com/rab-shlomo-benhamu-el-secreto-elhanan_mf_185997633_feed_1.mp3"
+        "title": "Wednesday Chassidus Class - Wednesday: Review Maamar Yafeh Sha'ah Achas - Part 2",
+        "published": "20261230",
+        "url": "https://mediafiles.theyeshiva.net/video_file/10075/Chassidus_-_Dec_30-00.00.21.975-02.53.04.893_audio.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
-          "identity": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+          "identity": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -326,31 +453,6 @@
       ]
     },
     {
-      "slug": "tanya-rabbi-gordon",
-      "enabled": true,
-      "title": "Tanya With Rabbi Gordon",
-      "author": "Rabbi Gordon",
-      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-      "platforms": {},
-      "episode_count": 21,
-      "latest_episode": {
-        "title": "Tanya: Chapter 12 - Part 1",
-        "published": "20261229",
-        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4993886.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830078206&sig=nMn7n8lOjIwqKbNHUFDYKwgcLmI%3d"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
       "slug": "the-parsha-podcast",
       "enabled": true,
       "title": "The Parsha Podcast",
@@ -376,31 +478,6 @@
       ]
     },
     {
-      "slug": "rabbi-elimelech-biderman-hrh-tz-r-alymlch-bydrmn-shlyt-a",
-      "enabled": true,
-      "title": "Rabbi Elimelech Biderman הרה\"צ ר' אלימלך בידרמן שליט\"א",
-      "author": "הרה\"צ ר' אלימלך בידרמן שליט\"א",
-      "feed_url": "https://anchor.fm/s/d6ba26fc/podcast/rss",
-      "website_url": "https://anchor.fm/rabbi-elimelech",
-      "platforms": {},
-      "episode_count": 607,
-      "latest_episode": {
-        "title": "עברית - פרשת שמות יח' טבת תשפ\"ז",
-        "published": "20261228",
-        "url": "https://anchor.fm/s/d6ba26fc/podcast/play/132459927/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-28%2Fe42028fc-f2dd-c71e-a8e0-16f0a24e0267.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://anchor.fm/s/d6ba26fc/podcast/rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
       "slug": "yoav-akrish",
       "enabled": true,
       "title": "פרשת השבוע במבט עכשווי",
@@ -418,31 +495,6 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.captivate.fm/rakrish/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "yy-jacobson-all-classes",
-      "enabled": true,
-      "title": "Rabbi YY Jacobson — All Classes",
-      "author": "Rabbi YY Jacobson",
-      "feed_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
-      "website_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
-      "platforms": {},
-      "episode_count": 1588,
-      "latest_episode": {
-        "title": "Review of Entire Maamar #1: The Tzaddik Is the Biggest Addict of All - Monday: Maamar Yafeh Sha'ah Achas #20",
-        "published": "20261228",
-        "url": "https://mediafiles.theyeshiva.net/video_file/ytdemo/output/yt_6b3287b84603a3.35247357_audio.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -653,58 +705,6 @@
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/73e1ba2c/podcast/rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "rav-g-yykvbsvn-hfvdkast",
-      "enabled": true,
-      "title": "הרב ג'ייקובסון • הפודקאסט",
-      "author": "הרב יוסף יצחק ג'ייקובסון",
-      "feed_url": "https://feeds.captivate.fm/rjacobson/",
-      "website_url": "https://rjacobson.captivate.fm",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%A8%D7%91-%D7%92%D7%99%D7%99%D7%A7%D7%95%D7%91%D7%A1%D7%95%D7%9F-%D7%94%D7%A4%D7%95%D7%93%D7%A7%D7%90%D7%A1%D7%98/id1603284558?uo=4"
-      },
-      "episode_count": 309,
-      "latest_episode": {
-        "title": "לחושך שלך יש תאריך תפוגה: מה ראה יעקב אבינו לפני שנסתלקה ממנו השכינה? | פרשת ויחי",
-        "published": "20261223",
-        "url": "https://episodes.captivate.fm/episode/d5d69291-fbc5-4b11-bd84-8cf5b038e42b.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.captivate.fm/rjacobson/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "tora-cast",
-      "enabled": true,
-      "title": "Тора-каст",
-      "author": "Rabbi Velvel Belinsky",
-      "feed_url": "https://feeds.castos.com/q4kp1",
-      "website_url": "https://feeds.castos.com/q4kp1",
-      "platforms": {},
-      "episode_count": 150,
-      "latest_episode": {
-        "title": "Как появились идолопоклоннические религии?",
-        "published": "20261223",
-        "url": "https://episodes.castos.com/606355e9c64958-27059064/2712017/c1e-x8x2pukppk7s4g89w-1ppj75rdb57g-ogztg1.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.castos.com/q4kp1",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
