@@ -34,7 +34,20 @@
       matches(showLanguage) { return selection.includes(showLanguage || "he"); },
     };
   }
-  globalThis.TorahPodDiscovery = { languages, validLanguage, normalize, createPreferences };
+  function bindLanguageChoices(fieldset, onChange) {
+    const choices = [...fieldset.querySelectorAll("[data-discovery-choice]")];
+    const all = fieldset.querySelector("[data-discovery-all]");
+    fieldset.addEventListener("change", (event) => {
+      if (event.target === all) onChange(all.checked ? [...languages] : []);
+      else onChange(choices.filter(choice => choice.checked).map(choice => choice.value));
+    });
+    return (selected) => {
+      choices.forEach(choice => { choice.checked = selected.includes(choice.value); });
+      all.checked = selected.length === choices.length;
+      all.indeterminate = !all.checked && selected.length > 0;
+    };
+  }
+  globalThis.TorahPodDiscovery = { languages, validLanguage, normalize, createPreferences, bindLanguageChoices };
 })();
 
 (() => {
@@ -2928,10 +2941,11 @@
     return 100;
   }
 
-  function rankPreparedEpisodes(query, episodes) {
+  function rankPreparedEpisodes(query, episodes, allowedShows = null) {
     const tokens = query.split(" ").filter(Boolean);
     const matches = [];
     for (const { item, text } of episodes) {
+      if (allowedShows && !allowedShows.has(item.show_slug)) continue;
       const score = preparedSearchScore(query, tokens, text);
       if (score > 0) matches.push({ item, score });
     }
@@ -3218,7 +3232,7 @@
     const filter = page.querySelector("[data-explore-filter]");
     const sort = page.querySelector("[data-explore-sort]");
     const render = () => {
-      syncChoices();
+      syncChoices(preferences.selection);
       const query = normalizeSearchText(filter.value);
       const ordered = [...cards].sort((a, b) => sort.value === "alpha"
         ? a.dataset.showTitle.localeCompare(b.dataset.showTitle, html.lang)
@@ -3232,26 +3246,12 @@
       page.querySelector("[data-explore-status]").textContent = `${t("podcast_results")} (${visible.toLocaleString(html.lang)})`;
       page.querySelector("[data-explore-empty]").hidden = visible > 0;
     };
-    const choices = [...page.querySelectorAll("[data-discovery-choice]")];
-    const all = page.querySelector("[data-discovery-all]");
-    const syncChoices = () => {
-      choices.forEach((choice) => { choice.checked = preferences.selection.includes(choice.value); });
-      if (all) {
-        all.checked = preferences.selection.length === choices.length;
-        all.indeterminate = !all.checked && preferences.selection.length > 0;
-      }
-    };
+    const syncChoices = TorahPodDiscovery.bindLanguageChoices(page.querySelector("[data-discovery-languages]"), selectLanguages);
     function selectLanguages(languages) {
       preferences.select(languages);
       document.dispatchEvent(new Event("torahpod:discoverychange"));
       render();
     }
-    choices.forEach((choice) => choice.addEventListener("change", () => {
-      selectLanguages(choices.filter((item) => item.checked).map((item) => item.value));
-    }));
-    all?.addEventListener("change", () => {
-      selectLanguages(all.checked ? TorahPodDiscovery.languages : []);
-    });
     page.querySelector("[data-discovery-widen]")?.addEventListener("click", () => {
       selectLanguages(TorahPodDiscovery.languages);
     });
@@ -3282,8 +3282,16 @@
     const podcastSection = podcastGrid.closest("section");
     const episodeSection = episodeList.closest("section");
     const originalRecent = episodeList.innerHTML;
+    const recentRows = Array.from(episodeList.children || [], row => ({
+      slug: row.dataset.episodeShowSlug, markup: row.outerHTML,
+    }));
     const podcastCards = Array.from(podcastGrid.querySelectorAll("[data-show-card]"));
     const showMap = new Map(podcastCards.map((card) => [card.dataset.showSlug, card]));
+    // Keep the filter with the search URL, independent of Discover and Home.
+    const languageFilter = page.querySelector("[data-search-languages]");
+    const params = new URLSearchParams(location.search);
+    let allowedShows = null;
+    const includesShow = slug => !allowedShows || allowedShows.has(slug);
     let episodeLimit = pageSize;
     let resultToken = 0;
     let searchTimer;
@@ -3306,6 +3314,7 @@
 
     const renderPodcasts = (query) => {
       const ranked = podcastCards
+        .filter(card => includesShow(card.dataset.showSlug))
         .map((card) => ({ card, score: query ? searchScore(query, card.dataset.showTitle, "", card.dataset.showAuthor) : 1 }))
         .filter(({ score }) => score > 0)
         .sort((left, right) => right.score - left.score || (right.card.dataset.showLatest || "").localeCompare(left.card.dataset.showLatest || ""));
@@ -3333,17 +3342,27 @@
       heading.dataset.i18n = searchingEpisodes ? "episode_results" : "recent_catalog";
       heading.textContent = t(heading.dataset.i18n);
       const podcastCount = renderPodcasts(query);
+      if (allowedShows?.size === 0) {
+        currentMatches = [];
+        renderEpisodes();
+        status.textContent = t("no_search_results");
+        return;
+      }
       if (!searchingEpisodes) {
         if (episodeSection) episodeSection.hidden = false;
         page.classList.add("has-episodes");
-        replaceEpisodeList(episodeList, originalRecent);
+        const fallback = allowedShows
+          ? recentRows.filter(row => includesShow(row.slug)).map(row => row.markup).join("")
+          : originalRecent;
+        replaceEpisodeList(episodeList, fallback);
         status.textContent = query ? t("search_start") : "";
         loadLatestMetadata().then((latest) => {
           if (token !== resultToken || !page.isConnected) return;
-          currentMatches = window.TorahPodListening.recentEpisodes(latest.shows.flatMap((show) => show.latest), null, pageSize);
-          if (currentMatches.length) renderEpisodes();
+          const recent = latest.shows.filter(show => includesShow(show.slug)).flatMap(show => show.latest);
+          currentMatches = window.TorahPodListening.recentEpisodes(recent, null, pageSize);
+          renderEpisodes();
         }).catch(() => {
-          if (token !== resultToken || !page.isConnected || originalRecent.trim()) return;
+          if (token !== resultToken || !page.isConnected || fallback.trim()) return;
           status.textContent = t("episodes_failed");
           if (retry) retry.hidden = false;
         });
@@ -3362,7 +3381,7 @@
             const show = showMap.get(item.show_slug);
             return { item, text: prepareSearchText(item.title, show?.dataset.showTitle, show?.dataset.showAuthor) };
           });
-          currentMatches = rankPreparedEpisodes(query, searchableEpisodes);
+          currentMatches = rankPreparedEpisodes(query, searchableEpisodes, allowedShows);
           const count = podcastCount + currentMatches.length;
           status.textContent = count
             ? t(count === 1 ? "search_one_result" : "search_result_count").replace("{count}", count.toLocaleString(html.lang))
@@ -3384,7 +3403,27 @@
       if (url.href !== location.href) history.replaceState(history.state, "", url.href);
       render();
     };
-    input.value = new URLSearchParams(location.search).get("q") || "";
+    input.value = params.get("q") || "";
+    if (languageFilter) {
+      const { languages, bindLanguageChoices } = TorahPodDiscovery;
+      const syncChoices = bindLanguageChoices(languageFilter, selected => {
+        selectLanguages(selected);
+        const url = new URL(location.href);
+        if (allowedShows) url.searchParams.set("langs", selected.join(",") || "none");
+        else url.searchParams.delete("langs");
+        history.replaceState(history.state, "", url.href);
+        render();
+      });
+      function selectLanguages(selected) {
+        syncChoices(selected);
+        allowedShows = selected.length === languages.length ? null : new Set(podcastCards
+          .filter(card => selected.includes(card.dataset.showLanguage))
+          .map(card => card.dataset.showSlug));
+      }
+      const requested = new Set(params.get("langs")?.split(","));
+      const valid = languages.filter(code => requested.has(code));
+      selectLanguages(valid.length ? valid : requested.has("none") ? [] : languages);
+    }
     input.addEventListener("input", updateQuery);
     clear?.addEventListener("click", () => {
       input.value = "";
