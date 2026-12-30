@@ -38,6 +38,16 @@ test("prepared ranking keeps date ties stable and returns original unmodified re
   assert.equal("score" in matches[0], false);
 });
 
+test("language filtering keeps only selected shows before paging ranked matches", () => {
+  const prepared = ["a", "b", "c"].map(show_slug => ({
+    item: { show_slug }, text: search.prepareSearchText("Torah"),
+  }));
+  const rank = slugs => Array.from(search.rankPreparedEpisodes("torah", prepared, new Set(slugs)), row => row.show_slug);
+  assert.deepEqual(rank(["a", "c"]), ["a", "c"]);
+  assert.deepEqual(rank([]), []);
+  assert.equal(search.rankPreparedEpisodes("torah", prepared).length, 3);
+});
+
 // Compatibility oracle: the pre-change algorithm. This intentionally stays
 // independent of the prepared scorer so a future ranking change is visible.
 function originalScore(query, title, show, author) {

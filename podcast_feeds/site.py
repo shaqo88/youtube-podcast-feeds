@@ -1539,6 +1539,20 @@ def _episode_published_date(episode: dict[str, Any]) -> date | None:
         return None
 
 
+def _language_filter(scope: str) -> str:
+    choices = "".join(
+        f'<label><input type="checkbox" value="{code}" data-discovery-choice><bdi lang="{code}">{name}</bdi></label>'
+        for code, name in LANGUAGE_NAMES.items()
+    )
+    return f"""<fieldset class="language-filter" data-{scope}-languages>
+          <legend data-i18n="discovery_languages">שפות הפודקאסטים</legend>
+          <div class="discovery-options">
+            {choices}
+            <label><input type="checkbox" data-discovery-all><span data-i18n="all_languages">כל השפות</span></label>
+          </div>
+        </fieldset>"""
+
+
 def _search_page(routed_cards: str, search_recent: str, *, site_config: SiteConfig) -> str:
     body = f"""
     <section class="section app-page-heading search-heading"><h1 data-i18n="search_catalog">{HE["search_catalog"]}</h1></section>
@@ -1549,6 +1563,7 @@ def _search_page(routed_cards: str, search_recent: str, *, site_config: SiteConf
         <input class="search" id="catalog-search" type="search" dir="auto" data-catalog-search data-i18n-placeholder="search_catalog_placeholder" placeholder="{HE["search_catalog_placeholder"]}" autocomplete="off">
         <button class="search-clear" type="button" data-search-clear data-i18n-aria="search_clear" aria-label="{HE["search_clear"]}" hidden>×</button>
       </div>
+      {_language_filter("search")}
       <div class="search-feedback">
         <p class="search-status" data-search-status role="status" aria-live="polite" aria-atomic="true"></p>
         <button class="button" type="button" data-search-retry data-i18n="navigation_retry" hidden>{HE["navigation_retry"]}</button>
@@ -1618,13 +1633,7 @@ def build_site(shows: list[ShowConfig]) -> None:
     <section class="section app-page-heading"><p class="kicker" data-i18n="brand_name">{BRAND_HE}</p><h1 data-i18n="explore_title">{HE['explore_title']}</h1><p class="muted" data-i18n="explore_subtitle">{HE['explore_subtitle']}</p></section>
     <section class="section" data-explore-page>
       <div class="destination-toolbar">
-        <fieldset data-discovery-languages>
-          <legend data-i18n="discovery_languages">שפות לגילוי</legend>
-          <div class="discovery-options">
-            {''.join(f'<label><input type="checkbox" value="{code}" data-discovery-choice><bdi lang="{code}">{name}</bdi></label>' for code, name in LANGUAGE_NAMES.items())}
-            <label><input type="checkbox" data-discovery-all><span data-i18n="all_languages">כל השפות</span></label>
-          </div>
-        </fieldset>
+        {_language_filter("discovery")}
         <label class="search-field"><span data-i18n="explore_filter">{HE['explore_filter']}</span><input class="search" type="search" data-explore-filter data-i18n-placeholder="explore_filter" placeholder="{HE['explore_filter']}" autocomplete="off"></label>
         <label class="explore-sort"><span data-i18n="sort">{HE['sort']}</span><select data-explore-sort data-i18n-aria="sort" aria-label="{HE['sort']}"><option value="recent" data-i18n="sort_recent">{HE['sort_recent']}</option><option value="alpha" data-i18n="sort_alpha">{HE['sort_alpha']}</option></select></label>
       </div>

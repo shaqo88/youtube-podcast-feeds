@@ -321,10 +321,10 @@ body.has-player { padding-bottom: calc(208px + var(--safe-bottom)); }
 .player-seek, .player-volume { direction: ltr; }
 .explore-sort { display: grid; gap: 5px; min-width: 160px; }
 [data-explore-page] .destination-toolbar { flex-wrap: wrap; background: transparent; }
-[data-discovery-languages] {
+.language-filter {
   flex: 1 1 100%; min-inline-size: 0; margin: 0; padding: 0; border: 0; color: var(--text);
 }
-[data-discovery-languages] legend { padding: 0; margin-block-end: 5px; font-weight: 600; }
+.language-filter legend { padding: 0; margin-block-end: 5px; font-weight: 600; }
 .discovery-options { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .discovery-options label {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px;
@@ -558,7 +558,7 @@ body.has-expanded-player { overflow: hidden; }
     align-items: start;
     column-gap: 24px;
   }
-  .search-page :is(.catalog-search, .search-feedback) { grid-column: 1 / -1; }
+  .search-page :is(.catalog-search, .language-filter, .search-feedback) { grid-column: 1 / -1; }
   .app-player.is-expanded {
     display: grid;
     inline-size: min(860px, calc(100vw - 48px));

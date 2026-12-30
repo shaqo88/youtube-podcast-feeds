@@ -95,6 +95,46 @@ try {
     }
     return route.continue();
   });
+  await page.goto(origin + "/search/");
+  const searchAll = page.locator("[data-search-languages] [data-discovery-all]");
+  const searchChoice = code => page.locator(`[data-search-languages] [value="${code}"]`);
+  const searchShows = page.locator("[data-search-podcast-catalog] [data-show-card]:visible");
+  const searchEpisodes = page.locator("[data-search-episode-results] article:visible");
+  const searchInput = page.locator("[data-catalog-search]");
+  const catalog = JSON.parse(await readFile("public/catalog.json", "utf8"));
+  const languageByShow = new Map(catalog.map(show => [show.slug, show.language]));
+  async function checkSearchLanguages(...allowed) {
+    await searchEpisodes.first().waitFor();
+    const shows = await searchShows.evaluateAll(nodes => nodes.map(node => node.dataset.showSlug));
+    const episodes = await searchEpisodes.evaluateAll(nodes => nodes.map(node => node.dataset.episodeShowSlug));
+    for (const slug of [...shows, ...episodes]) assert.ok(allowed.includes(languageByShow.get(slug)), slug);
+  }
+  assert.equal(await searchAll.isChecked(), true);
+  await searchAll.uncheck();
+  assert.equal(await searchShows.count(), 0);
+  assert.equal(await searchEpisodes.count(), 0);
+  await searchChoice("es").check();
+  assert.equal(await searchShows.count(), 3);
+  await checkSearchLanguages("es");
+  await searchInput.fill("torah");
+  await page.locator("[data-search-more]").click();
+  assert.equal(await searchEpisodes.count(), 40);
+  await checkSearchLanguages("es");
+  await searchChoice("en").check();
+  await page.reload();
+  assert.equal(await searchInput.inputValue(), "torah");
+  assert.equal(await searchChoice("es").isChecked(), true);
+  assert.equal(await searchChoice("en").isChecked(), true);
+  await checkSearchLanguages("es", "en");
+  await page.locator("[data-search-clear]").click();
+  await page.locator("[data-search-show-all]").click();
+  assert.equal(await searchShows.count(), 7);
+  await checkSearchLanguages("es", "en");
+  await searchAll.check();
+  assert.equal(await searchShows.count(), 34);
+  assert.equal(new URL(page.url()).searchParams.has("langs"), false);
+  await page.goto(origin + "/explore/");
+  assert.equal(await visible(), 2);
   await page.goto(origin + "/onboard/");
   const picker = page.locator("[data-language-select]");
   const podcast = page.locator("[data-show-language-input]");

@@ -34,5 +34,18 @@
       matches(showLanguage) { return selection.includes(showLanguage || "he"); },
     };
   }
-  globalThis.TorahPodDiscovery = { languages, validLanguage, normalize, createPreferences };
+  function bindLanguageChoices(fieldset, onChange) {
+    const choices = [...fieldset.querySelectorAll("[data-discovery-choice]")];
+    const all = fieldset.querySelector("[data-discovery-all]");
+    fieldset.addEventListener("change", (event) => {
+      if (event.target === all) onChange(all.checked ? [...languages] : []);
+      else onChange(choices.filter(choice => choice.checked).map(choice => choice.value));
+    });
+    return (selected) => {
+      choices.forEach(choice => { choice.checked = selected.includes(choice.value); });
+      all.checked = selected.length === choices.length;
+      all.indeterminate = !all.checked && selected.length > 0;
+    };
+  }
+  globalThis.TorahPodDiscovery = { languages, validLanguage, normalize, createPreferences, bindLanguageChoices };
 })();

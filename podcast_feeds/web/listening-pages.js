@@ -241,7 +241,7 @@
     const filter = page.querySelector("[data-explore-filter]");
     const sort = page.querySelector("[data-explore-sort]");
     const render = () => {
-      syncChoices();
+      syncChoices(preferences.selection);
       const query = normalizeSearchText(filter.value);
       const ordered = [...cards].sort((a, b) => sort.value === "alpha"
         ? a.dataset.showTitle.localeCompare(b.dataset.showTitle, html.lang)
@@ -255,26 +255,12 @@
       page.querySelector("[data-explore-status]").textContent = `${t("podcast_results")} (${visible.toLocaleString(html.lang)})`;
       page.querySelector("[data-explore-empty]").hidden = visible > 0;
     };
-    const choices = [...page.querySelectorAll("[data-discovery-choice]")];
-    const all = page.querySelector("[data-discovery-all]");
-    const syncChoices = () => {
-      choices.forEach((choice) => { choice.checked = preferences.selection.includes(choice.value); });
-      if (all) {
-        all.checked = preferences.selection.length === choices.length;
-        all.indeterminate = !all.checked && preferences.selection.length > 0;
-      }
-    };
+    const syncChoices = TorahPodDiscovery.bindLanguageChoices(page.querySelector("[data-discovery-languages]"), selectLanguages);
     function selectLanguages(languages) {
       preferences.select(languages);
       document.dispatchEvent(new Event("torahpod:discoverychange"));
       render();
     }
-    choices.forEach((choice) => choice.addEventListener("change", () => {
-      selectLanguages(choices.filter((item) => item.checked).map((item) => item.value));
-    }));
-    all?.addEventListener("change", () => {
-      selectLanguages(all.checked ? TorahPodDiscovery.languages : []);
-    });
     page.querySelector("[data-discovery-widen]")?.addEventListener("click", () => {
       selectLanguages(TorahPodDiscovery.languages);
     });
