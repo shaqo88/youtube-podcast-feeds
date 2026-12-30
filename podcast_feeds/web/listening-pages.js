@@ -259,22 +259,25 @@
     const all = page.querySelector("[data-discovery-all]");
     const syncChoices = () => {
       choices.forEach((choice) => { choice.checked = preferences.selection.includes(choice.value); });
-      if (all) { all.checked = preferences.selection.length === TorahPodDiscovery.languages.length; all.indeterminate = !all.checked && preferences.selection.length > 1; }
+      if (all) {
+        all.checked = preferences.selection.length === choices.length;
+        all.indeterminate = !all.checked && preferences.selection.length > 0;
+      }
     };
+    function selectLanguages(languages) {
+      preferences.select(languages);
+      document.dispatchEvent(new Event("torahpod:discoverychange"));
+      render();
+    }
     choices.forEach((choice) => choice.addEventListener("change", () => {
-      const selected = choices.filter((item) => item.checked).map((item) => item.value);
-      if (selected.length) { preferences.select(selected); document.dispatchEvent(new Event("torahpod:discoverychange")); }
-      syncChoices(); render();
+      selectLanguages(choices.filter((item) => item.checked).map((item) => item.value));
     }));
     all?.addEventListener("change", () => {
-      preferences.select(TorahPodDiscovery.languages); syncChoices();
-      document.dispatchEvent(new Event("torahpod:discoverychange")); render();
+      selectLanguages(all.checked ? TorahPodDiscovery.languages : []);
     });
     page.querySelector("[data-discovery-widen]")?.addEventListener("click", () => {
-      preferences.select(TorahPodDiscovery.languages); syncChoices();
-      document.dispatchEvent(new Event("torahpod:discoverychange")); render();
+      selectLanguages(TorahPodDiscovery.languages);
     });
-    syncChoices();
     filter.addEventListener("input", render);
     sort.addEventListener("change", render);
     document.addEventListener("torahpod:languagechange", render, { signal: listBindingsAbortController?.signal });

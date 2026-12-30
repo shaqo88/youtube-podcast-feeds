@@ -41,6 +41,19 @@ test("custom selections persist on reload and reset only for an actual language 
   reopened.select(languages);
   assert.deepEqual(createPreferences(local).selection, languages);
 });
+test("clearing every language persists until reselected or the interface changes", () => {
+  const local = storage();
+  const preferences = createPreferences(local);
+  preferences.select(languages);
+  preferences.select([]);
+  const reopened = createPreferences(local);
+  assert.deepEqual(reopened.selection, []);
+  assert.ok(languages.every(language => !reopened.matches(language)));
+  reopened.setLanguage("fr");
+  assert.deepEqual(reopened.selection, ["fr"]);
+  reopened.select(["unsupported"]);
+  assert.deepEqual(reopened.selection, ["fr"]);
+});
 test("invalid and unavailable storage preserve a valid in-memory selection", () => {
   assert.deepEqual(createPreferences(storage({ "torahpod-language": "bad", "torahpod-discovery-languages": "{}" })).selection, ["he"]);
   const unavailable = { getItem() { throw Error(); }, setItem() { throw Error(); } };

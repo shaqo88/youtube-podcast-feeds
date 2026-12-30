@@ -3,6 +3,8 @@
   const languages = ["he", "en", "ru", "fr", "es"];
   const validLanguage = (language) => languages.includes(language);
   const normalize = (value, fallback) => {
+    // An explicit empty array means the listener cleared all languages.
+    if (Array.isArray(value) && value.length === 0) return [];
     const selected = Array.isArray(value) ? languages.filter((language) => value.includes(language)) : [];
     return selected.length ? selected : [validLanguage(fallback) ? fallback : "he"];
   };

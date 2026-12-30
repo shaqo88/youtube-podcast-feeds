@@ -48,6 +48,25 @@ try {
   assert.equal(await visible(), 27);
   await page.locator("[data-discovery-all]").check();
   assert.equal(await visible(), 34);
+  const names = {he:"עברית", en:"English", ru:"Русский", fr:"Français", es:"Español"};
+  const tags = await page.locator("[data-explore-grid] .show-language:visible").evaluateAll(nodes =>
+    nodes.map(tag => [tag.closest("[data-show-card]").dataset.showLanguage, tag.lang, tag.textContent]));
+  assert.equal(tags.length, 34);
+  for (const [language, lang, label] of tags) {
+    assert.equal(lang, language);
+    assert.equal(label, names[language]);
+  }
+  await page.locator("[data-discovery-all]").uncheck();
+  assert.equal(await visible(), 0);
+  await page.reload();
+  assert.equal(await visible(), 0);
+  assert.equal(await page.locator("[data-discovery-choice]:checked").count(), 0);
+  await page.locator('[data-discovery-choice][value="es"]').check();
+  assert.equal(await visible(), 3);
+  await page.locator('[data-discovery-choice][value="es"]').uncheck();
+  assert.equal(await visible(), 0);
+  await page.locator("[data-discovery-widen]").click();
+  assert.equal(await visible(), 34);
   await language("fr");
   assert.equal(await visible(), 2);
   await page.locator("[data-explore-filter]").fill("no matching podcast xyz");

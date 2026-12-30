@@ -34,6 +34,7 @@ from .existing_feed import ExistingFeedItem, list_existing_feed_items
 BRAND = "Torah Pod"
 BRAND_HE = "תורה־פּוֹד"
 BRAND_HE_SEARCH = "תורה-פוד"
+LANGUAGE_NAMES = {"he": "עברית", "en": "English", "ru": "Русский", "fr": "Français", "es": "Español"}
 SITE_ORIGIN = "https://torah-pod.pages.dev"
 def _site_build_id() -> str:
     # This badge identifies the web application code. Deployment revision and
@@ -618,6 +619,11 @@ def _page(title: str, body: str, *, site_config: SiteConfig, relative_prefix: st
 """
 
 
+def _language_tag(show: ShowConfig) -> str:
+    code = show.podcast.language
+    return f'<bdi class="show-language" lang="{_escape(code)}">{_escape(LANGUAGE_NAMES[code])}</bdi>'
+
+
 def _show_card(show: ShowConfig, episodes: list[dict[str, Any]], *, prefix: str = "") -> str:
     artwork = f"{prefix}{show.slug}/assets/podcast-cover.png"
     latest = episodes[0] if episodes else {}
@@ -637,6 +643,7 @@ def _show_card(show: ShowConfig, episodes: list[dict[str, Any]], *, prefix: str 
         </a>
         <div class="show-card-body">
           <div class="show-card-topline">{source_badge}</div>
+          {_language_tag(show)}
           <h3><a href="{prefix}{show.slug}/index.html">{_escape(show.podcast.title)}</a></h3>
           <p>{_escape(show.podcast.author)}</p>
           <p class="muted episode-count">{len(episodes)} <span data-i18n="episodes">{HE["episodes"]}</span></p>{latest_line}
@@ -1611,7 +1618,13 @@ def build_site(shows: list[ShowConfig]) -> None:
     <section class="section app-page-heading"><p class="kicker" data-i18n="brand_name">{BRAND_HE}</p><h1 data-i18n="explore_title">{HE['explore_title']}</h1><p class="muted" data-i18n="explore_subtitle">{HE['explore_subtitle']}</p></section>
     <section class="section" data-explore-page>
       <div class="destination-toolbar">
-        <fieldset data-discovery-languages><legend data-i18n="discovery_languages">שפות לגילוי</legend><label><input type="checkbox" value="he" data-discovery-choice> עברית</label><label><input type="checkbox" value="en" data-discovery-choice> English</label><label><input type="checkbox" value="ru" data-discovery-choice> Русский</label><label><input type="checkbox" value="fr" data-discovery-choice> Français</label><label><input type="checkbox" value="es" data-discovery-choice> Español</label><label><input type="checkbox" data-discovery-all> <span data-i18n="all_languages">כל השפות</span></label></fieldset>
+        <fieldset data-discovery-languages>
+          <legend data-i18n="discovery_languages">שפות לגילוי</legend>
+          <div class="discovery-options">
+            {''.join(f'<label><input type="checkbox" value="{code}" data-discovery-choice><bdi lang="{code}">{name}</bdi></label>' for code, name in LANGUAGE_NAMES.items())}
+            <label><input type="checkbox" data-discovery-all><span data-i18n="all_languages">כל השפות</span></label>
+          </div>
+        </fieldset>
         <label class="search-field"><span data-i18n="explore_filter">{HE['explore_filter']}</span><input class="search" type="search" data-explore-filter data-i18n-placeholder="explore_filter" placeholder="{HE['explore_filter']}" autocomplete="off"></label>
         <label class="explore-sort"><span data-i18n="sort">{HE['sort']}</span><select data-explore-sort data-i18n-aria="sort" aria-label="{HE['sort']}"><option value="recent" data-i18n="sort_recent">{HE['sort_recent']}</option><option value="alpha" data-i18n="sort_alpha">{HE['sort_alpha']}</option></select></label>
       </div>
@@ -1720,6 +1733,7 @@ def build_site(shows: list[ShowConfig]) -> None:
         <img src="assets/podcast-cover.webp" alt="" width="384" height="384">
         <div>
           <div class="show-page-meta">{source_badge}</div>
+          {_language_tag(show)}
           <h1>{_escape(show.podcast.title)}</h1>
           <p>{_escape(show.podcast.author)}</p>
           <div class="show-actions">
