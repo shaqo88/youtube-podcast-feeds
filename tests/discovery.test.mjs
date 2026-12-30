@@ -1,6 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../podcast_feeds/web/discovery-core.js";
+import { readFileSync } from "node:fs";
+
+test("all locales cover the same interface messages and placeholders", () => {
+  const messages = JSON.parse(readFileSync("podcast_feeds/web/messages.v1.json", "utf8"));
+  const placeholders = value => (value.match(/\{\w+\}/g) || []).sort();
+  for (const code of ["he","en","ru","fr","es"]) {
+    const locale = messages[code];
+    assert.equal(locale.lang, code);
+    assert.equal(locale.dir, code === "he" ? "rtl" : "ltr");
+    assert.deepEqual(Object.keys(locale).sort(), Object.keys(messages.en).sort());
+    for (const [key, value] of Object.entries(locale)) {
+      assert.ok(value.trim(), code + "." + key);
+      assert.deepEqual(placeholders(value), placeholders(messages.en[key]), code + "." + key);
+    }
+  }
+});
 const { createPreferences, languages } = globalThis.TorahPodDiscovery;
 function storage(initial = {}) {
   const values = new Map(Object.entries(initial));

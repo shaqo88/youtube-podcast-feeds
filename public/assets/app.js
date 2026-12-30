@@ -37,95 +37,15 @@
 
 (() => {
   const appScript = document.currentScript || document.querySelector("script[data-torah-pod-labels]");
-  let labels = window.TorahPodMessages || JSON.parse(appScript?.dataset.torahPodLabels || "{}");
+  const labels = window.TorahPodMessages || JSON.parse(appScript?.dataset.torahPodLabels || "{}");
   const preferences = TorahPodDiscovery.createPreferences({getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value)});
-  const runtimeLabels = {
-    he: {
-      skip_to_content: "דילוג לתוכן הראשי",
-      player_details: "פתיחת פרטי הניגון",
-      network_offline: "אין חיבור. דפים שמורים עשויים לעבוד; השמע דורש חיבור לרשת.",
-      network_online: "החיבור חזר",
-      navigation_loading: "העמוד נטען",
-      navigation_failed: "לא ניתן לפתוח את העמוד. בדקו את החיבור ונסו שוב.",
-      navigation_retry: "נסו שוב",
-      playback_failed: "לא ניתן לנגן את הפרק. בדקו את החיבור ונסו שוב.",
-      playback_offline: "אין חיבור לרשת. הפרק וההתקדמות נשמרו; נסו שוב כשהחיבור יחזור.",
-      playback_stalled: "טעינת הפרק נמשכת זמן רב מהרגיל. אפשר לנסות שוב בלי לאבד את ההתקדמות.",
-      playback_retry: "ניסיון נוסף",
-      player_stop: "עצירת הניגון",
-      diagnostics_title: "פתרון תקלות",
-      diagnostics_text: "אם ההאזנה לא עובדת כמצופה, העתיקו פרטי אבחון בטוחים ושלחו אותם אלינו.",
-      copy_diagnostics: "העתקת פרטי אבחון",
-      diagnostics_copied: "פרטי האבחון הועתקו.",
-      diagnostics_failed: "לא ניתן להעתיק את פרטי האבחון כרגע.",
-      search_start: "הקלידו לפחות שני תווים כדי לחפש בכל הפרקים.",
-      search_loading: "טוען את מאגר החיפוש…",
-      search_failed: "לא ניתן לטעון את החיפוש כרגע. בדקו את החיבור ונסו שוב.",
-      new_episodes: "פרקים חדשים",
-      no_queue_preview: "התור שלכם ריק. הוסיפו פרק כדי להמשיך להאזין ברצף.",
-      update_ready: "גרסה חדשה מוכנה.",
-      update_now: "רענון עכשיו",
-      reorder_queue: "גרירה לשינוי סדר",
-      queue_position: "מיקום בתור",
-      queue_removed: "הוסר מהתור",
-      queue_cleared: "התור נוקה",
-      queue_up_next: "הבאים בתור",
-      queue_play_all: "ניגון התור",
-      queue_added: "נוסף לתור",
-      queue_play_next: "ינוגן הבא בתור",
-      queue_no_upcoming: "אין פרקים נוספים בתור.",
-      queue_find_episodes: "חיפוש פרקים",
-      copy_feed: "העתקת קישור RSS",
-      feed_copied: "קישור ה-RSS הועתק.",
-      copy_feed_failed: "לא ניתן להעתיק את הקישור. אפשר לפתוח את RSS ולהעתיק משם.",
-    },
-    en: {
-      skip_to_content: "Skip to main content",
-      player_details: "Open playback details",
-      network_offline: "You are offline. Saved pages may still work; audio needs a connection.",
-      network_online: "Back online",
-      navigation_loading: "Loading page",
-      navigation_failed: "Could not open the page. Check your connection and try again.",
-      navigation_retry: "Try again",
-      playback_failed: "Could not play this episode. Check your connection and try again.",
-      playback_offline: "You are offline. The episode and progress are preserved; try again when your connection returns.",
-      playback_stalled: "This episode is taking longer than usual to start. You can retry without losing progress.",
-      playback_retry: "Retry playback",
-      player_stop: "Stop playback",
-      diagnostics_title: "Troubleshooting",
-      diagnostics_text: "If playback is not working as expected, copy safe diagnostics and send them to us.",
-      copy_diagnostics: "Copy diagnostics",
-      diagnostics_copied: "Diagnostics copied.",
-      diagnostics_failed: "Could not copy diagnostics right now.",
-      search_start: "Enter at least two characters to search every episode.",
-      search_loading: "Loading the search catalog…",
-      search_failed: "Search could not be loaded. Check your connection and try again.",
-      new_episodes: "new episodes",
-      no_queue_preview: "Your queue is empty. Add an episode to keep listening continuously.",
-      update_ready: "A new version is ready.",
-      update_now: "Refresh now",
-      reorder_queue: "Drag to reorder",
-      queue_position: "Queue position",
-      queue_removed: "Removed from queue",
-      queue_cleared: "Queue cleared",
-      queue_up_next: "Up next",
-      queue_play_all: "Play queue",
-      queue_added: "Added to queue",
-      queue_play_next: "Episode will play next",
-      queue_no_upcoming: "No more episodes in the queue.",
-      queue_find_episodes: "Find episodes",
-      copy_feed: "Copy RSS Link",
-      feed_copied: "RSS link copied.",
-      copy_feed_failed: "Could not copy the link. Open RSS to copy it instead.",
-    },
-  };
   const html = document.documentElement;
   const basePath = new URL(appScript?.dataset.torahPodBase || "./", location.href).href;
   function updateVersionBadges() {
     const match = navigator.userAgent.match(/TorahPodVersion\/([0-9][0-9A-Za-z._-]*)/);
     document.querySelectorAll("[data-app-version]").forEach((badge) => {
-      const siteBuild = badge.dataset.siteBuild || "unknown";
-      badge.textContent = match ? `Site ${siteBuild} · App ${match[1]}` : `Site ${siteBuild} · Web`;
+      const siteBuild = badge.dataset.siteBuild || "—";
+      badge.textContent = match ? `${t("site_version")} ${siteBuild} · ${t("app_version")} ${match[1]}` : `${t("site_version")} ${siteBuild} · ${t("web_version")}`;
     });
   }
   function nativePrompt(command, payload = {}) {
@@ -307,8 +227,7 @@
 
   function t(key) {
     const lang = TorahPodDiscovery.validLanguage(html.lang) ? html.lang : "he";
-    return (labels[lang] && labels[lang][key]) || runtimeLabels[lang]?.[key] ||
-      (labels.he && labels.he[key]) || runtimeLabels.he[key] || key;
+    return labels[lang]?.[key] || labels.he?.[key] || key;
   }
 
   function setupMobileLayout() {
@@ -573,10 +492,18 @@
   }
 
   function showUpdateNotice() {
-    if (!appStatus) return;
-    window.clearTimeout(appStatusTimer);
-    appStatus.replaceChildren();
-    appStatus.hidden = true;
+    if (!appStatus || !appStatus.hidden) return;
+    const message = document.createElement("span");
+    message.dataset.i18n = "update_ready";
+    message.textContent = t("update_ready");
+    const refresh = document.createElement("button");
+    refresh.className = "button secondary";
+    refresh.type = "button";
+    refresh.dataset.i18n = "update_now";
+    refresh.textContent = t("update_now");
+    refresh.addEventListener("click", () => location.reload());
+    appStatus.replaceChildren(message, refresh);
+    appStatus.hidden = false;
   }
 
   function showNavigationFailure(url, push, replace = false) {
@@ -584,10 +511,12 @@
     window.clearTimeout(appStatusTimer);
     appStatus.replaceChildren();
     const message = document.createElement("span");
+    message.dataset.i18n = "navigation_failed";
     message.textContent = t("navigation_failed");
     const retry = document.createElement("button");
     retry.className = "button secondary";
     retry.type = "button";
+    retry.dataset.i18n = "navigation_retry";
     retry.textContent = t("navigation_retry");
     retry.addEventListener("click", () => navigateTo(url, { push, replace }));
     appStatus.append(message, retry);
@@ -724,7 +653,7 @@
       siteVersion,
       online: navigator.onLine !== false,
       page: location.pathname,
-      language: html.lang === "en" ? "en" : "he",
+      language: html.lang,
       events,
     }, null, 2);
   }
@@ -2942,15 +2871,8 @@
         if (more) more.hidden = matched.length <= visibleLimit;
         emptyState.hidden = matched.length > 0;
         emptyState.textContent = t("no_search_results");
-        if (html.lang === "he") {
-          resultStatus.textContent = matched.length === items.length
-            ? `${matched.length} פריטים`
-            : `${matched.length} תוצאות`;
-        } else {
-          resultStatus.textContent = matched.length === items.length
-            ? `${matched.length} items`
-            : `${matched.length} matching items`;
-        }
+        const key = matched.length === items.length ? "list_items" : "list_matches";
+        resultStatus.textContent = t(key) + " (" + matched.length.toLocaleString(html.lang) + ")";
       }
       search?.addEventListener("input", () => {
         visibleLimit = pageSize;
@@ -3044,10 +2966,10 @@
     return `
       <article id="list-${stateId.replace(/[^a-zA-Z0-9_-]/g, "-")}" class="episode search-episode" data-episode-id="${stateId}" data-episode-title="${escapeHtml(item.title || "")}" data-episode-show="${escapeHtml(show?.dataset.showTitle || "")}" data-episode-show-slug="${escapeHtml(item.show_slug || "")}" data-episode-artwork="${escapeHtml(artwork)}" data-episode-duration="${Number(item.duration || 0)}" data-episode-src="${escapeHtml(item.audio_url || "")}" data-episode-href="${escapeHtml(pageUrl)}" data-episode-description="" data-search-item="${escapeHtml(item.title || "")}">
         <img class="episode-artwork" src="${escapeHtml(artwork.replace(/\/podcast-cover\.png$/, '/podcast-cover.webp'))}" alt="" loading="lazy" width="384" height="384">
-        <div class="episode-head"><div><h3><a href="${escapeHtml(pageUrl)}">${escapeHtml(item.title || "")}</a></h3><p class="muted episode-show-link"><a href="${escapeHtml(showUrl)}">${escapeHtml(show?.dataset.showTitle || "")}</a></p></div><p class="episode-meta">${escapeHtml(date)}${item.duration ? ` · ${formatTime(item.duration)}` : ""}</p></div>
+        <div class="episode-head"><div><h3><a href="${escapeHtml(pageUrl)}">${escapeHtml(item.title || "")}</a></h3><p class="muted episode-show-link"><a href="${escapeHtml(showUrl)}">${escapeHtml(show?.dataset.showTitle || "")}</a></p></div><p class="episode-meta" data-original-meta="${publication}${item.duration ? " · " + formatTime(item.duration) : ""}">${escapeHtml(date)}${item.duration ? ` · ${formatTime(item.duration)}` : ""}</p></div>
         <audio preload="none" data-audio-src="${escapeHtml(item.audio_url || "")}" hidden aria-hidden="true"></audio>
         <p class="episode-progress" data-episode-progress hidden></p>
-        <div class="episode-actions"><button class="button episode-play" type="button" data-episode-play data-i18n="listen">${t("listen")}</button><button class="button secondary episode-queue" type="button" data-queue-add data-i18n="add_to_queue">${t("add_to_queue")}</button><details class="episode-more"><summary aria-label="${escapeHtml(t("nav_menu"))}"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></summary><div class="episode-more-menu"><button class="button secondary" type="button" data-save-episode>${t("save_episode")}</button><button class="button secondary" type="button" data-queue-next>${t("play_next")}</button><button class="button secondary" type="button" data-share-episode>${t("share")}</button><button class="button secondary" type="button" data-toggle-played>${t("mark_played")}</button></div></details></div>
+        <div class="episode-actions"><button class="button episode-play" type="button" data-episode-play data-i18n="listen">${t("listen")}</button><button class="button secondary episode-queue" type="button" data-queue-add data-i18n="add_to_queue">${t("add_to_queue")}</button><details class="episode-more"><summary data-i18n-aria="nav_menu" aria-label="${escapeHtml(t("nav_menu"))}"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></summary><div class="episode-more-menu"><button class="button secondary" type="button" data-save-episode>${t("save_episode")}</button><button class="button secondary" type="button" data-queue-next>${t("play_next")}</button><button class="button secondary" type="button" data-share-episode>${t("share")}</button><button class="button secondary" type="button" data-toggle-played>${t("mark_played")}</button></div></details></div>
       </article>`;
   }
 
@@ -3305,7 +3227,7 @@
         if (!card.hidden) visible++;
         grid.appendChild(card);
       });
-      page.querySelector("[data-explore-status]").textContent = `${visible} ${t("podcast_results")}`;
+      page.querySelector("[data-explore-status]").textContent = `${t("podcast_results")} (${visible.toLocaleString(html.lang)})`;
       page.querySelector("[data-explore-empty]").hidden = visible > 0;
     };
     const choices = [...page.querySelectorAll("[data-discovery-choice]")];
@@ -3670,23 +3592,32 @@
     const toggle = document.querySelector("[data-language-select]");
     function setLanguage(lang, refreshUi = true) {
       if (!TorahPodDiscovery.validLanguage(lang)) lang = "he";
-      const changed = preferences.setLanguage(lang);
+      preferences.setLanguage(lang);
       nativePrompt("language", { language: lang });
-      const next = labels[lang] || labels.he;
+      const next = labels[lang] || labels.he || {};
       html.lang = lang;
       html.dir = lang === "he" ? "rtl" : "ltr";
       if (toggle) toggle.value = lang;
       document.querySelectorAll("[data-i18n]").forEach((node) => {
-        const value = next[node.dataset.i18n] || runtimeLabels[lang]?.[node.dataset.i18n];
+        const value = next[node.dataset.i18n];
         if (value) node.innerHTML = value;
       });
       document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
-        const value = next[node.dataset.i18nPlaceholder] || runtimeLabels[lang]?.[node.dataset.i18nPlaceholder];
+        const value = next[node.dataset.i18nPlaceholder];
         if (value) node.setAttribute("placeholder", value);
       });
       document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
-        const value = next[node.dataset.i18nAria] || runtimeLabels[lang]?.[node.dataset.i18nAria];
+        const value = next[node.dataset.i18nAria];
         if (value) node.setAttribute("aria-label", value);
+      });
+      const heading = document.querySelector("main h1[data-i18n]");
+      if (heading) document.title = heading.textContent + " | " + t("brand_name");
+      const dateFormat = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric" });
+      document.querySelectorAll(".episode-meta").forEach((node) => {
+        const original = node.dataset.originalMeta || node.textContent;
+        if (!/^\d{4}-\d{2}-\d{2}/.test(original)) return;
+        node.dataset.originalMeta = original;
+        node.textContent = dateFormat.format(new Date(original.slice(0, 10) + "T12:00:00")) + original.slice(10);
       });
       playerSeek?.setAttribute("aria-label", t("player_progress"));
       if (playerVolume) playerVolume.setAttribute("aria-label", t("volume"));
@@ -3702,7 +3633,7 @@
         updateVisibleEpisodeProgress();
         updateLibraryAndQueueUi();
       }
-      setupOnboardingForms(lang);
+      updateVersionBadges();
       if (refreshUi) updateResume();
     }
     if (toggle && toggle.dataset.languageBound !== "true") {
@@ -3712,15 +3643,15 @@
     setLanguage(preferences.language, options.refreshUi !== false);
   }
 
-  function setupOnboardingForms(language = html.lang === "en" ? "en" : "he") {
+  function setupOnboardingForms() {
     const form = document.querySelector("#onboarding-form");
-    if (!form) return;
+    if (!form || form.dataset.onboardingBound) return;
+    form.dataset.onboardingBound = "true";
 
     const status = form.querySelector("#status");
     const submitButton = form.querySelector("#submit-button");
     const successPanel = document.querySelector("#onboarding-success");
     const anotherRequestButton = document.querySelector("[data-onboarding-another]");
-    const languageToggle = document.querySelector("[data-language-select]");
     const sourceInputs = Array.from(form.querySelectorAll('input[name="source"]'));
     const sourceYoutube = form.querySelector("#source-youtube");
     const youtubeUrl = form.querySelector("#youtube-url");
@@ -3752,98 +3683,6 @@
       notes: form.querySelector("#notes-fields"),
       approval: form.querySelector("#approval-fields"),
     };
-    const text = {
-      he: {
-        toggle: "English",
-        heading: "צירוף פודקאסט",
-        intro: "מלאו פרטים בסיסיים. Torah Pod יבדוק ויאשר לפני פרסום.",
-        stepOne: "בחרו מאיפה השיעורים מגיעים.",
-        stepTwo: "מלאו פרטי רב, קישור ותאריך התחלה.",
-        stepThree: "אחרי אישור, Torah Pod יוצר RSS פתוח להאזנה.",
-        sourceLegend: "איפה נמצאים השיעורים?",
-        youtubeChoice: "יוטיוב",
-        driveChoice: "תיקיית Google Drive",
-        feedChoice: "פיד פודקאסט קיים",
-        sourceHint: "בחרו מקור אחד כדי להמשיך. אחר כך יוצגו רק השדות הרלוונטיים.",
-        sourceRequired: "בחרו מקור אחד.",
-        titleLabel: "שם הפודקאסט (לא חובה)",
-        titleHint: "אם נשאר ריק, נשתמש בשם הרב.",
-        speakerLabel: "שם הרב / מוסר השיעור",
-        slugLabel: "שם קצר לקישור באנגלית",
-        slugHint: "אותיות באנגלית, מספרים ומקפים בלבד. זה יהיה חלק מקישור הפיד.",
-        startDateLabel: "תאריך התחלה",
-        startDateHint: "רק שיעורים מהתאריך הזה והלאה ייכנסו לפודקאסט.",
-        youtubeUrlLabel: "קישור ליוטיוב",
-        youtubeUrlHint: "אפשר להדביק ערוץ או פלייליסט.",
-        driveUrlLabel: "קישור לתיקיית Google Drive",
-        feedUrlLabel: "קישור לפיד פודקאסט קיים",
-        feedUrlHint: "אפשר להדביק RSS או Atom. Torah Pod ייקח מהפיד את שם הפודקאסט, הקישור, התיאור, הרב/מחבר, התמונה והפרקים.",
-        shareFolder: "שתפו את התיקייה עם החשבון הזה כ-Viewer:",
-        fileNameHint: "קובץ מוכן לפרסום: YYYY-MM-DD - Episode Title.ext",
-        descriptionLabel: "תיאור (לא חובה)",
-        descriptionHint: "ביוטיוב אפשר להשאיר ריק, ו-Torah Pod יוכל להשתמש בתיאור הערוץ.",
-        artworkLabel: "קישור לתמונת הפודקאסט (לא חובה)",
-        contactLabel: "כתובת אימייל שלכם (לא חובה)",
-        notesLabel: "הערות נוספות (לא חובה)",
-        approvalLabel: "אני מאשר/ת שאני בעל/ת הזכויות בתוכן או מוסמך/ת לאשר ל-Torah Pod לאחסן ולהפיץ אותו, ומבין/ה שנדרש אישור לפני פרסום.",
-        terms: "תנאים וזכויות",
-        submitButton: "שלחו בקשה",
-        sending: "שולח בקשה...",
-        success: "הבקשה נשלחה ל-Torah Pod.",
-        successTitle: "הבקשה נשלחה",
-        successDetail: "קיבלנו את פרטי הפודקאסט. נבדוק אותם לפני כל פרסום, וניצור קשר אם נצטרך פרטים נוספים.",
-        anotherRequest: "שליחת בקשה נוספת",
-        verificationRequired: "יש להשלים את אימות האבטחה לפני השליחה.",
-        notConfigured: "הטופס עדיין לא חובר לשירות השליחה. פנו ל-Torah Pod.",
-        failure: "לא הצלחנו לשלוח את הבקשה. נסו שוב מאוחר יותר.",
-      },
-      en: {
-        toggle: "עברית",
-        heading: "Podcast Onboarding",
-        intro: "Send the basic details. Torah Pod reviews and approves before anything is published.",
-        stepOne: "Choose where the lessons come from.",
-        stepTwo: "Add the speaker, source link, and start date.",
-        stepThree: "After approval, Torah Pod creates an open RSS feed.",
-        sourceLegend: "Where are the lessons?",
-        youtubeChoice: "YouTube",
-        driveChoice: "Google Drive folder",
-        feedChoice: "Existing podcast feed",
-        sourceHint: "Choose one source to continue. Only relevant fields will appear.",
-        sourceRequired: "Choose one source.",
-        titleLabel: "Podcast name (optional)",
-        titleHint: "If this is blank, the rabbi/speaker name will be used.",
-        speakerLabel: "Rabbi / speaker name",
-        slugLabel: "Short English URL name",
-        slugHint: "Use lowercase English letters, numbers, and hyphens. This becomes part of the feed URL.",
-        startDateLabel: "Start date",
-        startDateHint: "Only lessons from this date and later will be included.",
-        youtubeUrlLabel: "YouTube URL",
-        youtubeUrlHint: "Paste a channel or playlist URL.",
-        driveUrlLabel: "Google Drive folder URL",
-        feedUrlLabel: "Existing podcast feed URL",
-        feedUrlHint: "Paste an RSS or Atom feed. Torah Pod will use the feed title, link, description, author, artwork, and episodes.",
-        shareFolder: "Share the folder with this account as Viewer:",
-        fileNameHint: "Published files should be named: YYYY-MM-DD - Episode Title.ext",
-        descriptionLabel: "Description (optional)",
-        descriptionHint: "For YouTube, this can be blank and Torah Pod can use the channel description.",
-        artworkLabel: "Artwork image URL (optional)",
-        contactLabel: "Your email (optional)",
-        notesLabel: "Additional notes (optional)",
-        approvalLabel: "I confirm that I own the content or am authorized to let Torah Pod host and distribute it, and understand that approval is required before publication.",
-        terms: "Terms & Rights",
-        submitButton: "Submit Request",
-        sending: "Submitting request...",
-        success: "The request was sent to Torah Pod.",
-        successTitle: "Request sent",
-        successDetail: "We received the podcast details. We will review them before publishing and contact you if we need anything else.",
-        anotherRequest: "Submit another request",
-        verificationRequired: "Complete the security verification before submitting.",
-        notConfigured: "This form is not connected to the submission service yet. Contact Torah Pod.",
-        failure: "Could not submit the request. Try again later.",
-      },
-    };
-    for (const code of ["ru", "fr", "es"]) text[code] = { ...text.en, ...window.TorahPodMessages?.[code] };
-    let currentLanguage = TorahPodDiscovery.validLanguage(language) ? language : "he";
     let turnstileWidgetId = null;
     let turnstileLoaded = null;
 
@@ -3907,21 +3746,7 @@
       if (fields.slug) fields.slug.required = sourceSelected && !needsFeed;
       if (fields.startDate) fields.startDate.required = sourceSelected && !needsFeed;
       if (approvalInput) approvalInput.required = sourceSelected;
-      sourceYoutube?.setCustomValidity(sourceSelected ? "" : text[currentLanguage].sourceRequired);
-    }
-    function applyOnboardingLanguage(language) {
-      currentLanguage = TorahPodDiscovery.validLanguage(language) ? language : "he";
-      const labels = { ...text[currentLanguage], ...(window.TorahPodMessages?.[language] || {}) };
-      if (languageToggle) languageToggle.value = language;
-      form.closest("main")?.querySelectorAll("[data-i18n]").forEach((element) => {
-        const nextText = labels[element.dataset.i18n];
-        if (nextText) element.textContent = nextText;
-      });
-      if (status) {
-        status.textContent = "";
-        status.classList.remove("error", "success");
-      }
-      updateSourceFields();
+      sourceYoutube?.setCustomValidity(sourceSelected ? "" : t("sourceRequired"));
     }
     function endpoint() {
       const value = (form.dataset.workerEndpoint || "").trim();
@@ -3950,59 +3775,57 @@
         turnstileToken: form.dataset.turnstileToken || "",
       };
     }
-    function showStatus(message, kind) {
+    function showStatus(key, kind) {
       if (!status) return;
-      status.textContent = message;
+      status.dataset.i18n = key;
+      status.textContent = key ? t(key) : "";
       status.classList.toggle("error", kind === "error");
       status.classList.toggle("success", kind === "success");
     }
 
-    if (form.dataset.onboardingBound !== "true") {
-      form.dataset.onboardingBound = "true";
-      form.addEventListener("change", updateSourceFields);
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
+    form.addEventListener("change", updateSourceFields);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      updateSourceFields();
+      if (!form.reportValidity()) return;
+      if (!form.dataset.turnstileToken) {
+        showStatus("verificationRequired", "error");
+        return;
+      }
+      const target = endpoint();
+      if (!target) {
+        showStatus("notConfigured", "error");
+        return;
+      }
+      if (submitButton) submitButton.disabled = true;
+      showStatus("sending", "");
+      try {
+        const response = await fetch(`${target}/submit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload()),
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok || !body.ok) {
+          showStatus("failure", "error");
+          return;
+        }
+        showStatus("success", "success");
+        form.reset();
+        delete form.dataset.turnstileToken;
+        if (turnstileWidgetId !== null && window.turnstile) window.turnstile.reset(turnstileWidgetId);
         updateSourceFields();
-        if (!form.reportValidity()) return;
-        if (!form.dataset.turnstileToken) {
-          showStatus(text[currentLanguage].verificationRequired, "error");
-          return;
+        form.hidden = true;
+        if (successPanel) {
+          successPanel.hidden = false;
+          successPanel.focus();
         }
-        const target = endpoint();
-        if (!target) {
-          showStatus(text[currentLanguage].notConfigured, "error");
-          return;
-        }
-        if (submitButton) submitButton.disabled = true;
-        showStatus(text[currentLanguage].sending, "");
-        try {
-          const response = await fetch(`${target}/submit`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload()),
-          });
-          const body = await response.json().catch(() => ({}));
-          if (!response.ok || !body.ok) {
-            showStatus(body.error || text[currentLanguage].failure, "error");
-            return;
-          }
-          showStatus(text[currentLanguage].success, "success");
-          form.reset();
-          delete form.dataset.turnstileToken;
-          if (turnstileWidgetId !== null && window.turnstile) window.turnstile.reset(turnstileWidgetId);
-          updateSourceFields();
-          form.hidden = true;
-          if (successPanel) {
-            successPanel.hidden = false;
-            successPanel.focus();
-          }
-        } catch {
-          showStatus(text[currentLanguage].failure, "error");
-        } finally {
-          if (submitButton) submitButton.disabled = false;
-        }
-      });
-    }
+      } catch {
+        showStatus("failure", "error");
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
 
     anotherRequestButton?.addEventListener("click", () => {
       if (successPanel) successPanel.hidden = true;
@@ -4012,7 +3835,10 @@
       sourceInputs[0]?.focus();
     });
 
-    applyOnboardingLanguage(currentLanguage);
+    document.addEventListener("torahpod:languagechange", updateSourceFields, {
+      signal: listBindingsAbortController?.signal,
+    });
+    updateSourceFields();
     setupTurnstile();
   }
 
@@ -4022,10 +3848,10 @@
         event.preventDefault();
         const data = new FormData(form);
         const email = form.dataset.contactEmail;
-        const subject = html.lang === "en" ? "Torah Pod contact" : "פנייה ל-Torah Pod";
+        const subject = t("contact_title") + " — Torah Pod";
         const lines = [
-          `Name: ${data.get("name") || ""}`,
-          `Email: ${data.get("email") || ""}`,
+          `${t("contact_name")}: ${data.get("name") || ""}`,
+          `${t("contact_email")}: ${data.get("email") || ""}`,
           "",
           `${data.get("message") || ""}`,
         ];
@@ -4143,9 +3969,6 @@
       const nextFooter = nextDocument.querySelector(".footer");
       const nextBottomNav = nextDocument.querySelector(".app-bottom-nav");
       if (!nextMain) throw new Error("Navigation response had no main content");
-      const nextLabels = nextDocument.querySelector("script[data-torah-pod-labels]")?.dataset.torahPodLabels;
-      if (nextLabels) labels = JSON.parse(nextLabels);
-
       dockActiveAudio();
       closeDrawers({ restoreFocus: false });
       document.title = nextDocument.title || document.title;
@@ -4164,7 +3987,6 @@
       } else currentNavigationKey = history.state?.torahpodNavigationKey || currentNavigationKey;
       setupAccessibility();
       setupLanguage({ refreshUi: false });
-      updateVersionBadges();
       setupLists();
       setupEpisodes();
       setupContactForms();
@@ -4230,9 +4052,9 @@
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (hadController) showUpdateNotice();
     });
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register(`${basePath}sw.js`).catch(() => {});
-    });
+    const register = () => navigator.serviceWorker.register(`${basePath}sw.js`).catch(() => {});
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register, { once: true });
   }
 
   function setupNetworkStatus() {
@@ -4245,13 +4067,14 @@
       if (navigator.onLine) {
         if (!notice.hidden) {
           notice.textContent = t("network_online");
-          window.setTimeout(() => { notice.hidden = true; }, 1800);
+          window.setTimeout(() => { if (navigator.onLine) notice.hidden = true; }, 1800);
         }
       } else {
         notice.textContent = t("network_offline");
         notice.hidden = false;
       }
     };
+    document.addEventListener("torahpod:languagechange", update);
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
     update();
@@ -4290,7 +4113,6 @@
   setupHeaderMenu();
   setupAppNavigation();
   setupNetworkStatus();
-  updateVersionBadges();
   updateDestinationNavigation();
   setupListeningPages();
   setupLibraryQueueControls();

@@ -1,0 +1,18 @@
+<resources>
+    <string name="playback_channel_name">Lecture Torah Pod</string>
+    <string name="playback_channel_description">Commandes de lecture de Torah Pod</string>
+    <string name="play">Lire</string>
+    <string name="pause">Pause</string>
+    <string name="stop">Arrêter</string>
+    <string name="back_15_seconds">Reculer de 15 secondes</string>
+    <string name="forward_30_seconds">Avancer de 30 secondes</string>
+    <string name="slow">Torah Pod met du temps à s’ouvrir. Essayez de recharger.</string>
+    <string name="version_label">Version</string>
+    <string name="loading">Chargement des podcasts...</string>
+    <string name="retry">Réessayer</string>
+    <string name="offline">Hors ligne. Connectez-vous et réessayez.</string>
+    <string name="open_failed">Impossible d’ouvrir Torah Pod. Réessayez.</string>
+    <string name="pull">Tirer pour actualiser</string>
+    <string name="release">Relâcher pour actualiser</string>
+    <string name="refreshing">Actualisation...</string>
+</resources>

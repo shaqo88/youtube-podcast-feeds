@@ -13,7 +13,8 @@ if __name__ == "__main__":
     root = Path("public")
     before = inventory(root)
     env = {**os.environ, "TORAH_POD_RELEASE_RENDER": "1",
-           "TORAH_POD_BUILD_INSTANT": "2026-12-29T13:40:00Z"}
+           "TORAH_POD_BUILD_INSTANT": os.environ.get("TORAH_POD_BUILD_INSTANT") or
+           subprocess.check_output(["git", "show", "-s", "--format=%cI", "HEAD"], text=True).strip()}
     subprocess.run([sys.executable, "-m", "podcast_feeds.build"], env=env, check=True,
                    stdout=subprocess.DEVNULL)
     after = inventory(root)

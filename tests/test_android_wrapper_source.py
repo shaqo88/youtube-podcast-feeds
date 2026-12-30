@@ -12,7 +12,7 @@ class AndroidWrapperSourceTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
 
     def test_startup_exposes_release_identity_and_accessible_status(self):
-        self.assertIn('versionLabel.setText(localizedText("גרסה ", "Version ") + installedVersionLabel())', self.source)
+        self.assertIn('versionLabel.setText(localizedText(R.string.version_label) + " " + installedVersionLabel())', self.source)
         self.assertIn('getSharedPreferences("torahpod", MODE_PRIVATE)', self.source)
         self.assertIn('if ("language".equals(command))', self.source)
         self.assertIn("getLongVersionCode()", self.source)

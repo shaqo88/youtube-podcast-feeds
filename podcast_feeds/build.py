@@ -15,7 +15,7 @@ from PIL import Image
 
 from .config import ShowConfig, is_linked_existing_feed_show, load_enabled_shows, selected_shows
 from .episodes import available_episodes, load_episodes
-from .site import build_site, _asset_version
+from .site import SITE_BUILD_ID, build_site, _asset_version
 from .retained_pages import upgrade_retained_pages
 
 ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
@@ -193,7 +193,7 @@ def main() -> int:
         build_show(show)
     build_site(load_enabled_shows())
     from .config import PUBLIC_DIR
-    upgrade_retained_pages(PUBLIC_DIR, _asset_version())
+    upgrade_retained_pages(PUBLIC_DIR, _asset_version(), SITE_BUILD_ID)
     # Git stores text with LF. Match those bytes on Windows as well as Linux.
     text_suffixes = {".html", ".json", ".js", ".css", ".xml", ".svg", ".txt", ".webmanifest"}
     for path in PUBLIC_DIR.rglob("*"):

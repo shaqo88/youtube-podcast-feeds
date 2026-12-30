@@ -7,6 +7,8 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.media.AudioAttributes;
@@ -98,9 +100,20 @@ public class NativeAudioService extends Service {
         }
     };
 
+    private Resources labels;
+    private final SharedPreferences.OnSharedPreferenceChangeListener languageListener = (preferences, key) -> {
+        if ("language".equals(key)) {
+            labels = AppLanguage.resources(this);
+            createNotificationChannel();
+            refreshNotification();
+        }
+    };
+
     @Override
     public void onCreate() {
         super.onCreate();
+        labels = AppLanguage.resources(this);
+        getSharedPreferences("torahpod", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(languageListener);
         audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
         registerNoisyReceiver();
         createNotificationChannel();
@@ -625,22 +638,22 @@ public class NativeAudioService extends Service {
 
         Notification.Action toggleAction = new Notification.Action.Builder(
             playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
-            getString(playing ? R.string.pause : R.string.play),
+            labels.getString(playing ? R.string.pause : R.string.play),
             toggleIntent
         ).build();
         Notification.Action stopAction = new Notification.Action.Builder(
             android.R.drawable.ic_menu_close_clear_cancel,
-            getString(R.string.stop),
+            labels.getString(R.string.stop),
             stopIntent
         ).build();
         Notification.Action rewindAction = new Notification.Action.Builder(
             android.R.drawable.ic_media_rew,
-            getString(R.string.back_15_seconds),
+            labels.getString(R.string.back_15_seconds),
             rewindIntent
         ).build();
         Notification.Action forwardAction = new Notification.Action.Builder(
             android.R.drawable.ic_media_ff,
-            getString(R.string.forward_30_seconds),
+            labels.getString(R.string.forward_30_seconds),
             forwardIntent
         ).build();
 
@@ -695,16 +708,17 @@ public class NativeAudioService extends Service {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationChannel channel = new NotificationChannel(
             CHANNEL_ID,
-            getString(R.string.playback_channel_name),
+            labels.getString(R.string.playback_channel_name),
             NotificationManager.IMPORTANCE_LOW
         );
-        channel.setDescription(getString(R.string.playback_channel_description));
+        channel.setDescription(labels.getString(R.string.playback_channel_description));
         NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         manager.createNotificationChannel(channel);
     }
 
     @Override
     public void onDestroy() {
+        getSharedPreferences("torahpod", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(languageListener);
         unregisterNoisyReceiver();
         resumeOnAudioFocusGain = false;
         abandonAudioFocus();

@@ -1,4 +1,4 @@
-const CACHE_NAME = "torah-pod-shell-6683dec40533";
+const CACHE_NAME = "torah-pod-shell-56047343a2a4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -29,7 +29,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      Promise.all(keys.filter((key) => key.startsWith("torah-pod-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
     )
   );
   self.clients.claim();
@@ -43,15 +43,18 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.includes("/__/auth/") || url.pathname.includes("/auth/callback") || url.searchParams.has("code") || url.searchParams.has("state")) return;
   if (url.pathname.endsWith("/accounts-config.json")) return;
   if (url.origin !== location.origin) return;
-  if (request.mode === "navigate") {
+  if (request.mode === "navigate" || request.headers.has("X-Torah-Pod-Navigation")) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          if (response.ok && response.headers.get("Content-Type")?.includes("text/html")) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html")))
+        .catch(async () => (await caches.match(request)) ||
+          (request.mode === "navigate" ? caches.match("./index.html") : Response.error()))
     );
     return;
   }

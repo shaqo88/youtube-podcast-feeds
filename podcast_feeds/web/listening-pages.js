@@ -252,7 +252,7 @@
         if (!card.hidden) visible++;
         grid.appendChild(card);
       });
-      page.querySelector("[data-explore-status]").textContent = `${visible} ${t("podcast_results")}`;
+      page.querySelector("[data-explore-status]").textContent = `${t("podcast_results")} (${visible.toLocaleString(html.lang)})`;
       page.querySelector("[data-explore-empty]").hidden = visible > 0;
     };
     const choices = [...page.querySelectorAll("[data-discovery-choice]")];

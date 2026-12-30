@@ -63,5 +63,170 @@ try {
   await page.goto(origin + "/");
   await page.waitForFunction(() => document.querySelectorAll("[data-home-suggestions] [data-show-card]:not([hidden])").length === 2);
   assert.equal(await page.locator("[data-home-suggestions] [data-show-card]:visible").count(), 2);
-  console.log("Five languages, persistence, All, no matches and Home suggestions passed.");
+  const messages = JSON.parse(await readFile("podcast_feeds/web/messages.v1.json", "utf8"));
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.setDefaultTimeout(8000);
+  // Never submit a real request or initialize a production identity.
+  await context.route("**/*", route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === "/assets/firebase-auth.bundle.js") {
+      return route.fulfill({ contentType:"text/javascript", body:"export function createAuth(){return {subscribe(fn){fn(null)}}}" });
+    }
+    return route.continue();
+  });
+  await page.goto(origin + "/onboard/");
+  const picker = page.locator("[data-language-select]");
+  const podcast = page.locator("[data-show-language-input]");
+  const check = async code => {
+    assert.equal(await picker.inputValue(), code);
+    assert.equal(await picker.getAttribute("aria-label"), messages[code].language);
+    assert.equal(await page.evaluate(() => JSON.parse(window.TorahPodDiagnostics()).language), code);
+    assert.equal(await page.evaluate(() => localStorage.getItem("torahpod-language")), code);
+    assert.equal(await page.locator("html").getAttribute("dir"), code === "he" ? "rtl" : "ltr");
+  };
+  await check("fr");
+  assert.equal(await page.locator("main h1").innerText(), "Proposer un podcast");
+  await podcast.selectOption("fr");
+  for (const code of ["ru", "es", "en", "fr", "he"]) {
+    await language(code);
+    await check(code);
+    assert.equal(await podcast.inputValue(), "fr");
+    assert.equal(await page.locator("main h1").textContent(), messages[code].heading);
+    assert.equal(await page.locator("#source-youtube").evaluate(input => input.validationMessage), messages[code].sourceRequired);
+  }
+  await page.locator("#source-feed").check();
+  await page.locator("#feed-url").fill("https://example.test/lessons.xml");
+  await page.locator("#approval").check();
+  await page.locator("#submit-button").click();
+  for (const code of ["fr", "es", "ru", "en", "he"]) {
+    await language(code);
+    assert.equal(await page.locator("#status").innerText(), messages[code].verificationRequired);
+    assert.equal(await page.locator("#submit-button").innerText(), messages[code].submitButton);
+  }
+  const sent = [];
+  await page.evaluate(() => {
+    const form = document.querySelector("#onboarding-form");
+    form.dataset.workerEndpoint = location.origin + "/fixture";
+    form.dataset.turnstileToken = "fixture";
+  });
+  await page.route(origin + "/fixture/submit", async route => {
+    sent.push(route.request().postDataJSON());
+    await route.fulfill({json:{ok:false,error:"Untranslated server error"},status:400});
+  });
+  await page.locator("#submit-button").click();
+  await page.getByText(messages.he.failure, {exact:true}).waitFor();
+  assert.deepEqual(sent.map(item => item.showLanguage), ["fr"]);
+  await language("fr");
+  assert.equal(await page.locator("#status").innerText(), messages.fr.failure);
+  await page.goto(origin + "/about/");
+  await page.evaluate(() => { window.sameDocument = true; });
+  await page.locator('main a[data-app-route="/onboard/"]').click();
+  await page.waitForURL(origin + "/onboard/");
+  assert.equal(await page.evaluate(() => window.sameDocument), true);
+  await check("fr");
+  assert.equal(await page.locator("#source-youtube").evaluate(input => input.validationMessage), messages.fr.sourceRequired);
+  await page.goto(origin + "/account/");
+  await page.locator("[data-account-content]").getByText(messages.fr.account_publisherSoon, {exact:true}).waitFor();
+  for (const code of ["fr","ru","es","he","en"]) {
+    await language(code);
+    await check(code);
+    assert.equal(await page.locator("[data-account-content]").innerText(), messages[code].account_publisherSoon);
+    assert.equal(await page.locator("[data-account-toggle]").getAttribute("aria-label"), messages[code].account_signin);
+    assert.equal(await page.locator("[data-account-action=signin]").textContent(), messages[code].account_google);
+    await page.reload();
+    await check(code);
+  }
+  await page.goto(origin + "/explore/");
+  await page.locator("[data-discovery-all]").check();
+  for (const slug of ["yoav-akrish","tora-cast"]) {
+    await page.locator('[data-show-slug="'+slug+'"] [data-follow-show]').click();
+  }
+  await language("fr");
+  assert.equal(await visible(), 2);
+  await page.goto(origin + "/");
+  await page.waitForFunction(() => new Set(Array.from(document.querySelectorAll("[data-home-recent-list] article"), el => el.dataset.episodeShowSlug)).size === 2);
+  assert.deepEqual(await page.locator("[data-home-recent-list] article").evaluateAll(nodes =>
+    [...new Set(nodes.map(n => n.dataset.episodeShowSlug))].sort()), ["tora-cast","yoav-akrish"]);
+  assert.deepEqual(await page.locator("[data-home-suggestions] [data-show-card]:visible").evaluateAll(nodes =>
+    nodes.map(n => n.dataset.showLanguage)), ["fr","fr"]);
+  for (const route of ["privacy", "account-deletion"]) {
+    await page.goto(origin + "/" + route + "/");
+    assert.equal(await page.locator("section:visible").getAttribute("lang"), "fr");
+    for (const code of ["he","ru","en","es","fr"]) {
+      await page.locator('nav a[lang="' + code + '"]').click();
+      await page.locator("section#" + code + ":visible").waitFor();
+      assert.equal(await page.locator("html").getAttribute("dir"), code === "he" ? "rtl" : "ltr");
+      assert.equal(await page.locator("section:visible h1").innerText(), await page.title());
+      assert.equal(await page.locator("section:visible a").first().getAttribute("href"),
+        route === "privacy" ? "../account-deletion/" : "../account/");
+    }
+  }
+  // Exercise the publisher path with a local identity and intercepted API.
+  const fixture = "https://fixture.invalid";
+  await page.route(origin + "/accounts-config.json", route => route.fulfill({json:{
+    environment:"preview",listenerAccounts:false,publisherAccess:true,apiOrigin:fixture,firebase:{}
+  }}));
+  await page.route(origin + "/assets/firebase-auth.bundle.js", route => route.fulfill({
+    contentType:"text/javascript",
+    body:"export function createAuth(){const user={uid:'fixture'};return {subscribe(fn){fn(user)},current:()=>user,token:async()=> 'fixture'}}"
+  }));
+  const requests = [];
+  await page.route(fixture + "/**", route => {
+    const request = route.request();
+    if (request.method() === "POST") requests.push(request.postDataJSON());
+    const headers = {"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization,content-type"};
+    return route.fulfill({headers,json:{uid:"fixture",shows:[],requests:[],hasMore:false}});
+  });
+  await page.addInitScript(() => { window.turnstile = {
+    render:(_node,options) => {options.callback("fixture"); return 1;}, remove(){}, reset(){}
+  }; });
+  await page.goto(origin + "/account/");
+  await page.locator("[data-account-action=publisher-submit]").click();
+  const form = page.locator("[data-publisher-form]");
+  await form.locator("[name=showLanguage]").selectOption("fr");
+  await form.locator("[name=sourceUrl]").fill("https://example.test/podcast.xml");
+  await form.locator("[name=rights]").check();
+  await language("he");
+  assert.equal(await form.locator("[name=showLanguage]").inputValue(), "fr");
+  assert.equal(await form.locator("[type=submit]").innerText(), messages.he.account_send);
+  await form.locator("[type=submit]").click();
+  await page.locator("[data-publisher-content]").getByText(messages.he.account_noRequests).waitFor();
+  assert.deepEqual(requests.map(row => row.payload.showLanguage), ["fr"]);
+  assert.deepEqual(errors, []);
+  const offline = await browser.newContext({ viewport: { width: 360, height: 844 } });
+  const tab = await offline.newPage();
+  tab.setDefaultTimeout(12000);
+  await tab.goto(origin + "/explore/");
+  await tab.waitForFunction(() => navigator.serviceWorker.controller);
+  await tab.locator("[data-nav-menu-toggle]").click();
+  await tab.locator("[data-language-select]").selectOption("ru");
+  await tab.goto(origin + "/tora-cast/");
+  const href = await tab.locator("main a[href*='/episodes/'], main a[href^='episodes/']").first().getAttribute("href");
+  const episode = new URL(href, tab.url()).href;
+  await tab.goto(episode);
+  const title = await tab.locator("main h1").textContent();
+  await tab.waitForFunction(async () => !!(await caches.match(location.href)));
+  await offline.setOffline(true);
+  await tab.reload();
+  assert.equal(await tab.locator("main h1").textContent(), title);
+  assert.equal(await tab.locator("[data-language-select]").inputValue(), "ru");
+  // A browser can report an active network interface even if the server is unreachable.
+  // Confirm a real cache hit first, then exercise the offline event as well.
+  await tab.evaluate(async () => {
+    try { await fetch("/never-cached.html"); } catch { return; }
+    throw Error("Offline test still has network access");
+  });
+  if (await tab.evaluate(() => navigator.onLine)) {
+    await tab.evaluate(() => {
+      Object.defineProperty(navigator, "onLine", {value:false,configurable:true});
+      window.dispatchEvent(new Event("offline"));
+    });
+  }
+  assert.equal(await tab.locator(".network-status").innerText(), messages.ru.network_offline);
+  await tab.goto(origin + "/explore/");
+  assert.equal(await tab.locator("[data-explore-grid] [data-show-card]:visible").count(), 2);
+  await offline.close();
+  console.log("Five locales, onboarding, accounts, mixed subscriptions, discovery and offline playback pages passed.");
 } finally { await browser.close(); server.close(); }

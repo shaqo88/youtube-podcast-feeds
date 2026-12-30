@@ -44,7 +44,7 @@ def _site_build_id() -> str:
         sorted(
             path
             for path in (source_dir / "web").iterdir()
-            if path.suffix in {".js", ".mjs", ".css"}
+            if path.suffix in {".js", ".mjs", ".css", ".json"}
         )
     )
     digest = hashlib.sha256()
@@ -776,7 +776,7 @@ def _episode_detail_page(show: ShowConfig, episode: dict[str, Any], *, site_conf
           </div>
         </div>
       </article>
-      {f'<section class="episode-description"><h2>על הפרק</h2><p>{_escape(description)}</p></section>' if description else ''}
+      {f'<section class="episode-description"><h2 data-i18n="episode_description">על הפרק</h2><p>{_escape(description)}</p></section>' if description else ''}
     </section>
 """
 
@@ -903,13 +903,15 @@ def _write_pwa_assets() -> None:
     # refreshed network-first by the active worker. Images are cache-first,
     # so changing one must still replace the cache. Bump this revision for
     # worker policy edits.
-    cache_revision = "5"
+    cache_revision = "6"
     shell_fingerprint_paths = (
         assets / "site.css",
         assets / "app.js",
         assets / "messages.js",
         assets / "storage.js",
         assets / "accounts-bootstrap.js",
+        assets / "accounts.js",
+        assets / "accounts-core.js",
         assets / "listen-core.js",
         assets / "theme.js",
         assets / "fonts" / "NotoSansHebrew.ttf",
@@ -958,7 +960,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      Promise.all(keys.filter((key) => key.startsWith("torah-pod-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
     )
   );
   self.clients.claim();
@@ -972,15 +974,18 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.includes("/__/auth/") || url.pathname.includes("/auth/callback") || url.searchParams.has("code") || url.searchParams.has("state")) return;
   if (url.pathname.endsWith("/accounts-config.json")) return;
   if (url.origin !== location.origin) return;
-  if (request.mode === "navigate") {
+  if (request.mode === "navigate" || request.headers.has("X-Torah-Pod-Navigation")) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          if (response.ok && response.headers.get("Content-Type")?.includes("text/html")) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html")))
+        .catch(async () => (await caches.match(request)) ||
+          (request.mode === "navigate" ? caches.match("./index.html") : Response.error()))
     );
     return;
   }
@@ -1167,9 +1172,9 @@ def _build_contact_page(site_config: SiteConfig) -> None:
     body = f"""
     <section class="section">
       <p class="kicker" data-i18n="brand_name">{BRAND_HE}</p>
-      <h1>Contact moved</h1>
-      <p class="muted">Contact is now part of the About page.</p>
-      <p><a class="button primary" href="../about/#contact" data-app-route="/about/#contact">Open About</a></p>
+      <h1 data-i18n="contact_title">{HE['contact_title']}</h1>
+      <p class="muted" data-i18n="contact_moved">{HE['contact_moved']}</p>
+      <p><a class="button primary" href="../about/#contact" data-app-route="/about/#contact" data-i18n="about">{HE['about']}</a></p>
     </section>
 """
     _write_text(contact_dir / "index.html", _page("Contact", body, site_config=site_config, relative_prefix="../"))
@@ -1214,7 +1219,7 @@ def _build_onboarding_page(site_config: SiteConfig) -> None:
       <div class="onboard-shell">
         <aside class="onboard-intro">
           <h1 data-i18n="heading">צירוף פודקאסט</h1>
-          <p data-i18n="intro">מלאו פרטים בסיסיים. Torah Pod יבדוק ויאשר לפני פרסום.</p>
+          <p data-i18n="onboarding_intro">מלאו פרטים בסיסיים. Torah Pod יבדוק ויאשר לפני פרסום.</p>
           <ul class="onboard-steps" data-i18n-aria="onboarding_steps" aria-label="{HE["onboarding_steps"]}">
             <li>
               <span class="step-number">1</span>
@@ -1430,7 +1435,7 @@ def _build_terms_page(site_config: SiteConfig) -> None:
         <div>
           <h2 data-i18n="terms_privacy_title">{HE["terms_privacy_title"]}</h2>
           <p data-i18n="terms_privacy_text">{HE["terms_privacy_text"]}</p>
-          <p><a href="../privacy/" lang="he">מדיניות הפרטיות המלאה</a> / <a href="../privacy/" lang="en">Full privacy policy</a></p>
+          <p><a href="../privacy/" data-i18n="privacy_policy">מדיניות הפרטיות המלאה</a></p>
         </div>
       </div>
     </section>
@@ -1495,7 +1500,7 @@ def _build_account_page(site_config: SiteConfig) -> None:
         raise ValueError("Publisher access requires an environment-specific Turnstile site key")
     body = f'''    <section class="section account-shell" data-account-page data-turnstile-site-key="{_escape(turnstile_site_key)}">
       <h1 data-i18n="manage_account">{HE["manage_account"]}</h1>
-      <div data-account-content aria-busy="false"><p>ניהול פודקאסטים יהיה זמין כאן בהמשך.</p></div>
+      <div data-account-content aria-busy="false"><p data-i18n="account_publisherSoon">{HE['account_publisherSoon']}</p></div>
       <p><a href="../terms/" data-app-route="/terms/" data-i18n="terms">{HE["terms"]}</a></p>
     </section>'''
     _write_text(PUBLIC_DIR / "account" / "index.html", _page(HE["manage_account"], body, site_config=site_config, relative_prefix="../"))
