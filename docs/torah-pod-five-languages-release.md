@@ -8,7 +8,7 @@ Hebrew is the default on web and Android. English, Russian, French and Spanish s
 
 ## Measurements
 
-The initial publisher audit is in `launch-feed-audit.json`. It records raw items, distinct audio URLs and four range requests per feed. The Parsha Podcast has 999 items and 810 distinct audio URLs. All other feeds had distinct audio URLs for every item. Éclairages sur la Paracha returned HTTP 403 for its four sampled audio requests from this environment. Check playback from a normal client before release. The other 44 requests returned HTTP 206.
+The initial publisher audit is in `launch-feed-audit.json`. It records raw items, distinct audio URLs and four range requests per feed. The Parsha Podcast has 999 items and 810 distinct audio URLs. All other feeds had distinct audio URLs for every item. Éclairages sur la Paracha returned HTTP 403 for its four sampled audio requests from this environment. A subsequent retry returned 200 for the publisher pages and 403 for both sampled audio URLs. Check playback from a normal client before release. The other 44 initial requests returned HTTP 206.
 
 The candidate has 17,666 indexed episodes and 17,727 episode URLs, including 61 retained URLs outside the search index. The static output has 18,810 files and 403,809,065 bytes. The Cloudflare package has 1,341 files and 424,732,572 bytes, with 256 episode groups. The largest group is 1,723,443 bytes and the largest file is the 7,105,636-byte search index. These figures exclude the target-specific deployment receipt and can change with new episodes.
 
@@ -18,7 +18,7 @@ At a conservative 20,000-file Pages allowance, the static tree has 1,190 files o
 
 ## Verification and rollout
 
-The fixed-instant offline rebuild reproduced all 18,810 files. The Python suite passed 267 tests and the Node suite passed 119 tests. The browser language regression and axe accessibility checks passed. Android bridge policy and version checks passed. Both preview and production debug APKs built with Gradle 8.14.3 and JDK 21. Their signatures, package IDs, version 0.6.0 (23), minimum SDK 24 and target SDK 36 were verified. Physical device playback and background controls remain unverified.
+The fixed-instant offline rebuild reproduced all 18,810 files. The Python suite passed 267 tests and the Node suite passed 119 tests. The browser language regression and axe accessibility checks passed. All 50 scenarios in the five-language 320px text reflow matrix passed with isolated browser state and a range-aware audio fixture. The supplementary short-screen, keyboard and resize experiments passed. Android bridge policy and version checks passed. Both preview and production debug APKs built with Gradle 8.14.3 and JDK 21. Their signatures, package IDs, version 0.6.0 (23), minimum SDK 24 and target SDK 36 were verified. Physical device playback and background controls remain unverified.
 
 Build and validate using `python -m podcast_feeds.build`, `python -m podcast_feeds.validate` and the existing project checks. For a retained release set `TORAH_POD_RELEASE_RENDER=1` and a fixed `TORAH_POD_BUILD_INSTANT` after capturing linked snapshots. The ordinary sync workflow refreshes linked feeds and keeps the last valid snapshot on failure. Linked feeds are excluded from subscriber notification source types. The staging scripts do not submit onboarding requests.
 

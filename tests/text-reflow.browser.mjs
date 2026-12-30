@@ -36,7 +36,15 @@ async function contextFor(width,lang,height=844,options={}) {
   },{lang,queued});
   await context.route('**/*',async route=>{
     const url=new URL(route.request().url());
-    if(url.pathname==='/fixture.wav'||route.request().resourceType()==='media')return route.fulfill({status:200,contentType:'audio/wav',body:wav});
+    if(url.pathname==='/fixture.wav'||route.request().resourceType()==='media') {
+      const range=route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/);
+      if(range) {
+        const start=Number(range[1]),end=Math.min(range[2]?Number(range[2]):wav.length-1,wav.length-1);
+        if(start>=wav.length||end<start)return route.fulfill({status:416,headers:{'Content-Range':`bytes */${wav.length}`}});
+        return route.fulfill({status:206,contentType:'audio/wav',headers:{'Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${wav.length}`},body:wav.subarray(start,end+1)});
+      }
+      return route.fulfill({status:200,contentType:'audio/wav',headers:{'Accept-Ranges':'bytes'},body:wav});
+    }
     if(url.origin!=='http://local.test')return route.abort();
     try {
       let file=path.join(root,'public',decodeURIComponent(url.pathname));
@@ -79,8 +87,11 @@ async function scaleSheetFonts(page,factor) {
   await settle(page);
 }
 async function startPlayer(page) {
-  if(await page.locator('[data-episode-id]').count())await page.locator('[data-episode-play]').first().click();
-  else await page.locator('[data-queue-play]').first().click();
+  // Search replaces its initial episode list after loading recent metadata.
+  // Wait for that render before choosing the episode whose audio we play.
+  await page.waitForLoadState('networkidle');
+  if(await page.locator('[data-episode-id]').count())await page.locator('[data-episode-play]').first().click({noWaitAfter:true,timeout:30000});
+  else await page.locator('[data-queue-play]').first().click({noWaitAfter:true,timeout:30000});
   await page.waitForFunction(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.currentTime>0));
   await page.locator('[data-player-toggle]').click();
   await page.waitForTimeout(150);
@@ -188,8 +199,9 @@ try {
     await context.close();
   }
   else if(process.env.REFLOW_EXPERIMENTS_ONLY!=='1')for(const width of (process.env.REFLOW_WIDTH?[Number(process.env.REFLOW_WIDTH)]:[320,360,390]))for(const lang of (process.env.REFLOW_LANG?[process.env.REFLOW_LANG]:['he','en','ru','fr','es']))for(const factor of [1,2]) {
-    const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(10000);
     for(const view of (process.env.REFLOW_VIEW?[process.env.REFLOW_VIEW]:['home','search','show','queue','player'])) {
+      // Isolate playback progress and media state between independently tested views.
+      const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(30000);
       const route=view==='search'?'search/':view==='show'?catalog[0].show_slug+'/':view==='queue'?'queue/':'';
       await page.goto('http://local.test/'+route);await page.waitForTimeout(200);
       await page.evaluate(()=>document.fonts.ready);
@@ -239,8 +251,8 @@ try {
         const e=result.episodeMenu.bounds;
         assert.ok(e.x>=0&&e.right<=width&&e.y>=e.headerBottom&&e.bottom<=e.playerTop,`${name}: episode menu bounds: ${JSON.stringify(e)}`);
       }
+      await context.close();
     }
-    await context.close();
   }
   if(!baseline&&!process.env.REFLOW_VIEW&&!process.env.REFLOW_MATRIX_ONLY) {
     for(const [width,height] of [[320,568],[360,640],[390,640]])for(const lang of ['he','en'])for(const factor of [1,2]) {
