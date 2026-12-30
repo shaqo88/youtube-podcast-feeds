@@ -595,7 +595,24 @@ public class MainActivity extends Activity {
     }
 
     private String localizedText(String hebrew, String english) {
-        return "he".equals(Locale.getDefault().getLanguage()) ? hebrew : english;
+        String language = getSharedPreferences("torahpod", MODE_PRIVATE).getString("language", "he");
+        String[] messages = switch (english) {
+            case "Loading podcasts..." -> new String[]{"Загрузка подкастов...", "Chargement des podcasts...", "Cargando podcasts..."};
+            case "Try again" -> new String[]{"Повторить", "Réessayer", "Reintentar"};
+            case "You’re offline. Connect to the internet and try again." -> new String[]{"Нет сети. Подключитесь и повторите.", "Hors ligne. Connectez-vous et réessayez.", "Sin conexión. Conéctate y reintenta."};
+            case "Torah Pod could not open. Try again." -> new String[]{"Не удалось открыть Torah Pod. Повторите.", "Impossible d’ouvrir Torah Pod. Réessayez.", "No se pudo abrir Torah Pod. Reintenta."};
+            case "Pull to refresh" -> new String[]{"Потяните для обновления", "Tirer pour actualiser", "Desliza para actualizar"};
+            case "Release to refresh" -> new String[]{"Отпустите для обновления", "Relâcher pour actualiser", "Suelta para actualizar"};
+            case "Refreshing..." -> new String[]{"Обновление...", "Actualisation...", "Actualizando..."};
+            default -> new String[]{english, english, english};
+        };
+        return switch (language) {
+            case "he" -> hebrew;
+            case "ru" -> messages[0];
+            case "fr" -> messages[1];
+            case "es" -> messages[2];
+            default -> english;
+        };
     }
 
     private void registerNativeAudioReceiver() {
@@ -743,6 +760,12 @@ public class MainActivity extends Activity {
             JSONObject payload = envelope.optJSONObject("payload");
             if (payload == null) payload = new JSONObject();
             Intent intent = new Intent(MainActivity.this, NativeAudioService.class);
+            if ("language".equals(command)) {
+                String language = payload.optString("language", "");
+                if (!java.util.Arrays.asList("he", "en", "ru", "fr", "es").contains(language)) return false;
+                getSharedPreferences("torahpod", MODE_PRIVATE).edit().putString("language", language).apply();
+                return true;
+            }
             if ("play".equals(command)) {
                 if (!isHttpsUrl(payload.optString("src"), true) || !isHttpsUrl(payload.optString("artwork"), false) || !validText(payload, "title") || !validText(payload, "show")) return false;
                 int startPosition = payload.optInt("position", 0);

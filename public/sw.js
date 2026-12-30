@@ -1,4 +1,4 @@
-const CACHE_NAME = "torah-pod-shell-c0bb0e780e8a";
+const CACHE_NAME = "torah-pod-shell-6683dec40533";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const SHELL_ASSETS = [
   "./explore/",
   "./assets/site.css",
   "./assets/app.js",
+  "./assets/messages.js",
   "./assets/storage.js",
   "./assets/accounts-bootstrap.js",
   "./assets/listen-core.js",

@@ -1,0 +1,23 @@
+slug: tanya-rabbi-gordon
+enabled: true
+sources:
+- type: existing_feed
+  feed_url: https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/
+  delivery_mode: linked
+  start_date: '1900-01-01'
+podcast:
+  title: Tanya With Rabbi Gordon
+  owner_name: Torah Pod
+  author: Rabbi Gordon
+  description: Tanya With Rabbi Gordon
+  language: en
+  category: Religion & Spirituality
+  subcategory: Judaism
+  explicit: 'no'
+  copyright: Copyright and other rights remain with the respective rights holders.
+  website_url: https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/
+  feed_url: https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/
+  artwork_path: shows/tanya-rabbi-gordon/assets/podcast-cover.png
+  artwork_url: https://torah-pod.pages.dev/tanya-rabbi-gordon/assets/podcast-cover.png
+r2:
+  prefix: tanya-rabbi-gordon

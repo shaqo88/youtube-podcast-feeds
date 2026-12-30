@@ -1,0 +1,23 @@
+slug: nedelnye-glavy-tory
+enabled: true
+sources:
+- type: existing_feed
+  feed_url: https://toldot.com/rss/iTunesPodcasts/podcast_755.rss
+  delivery_mode: linked
+  start_date: '1900-01-01'
+podcast:
+  title: Недельные главы Торы
+  owner_name: Torah Pod
+  author: Rabbi Benzion Zilber
+  description: Недельные главы Торы
+  language: ru
+  category: Religion & Spirituality
+  subcategory: Judaism
+  explicit: 'no'
+  copyright: Copyright and other rights remain with the respective rights holders.
+  website_url: https://toldot.com/rss/iTunesPodcasts/podcast_755.rss
+  feed_url: https://toldot.com/rss/iTunesPodcasts/podcast_755.rss
+  artwork_path: shows/nedelnye-glavy-tory/assets/podcast-cover.png
+  artwork_url: https://torah-pod.pages.dev/nedelnye-glavy-tory/assets/podcast-cover.png
+r2:
+  prefix: nedelnye-glavy-tory

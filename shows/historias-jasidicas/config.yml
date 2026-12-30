@@ -1,0 +1,23 @@
+slug: historias-jasidicas
+enabled: true
+sources:
+- type: existing_feed
+  feed_url: https://anchor.fm/s/1d820d80/podcast/rss
+  delivery_mode: linked
+  start_date: '1900-01-01'
+podcast:
+  title: Historias Jasídicas
+  owner_name: Torah Pod
+  author: Rab Najum Lifsitz
+  description: Historias Jasídicas
+  language: es
+  category: Religion & Spirituality
+  subcategory: Judaism
+  explicit: 'no'
+  copyright: Copyright and other rights remain with the respective rights holders.
+  website_url: https://anchor.fm/s/1d820d80/podcast/rss
+  feed_url: https://anchor.fm/s/1d820d80/podcast/rss
+  artwork_path: shows/historias-jasidicas/assets/podcast-cover.png
+  artwork_url: https://torah-pod.pages.dev/historias-jasidicas/assets/podcast-cover.png
+r2:
+  prefix: historias-jasidicas

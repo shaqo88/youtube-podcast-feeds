@@ -305,6 +305,7 @@ function normalizePayload(raw) {
   const source = trim(raw.source);
   const payload = {
     source,
+    showLanguage: trim(raw.showLanguage),
     sourceUrl: truncate(raw.sourceUrl, MAX_LENGTHS.sourceUrl),
     youtubeUrl: truncate(raw.youtubeUrl, MAX_LENGTHS.youtubeUrl),
     driveUrl: truncate(raw.driveUrl, MAX_LENGTHS.driveUrl),
@@ -466,6 +467,7 @@ async function fetchFeedMetadata(initialUrl) {
 
 function validatePayload(payload) {
   const errors = [];
+  if (!["he", "en", "ru", "fr", "es"].includes(payload.showLanguage)) errors.push("Podcast language is required.");
   const definition = sourceDefinition(payload.source);
   if (!definition) {
     errors.push("Invalid source type.");
@@ -575,6 +577,7 @@ function issueBody(payload) {
     ...(driveUrl ? [`- Drive URL: ${driveUrl}`] : []),
     ...(feedUrl ? [`- Existing feed URL: ${feedUrl}`] : []),
     ...(!youtubeUrl && !driveUrl && !feedUrl ? [`- Source URL: ${payload.sourceUrl}`] : []),
+    `- Podcast language: ${payload.showLanguage || "Not provided"}`,
     `- Podcast name: ${payload.title || "Not provided"}`,
     `- Feed slug: ${payload.slug || "Not provided"}`,
     `- Speaker / rabbi: ${payload.speaker || "Not provided"}`,

@@ -8,6 +8,17 @@
       "type": "string",
       "required": true
     },
+    "language": {
+      "type": "string",
+      "values": [
+        "he",
+        "en",
+        "ru",
+        "fr",
+        "es"
+      ],
+      "required": true
+    },
     "title": {
       "type": "string",
       "required": true

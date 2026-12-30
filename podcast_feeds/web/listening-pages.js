@@ -44,6 +44,29 @@
     updateVisibleEpisodeProgress();
   }
 
+  function renderHomeSuggestions() {
+    const grid = document.querySelector("[data-home-suggestions]");
+    if (!grid) return;
+    let count = 0;
+    grid.querySelectorAll("[data-show-card]").forEach((card) => {
+      const match = preferences.matches(card.dataset.showLanguage);
+      card.hidden = !match || count >= 3;
+      if (match) count++;
+    });
+    updateFollowButtons();
+  }
+
+  function resetDiscovery() {
+    ++homeGeneration;
+    homeLimit = 20;
+    homeExtraEpisodes.clear();
+    homePages.clear();
+    renderHomeSuggestions();
+    void renderHomeEpisodes();
+  }
+  document.addEventListener("torahpod:discoverychange", resetDiscovery);
+  document.addEventListener("torahpod:languagechange", resetDiscovery);
+
   async function renderHomeEpisodes() {
     const list = document.querySelector("[data-home-recent-list]");
     if (!list) return;
@@ -54,14 +77,14 @@
       if (generation !== homeGeneration || !list.isConnected) return;
       const followed = followedShows().map((show) => show.slug);
       const selection = followed.length ? followed : null;
-      const selectedShows = payload.shows.filter((show) => !selection || selection.includes(show.slug));
+      const selectedShows = payload.shows.filter((show) => selection ? selection.includes(show.slug) : preferences.matches(show.language));
       const episodes = selectedShows.flatMap((show) => [...show.latest, ...(homeExtraEpisodes.get(show.slug) || [])]);
       const recent = window.TorahPodListening.recentEpisodes(episodes, selection, homeLimit);
       const map = new Map(selectedShows.map((show) => [show.slug, showForMetadata(show)]));
       replaceEpisodeList(list, recent.map((episode) => searchEpisodeMarkup(episode, map.get(episode.show_slug))).join(""));
       const title = document.querySelector("[data-home-recent-title]");
       if (title) { title.dataset.i18n = followed.length ? "new_from_subscriptions" : "recent_catalog"; title.textContent = t(title.dataset.i18n); }
-      if (status) status.textContent = recent.length ? "" : t("no_subscription_episodes");
+      if (status) status.textContent = recent.length ? "" : t("no_search_results");
       const more = document.querySelector("[data-home-more]");
       if (more) more.hidden = selectedShows.reduce((sum, show) => sum + show.total, 0) <= recent.length;
     } catch {
@@ -78,7 +101,7 @@
     try {
       const payload = await loadLatestMetadata();
       const followed = followedShows().map((show) => show.slug);
-      const selected = payload.shows.filter((show) => !followed.length || followed.includes(show.slug));
+      const selected = payload.shows.filter((show) => followed.length ? followed.includes(show.slug) : preferences.matches(show.language));
       // Fetch each selected show's next page before merging and applying a limit.
       const pages = await Promise.all(selected.map(async (show) => {
         const page = homePages.get(show.slug) || 2;
@@ -137,6 +160,7 @@
 
   function setupListeningPages() {
     setupExplorePage();
+    renderHomeSuggestions();
     const homeMore = document.querySelector("[data-home-more]");
     if (homeMore && !homeMore.dataset.bound) {
       homeMore.dataset.bound = "true";
@@ -217,19 +241,40 @@
     const filter = page.querySelector("[data-explore-filter]");
     const sort = page.querySelector("[data-explore-sort]");
     const render = () => {
+      syncChoices();
       const query = normalizeSearchText(filter.value);
       const ordered = [...cards].sort((a, b) => sort.value === "alpha"
         ? a.dataset.showTitle.localeCompare(b.dataset.showTitle, html.lang)
         : String(b.dataset.showLatest).localeCompare(String(a.dataset.showLatest)));
       let visible = 0;
       ordered.forEach((card) => {
-        card.hidden = !normalizeSearchText(`${card.dataset.showTitle} ${card.dataset.showAuthor}`).includes(query);
+        card.hidden = !preferences.matches(card.dataset.showLanguage) || !normalizeSearchText(`${card.dataset.showTitle} ${card.dataset.showAuthor}`).includes(query);
         if (!card.hidden) visible++;
         grid.appendChild(card);
       });
       page.querySelector("[data-explore-status]").textContent = `${visible} ${t("podcast_results")}`;
       page.querySelector("[data-explore-empty]").hidden = visible > 0;
     };
+    const choices = [...page.querySelectorAll("[data-discovery-choice]")];
+    const all = page.querySelector("[data-discovery-all]");
+    const syncChoices = () => {
+      choices.forEach((choice) => { choice.checked = preferences.selection.includes(choice.value); });
+      if (all) { all.checked = preferences.selection.length === TorahPodDiscovery.languages.length; all.indeterminate = !all.checked && preferences.selection.length > 1; }
+    };
+    choices.forEach((choice) => choice.addEventListener("change", () => {
+      const selected = choices.filter((item) => item.checked).map((item) => item.value);
+      if (selected.length) { preferences.select(selected); document.dispatchEvent(new Event("torahpod:discoverychange")); }
+      syncChoices(); render();
+    }));
+    all?.addEventListener("change", () => {
+      preferences.select(TorahPodDiscovery.languages); syncChoices();
+      document.dispatchEvent(new Event("torahpod:discoverychange")); render();
+    });
+    page.querySelector("[data-discovery-widen]")?.addEventListener("click", () => {
+      preferences.select(TorahPodDiscovery.languages); syncChoices();
+      document.dispatchEvent(new Event("torahpod:discoverychange")); render();
+    });
+    syncChoices();
     filter.addEventListener("input", render);
     sort.addEventListener("change", render);
     document.addEventListener("torahpod:languagechange", render, { signal: listBindingsAbortController?.signal });

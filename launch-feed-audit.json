@@ -1,0 +1,398 @@
+[
+  {
+    "slug": "yoav-akrish",
+    "raw": 316,
+    "distinct_audio": 316,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/59358547"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/59358547"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/41235117"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/41235117"
+      }
+    ]
+  },
+  {
+    "slug": "tanya-rabbi-gordon",
+    "raw": 21,
+    "distinct_audio": 21,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/6214115"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/6214115"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/4224629"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/4224629"
+      }
+    ]
+  },
+  {
+    "slug": "rabbi-sacks-legacy",
+    "raw": 500,
+    "distinct_audio": 500,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/18300818"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/18300818"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/14163092"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/14163092"
+      }
+    ]
+  },
+  {
+    "slug": "the-parsha-podcast",
+    "raw": 999,
+    "distinct_audio": 810,
+    "repeated_audio_occurrences": 189,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/28805420"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/28805420"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/14623165"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/14623165"
+      }
+    ]
+  },
+  {
+    "slug": "yy-jacobson-all-classes",
+    "raw": 1588,
+    "distinct_audio": 1588,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg3",
+        "content_range": "bytes 0-1023/126400470"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg3",
+        "content_range": "bytes 1024-2047/126400470"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/98591554"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/98591554"
+      }
+    ]
+  },
+  {
+    "slug": "tora-cast",
+    "raw": 150,
+    "distinct_audio": 150,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/4299322"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/4299322"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/38741049"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/38741049"
+      }
+    ]
+  },
+  {
+    "slug": "nedelnye-glavy-tory",
+    "raw": 563,
+    "distinct_audio": 563,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/63790686"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/63790686"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/22882041"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/22882041"
+      }
+    ]
+  },
+  {
+    "slug": "eclairages-sur-la-paracha",
+    "raw": 240,
+    "distinct_audio": 240,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "content_range": null
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "content_range": null
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "content_range": null
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "content_range": null
+      }
+    ]
+  },
+  {
+    "slug": "un-moment-de-torah",
+    "raw": 545,
+    "distinct_audio": 545,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/49527744"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/49527744"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mp4",
+        "content_range": "bytes 0-1023/7299463"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mp4",
+        "content_range": "bytes 1024-2047/7299463"
+      }
+    ]
+  },
+  {
+    "slug": "historias-jasidicas",
+    "raw": 762,
+    "distinct_audio": 762,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/9407006"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/9407006"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mp4",
+        "content_range": "bytes 0-1023/639221"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mp4",
+        "content_range": "bytes 1024-2047/639221"
+      }
+    ]
+  },
+  {
+    "slug": "rabino-amram-anidjar",
+    "raw": 1025,
+    "distinct_audio": 1025,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/28996292"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/28996292"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/22984829"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/22984829"
+      }
+    ]
+  },
+  {
+    "slug": "best-shiurim",
+    "raw": 3654,
+    "distinct_audio": 3654,
+    "repeated_audio_occurrences": 0,
+    "repeated_guid_occurrences": 0,
+    "samples": [
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/10552963"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/10552963"
+      },
+      {
+        "range": "bytes=0-1023",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 0-1023/19712237"
+      },
+      {
+        "range": "bytes=1024-2047",
+        "status": 206,
+        "content_type": "audio/mpeg",
+        "content_range": "bytes 1024-2047/19712237"
+      }
+    ]
+  }
+]

@@ -50,7 +50,7 @@ def _site_build_id() -> str:
     digest = hashlib.sha256()
     for path in sources:
         digest.update(path.name.encode("utf-8"))
-        digest.update(path.read_bytes())
+        digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()[:7]
 
 
@@ -83,6 +83,7 @@ def _catalog_metadata() -> dict[str, Any]:
         "item_identity": "slug",
         "fields": {
             "slug": {"type": "string", "required": True},
+            "language": {"type": "string", "values": ["he", "en", "ru", "fr", "es"], "required": True},
             "title": {"type": "string", "required": True},
             "author": {"type": "string", "required": True},
             "description": {"type": "string", "required": True},
@@ -108,341 +109,9 @@ def _catalog_metadata() -> dict[str, Any]:
     }
 
 
-HE = {
-    "brand_name": BRAND_HE,
-    "dir": "rtl",
-    "lang": "he",
-    "home": "בית",
-    "shows": "פודקאסטים",
-    "latest": "פרקים חדשים",
-    "all_shows": "כל הפודקאסטים",
-    "subscriptions": "הספרייה שלך",
-    "subscriptions_recent": "חדש מהפודקאסטים שבחרת",
-    "recent_from_library": "חדש מהספרייה",
-    "all_subscriptions": "כל הפודקאסטים במעקב",
-    "subscriptions_empty_title": "בחרו פודקאסטים למעקב",
-    "subscriptions_empty_text": "אחרי שתעקבו אחרי פודקאסטים, הפרקים החדשים שלהם יופיעו כאן ראשונים.",
-    "suggested_subscriptions": "הצעות להתחלה",
-    "no_subscription_episodes": "אין עדיין פרקים חדשים מהספרייה שלך.",
-    "listen": "האזנה",
-    "feed": "RSS",
-    "copy_feed": "העתקת קישור RSS",
-    "feed_copied": "קישור ה-RSS הועתק.",
-    "copy_feed_failed": "לא ניתן להעתיק את הקישור. אפשר לפתוח את RSS ולהעתיק משם.",
-    "account": "חשבון",
-    "manage_account": "ניהול פודקאסטים",
-    "sign_in": "כניסה",
-    "your_account": "החשבון שלך",
-    "sync_listening": "סנכרון ההאזנה שלך",
-    "onboard": "צירוף פודקאסט",
-    "onboarding_steps": "שלבי צירוף פודקאסט",
-    "status": "סטטוס",
-    "contact": "יצירת קשר",
-    "contact_title": "יצירת קשר",
-    "contact_text": "יש שאלה, הצעה או בקשה לצירוף פודקאסט? אפשר לכתוב ישירות ל-תורה־פּוֹד.",
-    "contact_name": "שם",
-    "contact_email": "אימייל",
-    "contact_message": "הודעה",
-    "contact_submit": "פתיחת אימייל",
-    "terms": "תנאים וזכויות",
-    "terms_title": "תנאים, זכויות ופרטיות",
-    "terms_code_title": "קוד, עיצוב והמותג",
-    "terms_code_text": "הקוד, העיצוב ושם המותג של תורה־פּוֹד מוגנים בזכויות. אין הרשאה להעתיק, לשנות, להפיץ, לארח או להשתמש בהם מסחרית ללא אישור בכתב. גרסאות ישנות שפורסמו תחת MIT נשארות כפופות לרישיון MIT שלהן.",
-    "terms_content_title": "הקלטות ותוכן",
-    "terms_content_text": "תורה־פּוֹד אינו טוען לבעלות על הקלטות, תמונות, סימני מסחר או תוכן של צדדים שלישיים. הזכויות נשארות בידי בעלי הזכויות המתאימים, ואין כאן הענקת רישיון לשימוש חוזר בתוכן זה.",
-    "terms_removal_title": "פנייה לגבי זכויות",
-    "terms_removal_text": "בעל/ת זכויות שרוצה לתקן מידע או לבקש הסרה יכול/ה לפנות אלינו באימייל. נבדוק את הפנייה ונפעל לפי הצורך.",
-    "terms_privacy_title": "פרטיות",
-    "terms_privacy_text": "האתר שומר בדפדפן הגדרות שפה והאזנה כדי לשפר את השימוש. בקשות לצירוף פודקאסט, כולל פרטי יצירת קשר שנמסרו מרצון, נשלחות למערכת פרטית לצורך בדיקה ומענה. טופס הצירוף משתמש באימות אבטחה של Cloudflare Turnstile. האתר משתמש ב-Cloudflare Web Analytics למדידה מצרפית של צפיות וביצועי האתר. אין שימוש בפרסום מותאם אישית. חשבון Google אופציונלי מסנכרן מינויים, פרקים שמורים והתקדמות האזנה. נתוני החשבון פרטיים. אפשר למחוק את החשבון דרך תפריט החשבון, לאחר אישור. מחיקה מסירה את החשבון ונתוני ההאזנה; פודקאסטים שפורסמו נשארים זמינים ורישומי הרשאות לפרסום עשויים להישמר בנפרד.",
-    "donate": "תרומה",
-    "donate_title": "תמיכה ב-תורה־פּוֹד",
-    "donate_text": "אם המיזם מועיל לך, אפשר להשתתף בהחזקת המערכת דרך Bit או PayBox.",
-    "episodes": "פרקים",
-    "source": "מקור",
-    "search": "חיפוש",
-    "search_placeholder": "חפשו שיעור או רב",
-    "search_podcasts": "חיפוש פודקאסטים",
-    "search_podcasts_placeholder": "חפשו לפי שם פודקאסט או רב",
-    "filter_hosted_toggle": "תורה־פּוֹד",
-    "filter_library_toggle": "הספרייה שלי",
-    "filter_group": "סינון פודקאסטים",
-    "search_episodes": "חיפוש פרקים",
-    "search_episodes_placeholder": "חפשו לפי שם שיעור או תיאור",
-    "show_more": "הצג עוד",
-    "no_search_results": "לא נמצאו תוצאות. נסו חיפוש אחר.",
-    "empty": "עדיין אין פרקים להצגה.",
-    "intro": "שיעורי תורה להאזנה מכל מקום.",
-    "hero_kicker": "בית פתוח לפודקאסטים של שיעורי תורה",
-    "hero_cta_primary": "האזנה לפרקים",
-    "hero_cta_secondary": "צירוף פודקאסט",
-    "about": "על תורה־פּוֹד",
-    "about_text": "תורה־פּוֹד מרכז שיעורי תורה ופודקאסטים במקום אחד, עם ספרייה אישית, תור האזנה ו-RSS פתוח לאפליקציות פודקאסטים.",
-    "how_it_works": "מה אפשר לעשות כאן",
-    "how_it_works_text": "עקבו אחרי פודקאסטים, ראו פרקים חדשים מהספרייה שלכם, הוסיפו פרקים לתור והמשיכו להאזין מכל מכשיר.",
-    "source_mix": "מאזינים חופשי, בלי חשבון",
-    "latest_episode": "פרק אחרון",
-    "total_shows": "פודקאסטים",
-    "total_episodes": "פרקים",
-    "language": "English",
-    "primary_navigation": "ניווט ראשי",
-    "app_navigation": "ניווט אפליקציה",
-    "updated_at": "עודכן",
-    "hosted_by_torahpod": "מאוחסן ב-תורה־פּוֹד",
-    "external_feed": "פיד חיצוני",
-    "mixed_sources": "מקורות משולבים",
-    "continue_listening": "המשך האזנה",
-    "library": "הספרייה שלי",
-    "queue": "תור",
-    "follow": "מעקב",
-    "following": "במעקב",
-    "empty_library": "עוד לא עקבת אחרי פודקאסטים.",
-    "browse_podcasts": "מצאו פודקאסטים למעקב",
-    "empty_queue": "התור ריק.",
-    "add_to_queue": "הוספה לתור",
-    "play_next": "נגן הבא",
-    "remove_from_queue": "הסרה מהתור",
-    "move_up": "למעלה",
-    "move_down": "למטה",
-    "reorder_queue": "גרירה לשינוי סדר",
-    "clear_queue": "ניקוי התור",
-    "queue_empty": "התור שלך ריק. הוסיפו פרק כדי להתחיל.",
-    "confirm_clear_queue": "לנקות את כל תור ההאזנה?",
-    "now_playing": "מתנגן עכשיו",
-    "remove_from_library": "הסרה מהספרייה",
-    "mark_played": "סמן כנשמע",
-    "mark_unplayed": "סמן כלא נשמע",
-    "played": "נשמע",
-    "share": "שיתוף",
-    "share_copied": "הקישור לפרק הועתק.",
-    "share_failed": "לא ניתן לשתף את הקישור כרגע.",
-    "player_close": "סגירה",
-    "player_stop": "עצירת הניגון",
-    "player_minimize": "מזעור",
-    "pause": "עצירה",
-    "playback_speed": "מהירות",
-    "previous_queue": "הקודם בתור",
-    "next_queue": "הבא בתור",
-    "skip_back": "חזרה 15 שניות",
-    "skip_forward": "קדימה 30 שניות",
-    "skip_to_content": "דילוג לתוכן הראשי",
-    "player_details": "פתיחת פרטי הניגון",
-    "player_progress": "מיקום בניגון",
-    "volume": "עוצמת שמע",
-    "audio_player": "נגן שמע",
-    "network_offline": "אין חיבור. דפים שמורים עשויים לעבוד; השמע דורש חיבור לרשת.",
-    "network_online": "החיבור חזר",
-    "navigation_loading": "העמוד נטען",
-    "navigation_failed": "לא ניתן לפתוח את העמוד. בדקו את החיבור ונסו שוב.",
-    "navigation_retry": "נסו שוב",
-    "playback_failed": "לא ניתן לנגן את הפרק. בדקו את החיבור ונסו שוב.",
-    "playback_offline": "אין חיבור לרשת. הפרק וההתקדמות נשמרו; נסו שוב כשהחיבור יחזור.",
-    "playback_stalled": "טעינת הפרק נמשכת זמן רב מהרגיל. אפשר לנסות שוב בלי לאבד את ההתקדמות.",
-    "playback_retry": "ניסיון נוסף",
-    "diagnostics_title": "פתרון תקלות",
-    "diagnostics_text": "אם ההאזנה לא עובדת כמצופה, העתיקו פרטי אבחון בטוחים ושלחו אותם אלינו.",
-    "copy_diagnostics": "העתקת פרטי אבחון",
-    "diagnostics_copied": "פרטי האבחון הועתקו.",
-    "diagnostics_failed": "לא ניתן להעתיק את פרטי האבחון כרגע.",
-    "nav_menu": "תפריט נוסף",
-    "new_from_subscriptions": "חדש מהפודקאסטים שלכם",
-    "up_next": "הבא בתור",
-    "your_subscriptions": "הפודקאסטים שלכם",
-    "see_all": "הצגת הכל",
-    "subscription_filter": "חיפוש בפודקאסטים שלכם",
-    "sort_recent": "עודכנו לאחרונה",
-    "sort_alpha": "לפי א-ב",
-    "new_episodes": "פרקים חדשים",
-    "search_catalog": "חיפוש בכל תורה־פּוֹד",
-    "search_catalog_placeholder": "חפשו פודקאסט, רב או פרק",
-    "search_clear": "ניקוי החיפוש",
-    "search_show_all": "כל הפודקאסטים",
-    "search_one_result": "תוצאה אחת",
-    "search_result_count": "{count} תוצאות",
-    "search_start": "הקלידו לפחות שני תווים כדי לחפש בכל הפרקים.",
-    "search_loading": "טוען את מאגר החיפוש…",
-    "search_failed": "לא ניתן לטעון את החיפוש כרגע. בדקו את החיבור ונסו שוב.",
-    "podcast_results": "פודקאסטים",
-    "episode_results": "פרקים",
-    "no_queue_preview": "התור שלכם ריק. הוסיפו פרק כדי להמשיך להאזין ברצף.",
-    "open_queue": "פתיחת התור",
-    "full_player": "נגן מורחב",
-    "close_full_player": "סגירת הנגן המורחב",
-    "update_ready": "גרסה חדשה מוכנה.",
-    "update_now": "רענון עכשיו",
-    "saved_progress": "נשמר",
-}
-EN = {
-    "brand_name": BRAND,
-    "dir": "ltr",
-    "lang": "en",
-    "home": "Home",
-    "shows": "Podcasts",
-    "latest": "Latest Episodes",
-    "all_shows": "All Podcasts",
-    "subscriptions": "Your Library",
-    "subscriptions_recent": "New from podcasts you follow",
-    "recent_from_library": "New from your library",
-    "all_subscriptions": "All followed podcasts",
-    "subscriptions_empty_title": "Choose podcasts to follow",
-    "subscriptions_empty_text": "After you follow podcasts, their newest episodes appear here first.",
-    "suggested_subscriptions": "Suggested follows",
-    "no_subscription_episodes": "No recent episodes from your library yet.",
-    "listen": "Listen",
-    "feed": "RSS",
-    "copy_feed": "Copy RSS Link",
-    "feed_copied": "RSS link copied.",
-    "copy_feed_failed": "Could not copy the link. Open RSS to copy it instead.",
-    "account": "Account",
-    "manage_account": "Manage podcasts",
-    "sign_in": "Sign in",
-    "your_account": "Your account",
-    "sync_listening": "Sync your listening",
-    "onboard": "Add a Podcast",
-    "onboarding_steps": "Podcast onboarding steps",
-    "status": "Status",
-    "contact": "Contact",
-    "contact_title": "Contact",
-    "contact_text": "Questions, suggestions, or podcast requests can be sent directly to Torah Pod.",
-    "contact_name": "Name",
-    "contact_email": "Email",
-    "contact_message": "Message",
-    "contact_submit": "Open Email",
-    "terms": "Terms & Rights",
-    "terms_title": "Terms, Rights & Privacy",
-    "terms_code_title": "Code, design, and brand",
-    "terms_code_text": "Torah Pod's code, design, and brand name are protected. No permission is granted to copy, modify, redistribute, host, or use them commercially without written permission. Earlier releases published under MIT remain subject to their MIT license.",
-    "terms_content_title": "Recordings and content",
-    "terms_content_text": "Torah Pod does not claim ownership of third-party recordings, artwork, trademarks, or other content. Those rights remain with their respective rights holders, and this site does not grant a license to reuse that content.",
-    "terms_removal_title": "Rights requests",
-    "terms_removal_text": "A rights holder can email us to correct information or request removal. We will review the request and act as appropriate.",
-    "terms_privacy_title": "Privacy",
-    "terms_privacy_text": "The site stores language and listening preferences in the browser to support use of the service. Podcast onboarding requests, including voluntarily supplied contact details, are sent to a private review system so they can be reviewed and answered. The onboarding form uses Cloudflare Turnstile for security verification. The site uses Cloudflare Web Analytics for aggregate page-view and performance measurement. The site does not use personalized advertising. Optional Google accounts synchronize follows, saved episodes and listening progress. Account data is private. Delete your account from the account menu after confirming. Deletion removes account access and listening data; published podcasts remain available, and private publication-rights records may be retained separately.",
-    "donate": "Donate",
-    "donate_title": "Support Torah Pod",
-    "donate_text": "If this project is useful to you, you can help support the platform through Bit or PayBox.",
-    "episodes": "Episodes",
-    "source": "Source",
-    "search": "Search",
-    "search_placeholder": "Search lessons or speakers",
-    "search_podcasts": "Search Podcasts",
-    "search_podcasts_placeholder": "Search by podcast name or rabbi",
-    "filter_hosted_toggle": "Torah Pod",
-    "filter_library_toggle": "My Library",
-    "filter_group": "Podcast filters",
-    "search_episodes": "Search Episodes",
-    "search_episodes_placeholder": "Search by lesson title or description",
-    "show_more": "Show More",
-    "no_search_results": "No results found. Try another search.",
-    "empty": "No episodes yet.",
-    "intro": "Torah lessons for listening anywhere.",
-    "hero_kicker": "An open home for Torah lesson podcasts",
-    "hero_cta_primary": "Listen to Episodes",
-    "hero_cta_secondary": "Add a Podcast",
-    "about": "About Torah Pod",
-    "about_text": "Torah Pod brings Torah podcasts into one listening home, with a personal library, queue, and open RSS feeds for podcast apps.",
-    "how_it_works": "What you can do here",
-    "how_it_works_text": "Follow podcasts, see new episodes from your library, add episodes to your queue, and keep listening across devices.",
-    "source_mix": "Listen freely, no account required",
-    "latest_episode": "Latest episode",
-    "total_shows": "Podcasts",
-    "total_episodes": "Episodes",
-    "language": "עברית",
-    "primary_navigation": "Primary navigation",
-    "app_navigation": "App navigation",
-    "updated_at": "Updated",
-    "hosted_by_torahpod": "Hosted by Torah Pod",
-    "external_feed": "External feed",
-    "mixed_sources": "Mixed sources",
-    "continue_listening": "Continue Listening",
-    "library": "My Library",
-    "queue": "Queue",
-    "follow": "Follow",
-    "following": "Following",
-    "empty_library": "You are not following any podcasts yet.",
-    "browse_podcasts": "Find podcasts to follow",
-    "empty_queue": "Your queue is empty.",
-    "add_to_queue": "Add to Queue",
-    "play_next": "Play Next",
-    "remove_from_queue": "Remove from Queue",
-    "move_up": "Move Up",
-    "move_down": "Move Down",
-    "reorder_queue": "Drag to reorder",
-    "clear_queue": "Clear Queue",
-    "queue_empty": "Your queue is empty. Add an episode to get started.",
-    "confirm_clear_queue": "Clear the entire listening queue?",
-    "now_playing": "Now Playing",
-    "remove_from_library": "Remove from Library",
-    "mark_played": "Mark Played",
-    "mark_unplayed": "Mark Unplayed",
-    "played": "Played",
-    "share": "Share",
-    "share_copied": "Episode link copied.",
-    "share_failed": "Could not share the link right now.",
-    "player_close": "Close",
-    "player_stop": "Stop playback",
-    "player_minimize": "Minimize",
-    "pause": "Pause",
-    "playback_speed": "Speed",
-    "previous_queue": "Previous in Queue",
-    "next_queue": "Next in Queue",
-    "skip_back": "Back 15 seconds",
-    "skip_forward": "Forward 30 seconds",
-    "skip_to_content": "Skip to main content",
-    "player_details": "Open playback details",
-    "player_progress": "Playback position",
-    "volume": "Volume",
-    "audio_player": "Audio player",
-    "network_offline": "You are offline. Saved pages may still work; audio needs a connection.",
-    "network_online": "Back online",
-    "navigation_loading": "Loading page",
-    "navigation_failed": "Could not open the page. Check your connection and try again.",
-    "navigation_retry": "Try again",
-    "playback_failed": "Could not play this episode. Check your connection and try again.",
-    "playback_offline": "You are offline. The episode and progress are preserved; try again when your connection returns.",
-    "playback_stalled": "This episode is taking longer than usual to start. You can retry without losing progress.",
-    "playback_retry": "Retry playback",
-    "diagnostics_title": "Troubleshooting",
-    "diagnostics_text": "If playback is not working as expected, copy safe diagnostics and send them to us.",
-    "copy_diagnostics": "Copy diagnostics",
-    "diagnostics_copied": "Diagnostics copied.",
-    "diagnostics_failed": "Could not copy diagnostics right now.",
-    "nav_menu": "More menu",
-    "new_from_subscriptions": "New from your subscriptions",
-    "up_next": "Up Next",
-    "your_subscriptions": "Your subscriptions",
-    "see_all": "See all",
-    "subscription_filter": "Search your subscriptions",
-    "sort_recent": "Recently updated",
-    "sort_alpha": "Alphabetical",
-    "new_episodes": "new episodes",
-    "search_catalog": "Search all Torah Pod",
-    "search_catalog_placeholder": "Search podcasts, speakers, or episodes",
-    "search_clear": "Clear search",
-    "search_show_all": "Show all podcasts",
-    "search_one_result": "1 result",
-    "search_result_count": "{count} results",
-    "search_start": "Enter at least two characters to search every episode.",
-    "search_loading": "Loading the search catalog…",
-    "search_failed": "Search could not be loaded. Check your connection and try again.",
-    "podcast_results": "Podcasts",
-    "episode_results": "Episodes",
-    "no_queue_preview": "Your queue is empty. Add an episode to keep listening continuously.",
-    "open_queue": "Open queue",
-    "full_player": "Full player",
-    "close_full_player": "Close full player",
-    "update_ready": "A new version is ready.",
-    "update_now": "Refresh now",
-    "saved_progress": "Saved",
-}
+MESSAGES = json.loads((ROOT / "podcast_feeds/web/messages.v1.json").read_text(encoding="utf-8"))
+HE, EN = MESSAGES["he"], MESSAGES["en"]
 
-
-
-HE.update({"library": "הספרייה שלי", "recent_catalog": "הפרקים החדשים", "home_welcome": "פודקאסטים ושיעורי תורה להאזנה", "home_subtitle": "בחרו פרק והתחילו להקשיב.", "play_latest": "הפרק האחרון", "show_details": "על הפודקאסט וקישורים", "saved": "שמורים", "history": "היסטוריה", "save_episode": "שמירת פרק", "unsave_episode": "הסרה מהשמורים", "theme": "ערכת צבעים", "theme_system": "לפי המכשיר", "theme_light": "בהירה", "theme_dark": "כהה", "loading_episodes": "טוען פרקים…", "episodes_failed": "לא ניתן לטעון עוד פרקים. נסו שוב.", "library_empty": "הפרקים שלכם יופיעו כאן אחרי שתשמרו או תאזינו.", "follow_invite": "עקבו אחרי פודקאסטים כדי לראות כאן את הפרקים החדשים שלהם."})
-EN.update({"library": "Library", "recent_catalog": "Recent episodes", "home_welcome": "Torah podcasts and audio lessons", "home_subtitle": "Choose an episode and settle in.", "play_latest": "Play Latest", "show_details": "About this show & links", "saved": "Saved", "history": "History", "save_episode": "Save episode", "unsave_episode": "Remove from saved", "theme": "Appearance", "theme_system": "Device default", "theme_light": "Light", "theme_dark": "Dark", "loading_episodes": "Loading episodes…", "episodes_failed": "Could not load more episodes. Try again.", "library_empty": "Episodes appear here when you save or listen to them.", "follow_invite": "Follow shows to see their newest episodes here."})
-HE.update({"mute": "השתקה", "unmute": "ביטול השתקה", "muted": "מושתק", "episode_page": "עמוד הפרק", "device_volume": "עוצמת השמע נשלטת באמצעות כפתורי המכשיר"})
-EN.update({"mute": "Mute", "unmute": "Unmute", "muted": "Muted", "episode_page": "Episode page", "device_volume": "Use your device buttons to adjust volume"})
-HE.update({"explore": "כל הפודקאסטים", "explore_title": "כל הפודקאסטים", "explore_subtitle": "מצאו שיעורים וקולות שתרצו לחזור אליהם.", "explore_filter": "חיפוש פודקאסט או רב", "sort": "סדר"})
-EN.update({"explore": "Explore", "explore_title": "All podcasts", "explore_subtitle": "Find shows and voices worth coming back to.", "explore_filter": "Find a podcast or speaker", "sort": "Sort"})
 
 def _escape(value: Any) -> str:
     return html.escape(str(value or ""), quote=True)
@@ -760,11 +429,16 @@ def _ui_icon(name: str) -> str:
 
 @lru_cache(maxsize=1)
 def _asset_version() -> str:
-    digest = hashlib.sha256(Path(__file__).read_bytes())
+    digest = hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n"))
     for path in sorted((ROOT / "podcast_feeds" / "web").glob("*")):
         if path.is_file():
-            digest.update(path.read_bytes())
+            digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()[:12]
+
+
+@lru_cache(maxsize=2)
+def _page_account_configuration(environment: str) -> dict[str, Any]:
+    return _account_configuration()
 
 
 def _page(title: str, body: str, *, site_config: SiteConfig, relative_prefix: str = "", is_home: bool = False) -> str:
@@ -781,7 +455,7 @@ def _page(title: str, body: str, *, site_config: SiteConfig, relative_prefix: st
     explore = f"{relative_prefix}explore/"
     queue = f"{relative_prefix}queue/"
     donation_nav = _donation_link(site_config, relative_prefix)
-    account_config = _account_configuration()
+    account_config = _page_account_configuration(os.environ.get("ACCOUNTS_ENVIRONMENT", "production"))
     account_enabled = account_config["listenerAccounts"] or account_config["publisherAccess"]
     account_label = "sign_in" if account_enabled else "account"
     account_guest_state = ' data-signed-out="true"' if account_enabled else ""
@@ -852,7 +526,7 @@ def _page(title: str, body: str, *, site_config: SiteConfig, relative_prefix: st
             <a href="{onboard}" data-app-route="/onboard/" data-i18n="onboard">{HE["onboard"]}</a>
             <a href="{about}" data-app-route="/about/" data-i18n="about">{HE["about"]}</a>{donation_nav}
             <label class="theme-setting"><span data-i18n="theme">{HE["theme"]}</span><select data-theme-select aria-label="{HE['theme']}" data-i18n-aria="theme"><option value="system" data-i18n="theme_system">{HE["theme_system"]}</option><option value="light" data-i18n="theme_light">{HE["theme_light"]}</option><option value="dark" data-i18n="theme_dark">{HE["theme_dark"]}</option></select></label>
-            <button class="language-toggle" type="button" data-language-toggle data-i18n="language">{HE["language"]}</button>
+            <label class="theme-setting"><span data-i18n="language">{HE["language"]}</span><select data-language-select aria-label="{HE["language"]}" data-i18n-aria="language"><option value="he">עברית</option><option value="en">English</option><option value="ru">Русский</option><option value="fr">Français</option><option value="es">Español</option></select></label>
           </div>
         </div>
       </div>
@@ -937,7 +611,8 @@ def _page(title: str, body: str, *, site_config: SiteConfig, relative_prefix: st
   <script src="{relative_prefix}assets/storage.js?v={_asset_version()}" defer></script>
   <script src="{relative_prefix}assets/accounts-bootstrap.js?v={_asset_version()}" defer></script>
   <script src="{relative_prefix}assets/listen-core.js?v={_asset_version()}" defer></script>
-  <script src="{app_js}" defer data-torah-pod-labels="{_escape(json.dumps({"he": HE, "en": EN}, ensure_ascii=False))}" data-torah-pod-base="{_escape(relative_prefix)}"></script>
+  <script src="{relative_prefix}assets/messages.js?v={_asset_version()}" defer></script>
+  <script src="{app_js}" defer data-torah-pod-labels="" data-torah-pod-base="{_escape(relative_prefix)}"></script>
 </body>
 </html>
 """
@@ -956,7 +631,7 @@ def _show_card(show: ShowConfig, episodes: list[dict[str, Any]], *, prefix: str 
             f'{HE["latest_episode"]}</span><span>{_escape(latest.get("title"))}</span></p>'
         )
     return f"""
-      <article class="show-card" data-list-item data-show-card data-show-slug="{_escape(show.slug)}" data-show-title="{_escape(show.podcast.title)}" data-show-author="{_escape(show.podcast.author)}" data-show-artwork="{_escape(artwork)}" data-show-url="{_escape(prefix + show.slug + '/index.html')}" data-show-latest="{_escape(latest.get('published'))}" data-show-episode-dates="{_escape(json.dumps(episode_dates, ensure_ascii=False))}" data-filter-value="{hosting_key}" data-search-item="{_search_text(show.podcast.title, show.podcast.author)}">
+      <article class="show-card" data-list-item data-show-card data-show-slug="{_escape(show.slug)}" data-show-language="{_escape(show.podcast.language)}" data-show-title="{_escape(show.podcast.title)}" data-show-author="{_escape(show.podcast.author)}" data-show-artwork="{_escape(artwork)}" data-show-url="{_escape(prefix + show.slug + '/index.html')}" data-show-latest="{_escape(latest.get('published'))}" data-show-episode-dates="{_escape(json.dumps(episode_dates, ensure_ascii=False))}" data-filter-value="{hosting_key}" data-search-item="{_search_text(show.podcast.title, show.podcast.author)}">
         <a class="show-art" href="{prefix}{show.slug}/index.html">
           <img src="{prefix}{show.slug}/assets/podcast-cover.webp" alt="" loading="lazy" width="384" height="384">
         </a>
@@ -1107,9 +782,11 @@ def _episode_detail_page(show: ShowConfig, episode: dict[str, Any], *, site_conf
 
 
 def _write_app_js() -> None:
+    _write_text(PUBLIC_DIR / "assets" / "messages.js", "window.TorahPodMessages = " + json.dumps(MESSAGES, ensure_ascii=False, separators=(",", ":")) + ";\n")
     for name in ("app.js", "listen-core.js", "theme.js", "storage.js", "accounts-bootstrap.js", "accounts.mjs", "accounts-core.mjs", "firebase-auth.bundle.js"):
         content = (ROOT / "podcast_feeds" / "web" / name).read_text(encoding="utf-8")
         if name == "app.js":
+            content = (ROOT / "podcast_feeds" / "web" / "discovery-core.js").read_text(encoding="utf-8") + "\n" + content
             content = content.replace("  // LISTENING_PAGES", (ROOT / "podcast_feeds" / "web" / "listening-pages.js").read_text(encoding="utf-8"))
         target_name = name.replace('.mjs', '.js')
         if name.endswith('.mjs'):
@@ -1226,10 +903,11 @@ def _write_pwa_assets() -> None:
     # refreshed network-first by the active worker. Images are cache-first,
     # so changing one must still replace the cache. Bump this revision for
     # worker policy edits.
-    cache_revision = "4"
+    cache_revision = "5"
     shell_fingerprint_paths = (
         assets / "site.css",
         assets / "app.js",
+        assets / "messages.js",
         assets / "storage.js",
         assets / "accounts-bootstrap.js",
         assets / "listen-core.js",
@@ -1257,6 +935,7 @@ const SHELL_ASSETS = [
   "./explore/",
   "./assets/site.css",
   "./assets/app.js",
+  "./assets/messages.js",
   "./assets/storage.js",
   "./assets/accounts-bootstrap.js",
   "./assets/listen-core.js",
@@ -1558,6 +1237,8 @@ def _build_onboarding_page(site_config: SiteConfig) -> None:
             <input id="company-website" name="company-website" tabindex="-1" autocomplete="off">
           </div>
 
+          <label><span data-i18n="show_language">שפת הפודקאסט</span>
+            <select data-show-language-input required><option value="">—</option><option value="he">עברית</option><option value="en">English</option><option value="ru">Русский</option><option value="fr">Français</option><option value="es">Español</option></select></label>
           <fieldset>
             <legend data-i18n="sourceLegend">איפה נמצאים השיעורים?</legend>
             <div class="choices">
@@ -1900,7 +1581,7 @@ def build_site(shows: list[ShowConfig]) -> None:
     )
 
     subscription_blocks = "\n".join(_subscription_show_block(show, show_episodes[show.slug]) for show in shows)
-    suggested_cards = "\n".join(_show_card(show, show_episodes[show.slug]) for show in shows[:3])
+    suggested_cards = "\n".join(_show_card(show, show_episodes[show.slug]) for show in shows)
     total_episodes = sum(len(episodes) for episodes in show_episodes.values())
     recent_markup = "\n".join(_episode_item(episode, id_suffix="-home") for episode in all_episodes[:20])
     index_body = f"""
@@ -1916,7 +1597,7 @@ def build_site(shows: list[ShowConfig]) -> None:
       <div class="episode-list compact-episode-list" data-home-recent-list>{recent_markup}</div>
       <div class="load-more-row"><button class="button secondary" type="button" data-home-more data-i18n="show_more">{HE["show_more"]}</button></div>
     </section>
-    <section class="section discovery-section"><div class="section-heading"><h2 data-i18n="suggested_subscriptions">{HE["suggested_subscriptions"]}</h2><a href="explore/" data-app-route="/explore/" data-i18n="see_all">{HE["see_all"]}</a></div><p class="muted follow-invitation" data-i18n="follow_invite">{HE["follow_invite"]}</p><div class="grid discovery-grid">{suggested_cards}</div></section>
+    <section class="section discovery-section"><div class="section-heading"><h2 data-i18n="suggested_subscriptions">{HE["suggested_subscriptions"]}</h2><a href="explore/" data-app-route="/explore/" data-i18n="see_all">{HE["see_all"]}</a></div><p class="muted follow-invitation" data-i18n="follow_invite">{HE["follow_invite"]}</p><div class="grid discovery-grid" data-home-suggestions>{suggested_cards}</div></section>
 """
     _write_text(PUBLIC_DIR / "index.html", _page("Home", index_body, site_config=site_config, is_home=True))
 
@@ -1925,12 +1606,13 @@ def build_site(shows: list[ShowConfig]) -> None:
     <section class="section app-page-heading"><p class="kicker" data-i18n="brand_name">{BRAND_HE}</p><h1 data-i18n="explore_title">{HE['explore_title']}</h1><p class="muted" data-i18n="explore_subtitle">{HE['explore_subtitle']}</p></section>
     <section class="section" data-explore-page>
       <div class="destination-toolbar">
+        <fieldset data-discovery-languages><legend data-i18n="discovery_languages">שפות לגילוי</legend><label><input type="checkbox" value="he" data-discovery-choice> עברית</label><label><input type="checkbox" value="en" data-discovery-choice> English</label><label><input type="checkbox" value="ru" data-discovery-choice> Русский</label><label><input type="checkbox" value="fr" data-discovery-choice> Français</label><label><input type="checkbox" value="es" data-discovery-choice> Español</label><label><input type="checkbox" data-discovery-all> <span data-i18n="all_languages">כל השפות</span></label></fieldset>
         <label class="search-field"><span data-i18n="explore_filter">{HE['explore_filter']}</span><input class="search" type="search" data-explore-filter data-i18n-placeholder="explore_filter" placeholder="{HE['explore_filter']}" autocomplete="off"></label>
         <label class="explore-sort"><span data-i18n="sort">{HE['sort']}</span><select data-explore-sort data-i18n-aria="sort" aria-label="{HE['sort']}"><option value="recent" data-i18n="sort_recent">{HE['sort_recent']}</option><option value="alpha" data-i18n="sort_alpha">{HE['sort_alpha']}</option></select></label>
       </div>
       <p class="muted" data-explore-status role="status">{len(shows)} {HE['podcast_results']}</p>
       <div class="grid explore-grid" data-explore-grid>{routed_cards}</div>
-      <p class="muted" data-explore-empty hidden data-i18n="no_search_results">{HE['no_search_results']}</p>
+      <div data-explore-empty hidden><p class="muted" data-i18n="no_search_results">{HE['no_search_results']}</p><button type="button" class="button" data-discovery-widen data-i18n="all_languages">כל השפות</button></div>
     </section>
 """
     explore_dir = PUBLIC_DIR / "explore"
@@ -1979,6 +1661,7 @@ def build_site(shows: list[ShowConfig]) -> None:
         catalog.append(
             {
                 "slug": show.slug,
+                "language": show.podcast.language,
                 "title": show.podcast.title,
                 "author": show.podcast.author,
                 "description": show.podcast.description,
@@ -2003,7 +1686,7 @@ def build_site(shows: list[ShowConfig]) -> None:
             for episode in episodes
         )
         show_items = [item for item in search_index if item["show_slug"] == show.slug]
-        latest_shows.append({**write_episode_pages(PUBLIC_DIR, show.slug, show_items), "title": show.podcast.title, "author": show.podcast.author})
+        latest_shows.append({**write_episode_pages(PUBLIC_DIR, show.slug, show_items), "title": show.podcast.title, "author": show.podcast.author, "language": show.podcast.language})
         platform_buttons = _platform_buttons(show.podcast.platforms)
         if platform_buttons:
             platform_buttons = f"\n            {platform_buttons}"
@@ -2028,7 +1711,7 @@ def build_site(shows: list[ShowConfig]) -> None:
         latest_episode = _episode_identity({**episodes[0], "show_slug": show.slug}) if episodes else ""
         body = f"""
     <section class="section">
-      <article class="show-hero" data-show-page data-show-card data-show-slug="{_escape(show.slug)}" data-show-title="{_escape(show.podcast.title)}" data-show-author="{_escape(show.podcast.author)}" data-show-artwork="assets/podcast-cover.png" data-show-url="index.html">
+      <article class="show-hero" data-show-page data-show-card data-show-slug="{_escape(show.slug)}" data-show-language="{_escape(show.podcast.language)}" data-show-title="{_escape(show.podcast.title)}" data-show-author="{_escape(show.podcast.author)}" data-show-artwork="assets/podcast-cover.png" data-show-url="index.html">
         <img src="assets/podcast-cover.webp" alt="" width="384" height="384">
         <div>
           <div class="show-page-meta">{source_badge}</div>

@@ -5,6 +5,7 @@ import worker, { handleSubmit } from "../src/index.mjs";
 
 const origin = "https://torah-pod.pages.dev";
 const validPayload = {
+  showLanguage: "fr",
   source: "youtube",
   youtubeUrl: "https://www.youtube.com/@example",
   title: "Example lessons",

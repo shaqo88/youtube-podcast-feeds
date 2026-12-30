@@ -1,0 +1,23 @@
+slug: yoav-akrish
+enabled: true
+sources:
+- type: existing_feed
+  feed_url: https://feeds.captivate.fm/rakrish/
+  delivery_mode: linked
+  start_date: '1900-01-01'
+podcast:
+  title: פרשת השבוע במבט עכשווי
+  owner_name: Torah Pod
+  author: Rabbi Yoav Akrish
+  description: פרשת השבוע במבט עכשווי
+  language: he
+  category: Religion & Spirituality
+  subcategory: Judaism
+  explicit: 'no'
+  copyright: Copyright and other rights remain with the respective rights holders.
+  website_url: https://feeds.captivate.fm/rakrish/
+  feed_url: https://feeds.captivate.fm/rakrish/
+  artwork_path: shows/yoav-akrish/assets/podcast-cover.png
+  artwork_url: https://torah-pod.pages.dev/yoav-akrish/assets/podcast-cover.png
+r2:
+  prefix: yoav-akrish

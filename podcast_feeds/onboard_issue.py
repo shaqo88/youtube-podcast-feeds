@@ -508,6 +508,9 @@ def _config_for_issue(
     onboarding = {"issue": number}
     if include_issue_url:
         onboarding["issue_url"] = issue.get("url") or f"https://github.com/{repo}/issues/{number}"
+    language = _optional(_field(fields, "podcast language")).lower().replace("_", "-").split("-")[0]
+    if language not in {"he", "en", "ru", "fr", "es"}:
+        raise OnboardingNotReady("Podcast language needs explicit review.")
     config = {
         "slug": slug,
         "enabled": True,
@@ -518,7 +521,7 @@ def _config_for_issue(
             "owner_email": OWNER_EMAIL,
             "author": author,
             "description": description,
-            "language": "he",
+            "language": language,
             "category": DEFAULT_CATEGORY,
             "subcategory": DEFAULT_SUBCATEGORY,
             "explicit": "no",

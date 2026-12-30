@@ -41,14 +41,17 @@ jobs:
         run: python -m pip install --requirement requirements.txt
 
       - name: Build the application with isolated preview configuration
+        env:
+          TORAH_POD_RELEASE_RENDER: '1'
         run: |
+          export TORAH_POD_BUILD_INSTANT="$(git show -s --format=%cI HEAD)"
           python -m podcast_feeds.build
           python scripts/check-public-accounts.py
 
       - name: Verify generated site and contracts
         run: |
           python -m unittest discover -s tests
-          node --test tests/site_assets.test.mjs workers/onboarding/test/submit.test.mjs
+          node --test tests/site_assets.test.mjs tests/discovery.test.mjs tests/cloudflare-function.test.mjs workers/onboarding/test/submit.test.mjs
 
       - name: Prepare preview site
         run: |
@@ -60,5 +63,8 @@ jobs:
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --output public-dist/deployment.json
 
+      - name: Package episode pages
+        run: python -m podcast_feeds.cloudflare_package public-dist public-cf
+
       - name: Deploy isolated branch preview
-        run: npx --yes wrangler@4.113.0 pages deploy public-dist --project-name "$PROJECT_NAME" --branch accounts-preview
+        run: (cd public-cf && npx --yes wrangler@4.113.0 pages deploy . --project-name "$PROJECT_NAME" --branch accounts-preview)

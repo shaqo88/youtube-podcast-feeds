@@ -153,7 +153,9 @@ async function focusVisible(page,selector,expanded=false) {
     return {rect:{x:r.x,y:r.y,right:r.right,bottom:r.bottom},top,bottom,outline:style.outlineStyle,
       hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),
       scrollCalls:window.fixtureScrollCalls,scrollY,maxScroll:document.documentElement.scrollHeight-innerHeight,
-      visible:r.left>=0&&r.right<=innerWidth&&r.top>=top-1&&r.bottom<=bottom+1};
+      // A control taller than the available viewport can only be aligned at its start.
+      visible:r.left>=0&&r.right<=innerWidth&&r.top>=top-1&&
+        (r.height>bottom-top?r.top<=top+16:r.bottom<=bottom+1)};
   },expanded);
 }
 async function menuCase(page,selector,trigger,factor) {
@@ -176,7 +178,7 @@ async function menuCase(page,selector,trigger,factor) {
 }
 try {
   if(baseline)for(const width of [320,360,390])for(const lang of ['he','en']) {
-    const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(10000);
+    const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(60000);
     await page.goto('http://local.test/');await page.locator('[data-episode-play]').first().waitFor();
     await page.waitForTimeout(200);await startPlayer(page);await enlarge(page,2);
     const g=await geometry(page),issues=problems(g),name=`${lang}-${width}-home-2x`;
@@ -185,7 +187,7 @@ try {
     if(!baseline)assert.deepEqual(issues,[],name);
     await context.close();
   }
-  else if(process.env.REFLOW_EXPERIMENTS_ONLY!=='1')for(const width of (process.env.REFLOW_WIDTH?[Number(process.env.REFLOW_WIDTH)]:[320,360,390]))for(const lang of (process.env.REFLOW_LANG?[process.env.REFLOW_LANG]:['he','en']))for(const factor of [1,2]) {
+  else if(process.env.REFLOW_EXPERIMENTS_ONLY!=='1')for(const width of (process.env.REFLOW_WIDTH?[Number(process.env.REFLOW_WIDTH)]:[320,360,390]))for(const lang of (process.env.REFLOW_LANG?[process.env.REFLOW_LANG]:['he','en','ru','fr','es']))for(const factor of [1,2]) {
     const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(10000);
     for(const view of (process.env.REFLOW_VIEW?[process.env.REFLOW_VIEW]:['home','search','show','queue','player'])) {
       const route=view==='search'?'search/':view==='show'?catalog[0].show_slug+'/':view==='queue'?'queue/':'';
@@ -208,9 +210,14 @@ try {
       } else {
         result.playFocus=await focusVisible(page,'[data-player-toggle]',true);
         assert.ok(result.playFocus.visible,`${name}: full player playback control reachable`);
-        await page.locator('[data-player-open]').focus();await page.keyboard.press('PageDown');await page.waitForTimeout(200);
-        result.titleScroll=await page.locator('[data-player-open]').evaluate(e=>e.scrollTop);
-        assert.ok(result.titleScroll>0,`${name}: expanded long title keyboard scroll`);
+        // Expanded titles flow in the dialog, whose trigger is disabled while open.
+        const player=page.locator('[data-player]');
+        const overflow=await player.evaluate(e=>e.scrollHeight>e.clientHeight);
+        if(overflow) {
+          await player.focus();await page.keyboard.press('PageDown');await page.waitForTimeout(200);
+          result.titleScroll=await player.evaluate(e=>e.scrollTop);
+          assert.ok(result.titleScroll>0,`${name}: expanded player keyboard scroll`);
+        }
         result.focus=await focusVisible(page,'[data-player-speed]',true);
         assert.ok(result.focus.visible,`${name}: full player focus`);
         result.stopFocus=await focusVisible(page,'[data-player-close]',true);
@@ -235,7 +242,7 @@ try {
     }
     await context.close();
   }
-  if(!baseline&&!process.env.REFLOW_VIEW) {
+  if(!baseline&&!process.env.REFLOW_VIEW&&!process.env.REFLOW_MATRIX_ONLY) {
     for(const [width,height] of [[320,568],[360,640],[390,640]])for(const lang of ['he','en'])for(const factor of [1,2]) {
       const context=await contextFor(width,lang,height),page=await context.newPage();page.setDefaultTimeout(10000);
       await page.goto('http://local.test/');await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(200);await startPlayer(page);

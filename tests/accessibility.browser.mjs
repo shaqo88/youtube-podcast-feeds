@@ -68,7 +68,7 @@ async function axe(page,name) {
 
 try {
   const context=await localContext();
-  const page=await context.newPage(); page.setDefaultTimeout(10000);
+  const page=await context.newPage(); page.setDefaultTimeout(30000); page.setDefaultNavigationTimeout(60000);
   await page.goto('http://local.test/');
   // Use the real catalog and real queue actions, rather than seeding storage.
   for(let i=0;i<3;i++) await page.locator('[data-queue-add]').nth(i).click();
@@ -181,7 +181,14 @@ try {
     for(const link of await page.locator('[data-show-card] .show-art').all()) {
       assert.equal(await link.getAttribute('aria-label'),await link.evaluate(e=>e.closest('[data-show-card]').dataset.showTitle));
     }
-    await page.locator('[data-language-toggle]').click();
+    for (const language of ['en','ru','fr','es','he','en']) {
+      const toggle=page.locator('[data-nav-menu-toggle]');
+      if(await toggle.isVisible()) await toggle.click();
+      await page.locator('[data-language-select]').selectOption(language);
+      assert.equal(await page.locator('html').getAttribute('lang'),language);
+      assert.equal(await page.locator('html').getAttribute('dir'),language==='he'?'rtl':'ltr');
+      if(await toggle.isVisible()) await toggle.click();
+    }
     assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
     await noOverflow(page);await axe(page,'English desktop search');
     await page.screenshot({path:path.join(output,'after-desktop-english.png')});

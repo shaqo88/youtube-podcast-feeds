@@ -290,8 +290,9 @@ jobs:
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --output public-dist/deployment.json
 
+          python -m podcast_feeds.cloudflare_package public-dist public-cf
           for attempt in 1 2 3; do
-            if npx --yes wrangler@4.113.0 pages deploy public-dist --project-name "$PROJECT_NAME" --branch main; then
+            if (cd public-cf && npx --yes wrangler@4.113.0 pages deploy . --project-name "$PROJECT_NAME" --branch main); then
               exit 0
             fi
             echo "::warning::Cloudflare Pages deploy attempt $attempt failed."

@@ -1,6 +1,44 @@
+// Shared device-local language preferences. Library synchronization never uses these keys.
+(() => {
+  const languages = ["he", "en", "ru", "fr", "es"];
+  const validLanguage = (language) => languages.includes(language);
+  const normalize = (value, fallback) => {
+    const selected = Array.isArray(value) ? languages.filter((language) => value.includes(language)) : [];
+    return selected.length ? selected : [validLanguage(fallback) ? fallback : "he"];
+  };
+  function createPreferences(storage) {
+    const read = (key) => { try { return storage.getItem(key); } catch { return null; } };
+    const write = (key, value) => { try { storage.setItem(key, value); } catch { /* Memory remains authoritative. */ } };
+    let language = read("torahpod-language");
+    if (!validLanguage(language)) language = "he";
+    let selection;
+    try { selection = normalize(JSON.parse(read("torahpod-discovery-languages")), language); }
+    catch { selection = [language]; }
+    return {
+      get language() { return language; },
+      get selection() { return [...selection]; },
+      setLanguage(next) {
+        if (!validLanguage(next) || next === language) return false;
+        language = next;
+        selection = [next];
+        write("torahpod-language", next);
+        write("torahpod-discovery-languages", JSON.stringify(selection));
+        return true;
+      },
+      select(next) {
+        selection = normalize(next, language);
+        write("torahpod-discovery-languages", JSON.stringify(selection));
+      },
+      matches(showLanguage) { return selection.includes(showLanguage || "he"); },
+    };
+  }
+  globalThis.TorahPodDiscovery = { languages, validLanguage, normalize, createPreferences };
+})();
+
 (() => {
   const appScript = document.currentScript || document.querySelector("script[data-torah-pod-labels]");
-  let labels = JSON.parse(appScript?.dataset.torahPodLabels || "{}");
+  let labels = window.TorahPodMessages || JSON.parse(appScript?.dataset.torahPodLabels || "{}");
+  const preferences = TorahPodDiscovery.createPreferences({getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value)});
   const runtimeLabels = {
     he: {
       skip_to_content: "דילוג לתוכן הראשי",
@@ -268,7 +306,7 @@
   document.body.append(audioDock);
 
   function t(key) {
-    const lang = html.lang === "en" ? "en" : "he";
+    const lang = TorahPodDiscovery.validLanguage(html.lang) ? html.lang : "he";
     return (labels[lang] && labels[lang][key]) || runtimeLabels[lang]?.[key] ||
       (labels.he && labels.he[key]) || runtimeLabels.he[key] || key;
   }
@@ -3059,6 +3097,29 @@
     updateVisibleEpisodeProgress();
   }
 
+  function renderHomeSuggestions() {
+    const grid = document.querySelector("[data-home-suggestions]");
+    if (!grid) return;
+    let count = 0;
+    grid.querySelectorAll("[data-show-card]").forEach((card) => {
+      const match = preferences.matches(card.dataset.showLanguage);
+      card.hidden = !match || count >= 3;
+      if (match) count++;
+    });
+    updateFollowButtons();
+  }
+
+  function resetDiscovery() {
+    ++homeGeneration;
+    homeLimit = 20;
+    homeExtraEpisodes.clear();
+    homePages.clear();
+    renderHomeSuggestions();
+    void renderHomeEpisodes();
+  }
+  document.addEventListener("torahpod:discoverychange", resetDiscovery);
+  document.addEventListener("torahpod:languagechange", resetDiscovery);
+
   async function renderHomeEpisodes() {
     const list = document.querySelector("[data-home-recent-list]");
     if (!list) return;
@@ -3069,14 +3130,14 @@
       if (generation !== homeGeneration || !list.isConnected) return;
       const followed = followedShows().map((show) => show.slug);
       const selection = followed.length ? followed : null;
-      const selectedShows = payload.shows.filter((show) => !selection || selection.includes(show.slug));
+      const selectedShows = payload.shows.filter((show) => selection ? selection.includes(show.slug) : preferences.matches(show.language));
       const episodes = selectedShows.flatMap((show) => [...show.latest, ...(homeExtraEpisodes.get(show.slug) || [])]);
       const recent = window.TorahPodListening.recentEpisodes(episodes, selection, homeLimit);
       const map = new Map(selectedShows.map((show) => [show.slug, showForMetadata(show)]));
       replaceEpisodeList(list, recent.map((episode) => searchEpisodeMarkup(episode, map.get(episode.show_slug))).join(""));
       const title = document.querySelector("[data-home-recent-title]");
       if (title) { title.dataset.i18n = followed.length ? "new_from_subscriptions" : "recent_catalog"; title.textContent = t(title.dataset.i18n); }
-      if (status) status.textContent = recent.length ? "" : t("no_subscription_episodes");
+      if (status) status.textContent = recent.length ? "" : t("no_search_results");
       const more = document.querySelector("[data-home-more]");
       if (more) more.hidden = selectedShows.reduce((sum, show) => sum + show.total, 0) <= recent.length;
     } catch {
@@ -3093,7 +3154,7 @@
     try {
       const payload = await loadLatestMetadata();
       const followed = followedShows().map((show) => show.slug);
-      const selected = payload.shows.filter((show) => !followed.length || followed.includes(show.slug));
+      const selected = payload.shows.filter((show) => followed.length ? followed.includes(show.slug) : preferences.matches(show.language));
       // Fetch each selected show's next page before merging and applying a limit.
       const pages = await Promise.all(selected.map(async (show) => {
         const page = homePages.get(show.slug) || 2;
@@ -3152,6 +3213,7 @@
 
   function setupListeningPages() {
     setupExplorePage();
+    renderHomeSuggestions();
     const homeMore = document.querySelector("[data-home-more]");
     if (homeMore && !homeMore.dataset.bound) {
       homeMore.dataset.bound = "true";
@@ -3232,19 +3294,40 @@
     const filter = page.querySelector("[data-explore-filter]");
     const sort = page.querySelector("[data-explore-sort]");
     const render = () => {
+      syncChoices();
       const query = normalizeSearchText(filter.value);
       const ordered = [...cards].sort((a, b) => sort.value === "alpha"
         ? a.dataset.showTitle.localeCompare(b.dataset.showTitle, html.lang)
         : String(b.dataset.showLatest).localeCompare(String(a.dataset.showLatest)));
       let visible = 0;
       ordered.forEach((card) => {
-        card.hidden = !normalizeSearchText(`${card.dataset.showTitle} ${card.dataset.showAuthor}`).includes(query);
+        card.hidden = !preferences.matches(card.dataset.showLanguage) || !normalizeSearchText(`${card.dataset.showTitle} ${card.dataset.showAuthor}`).includes(query);
         if (!card.hidden) visible++;
         grid.appendChild(card);
       });
       page.querySelector("[data-explore-status]").textContent = `${visible} ${t("podcast_results")}`;
       page.querySelector("[data-explore-empty]").hidden = visible > 0;
     };
+    const choices = [...page.querySelectorAll("[data-discovery-choice]")];
+    const all = page.querySelector("[data-discovery-all]");
+    const syncChoices = () => {
+      choices.forEach((choice) => { choice.checked = preferences.selection.includes(choice.value); });
+      if (all) { all.checked = preferences.selection.length === TorahPodDiscovery.languages.length; all.indeterminate = !all.checked && preferences.selection.length > 1; }
+    };
+    choices.forEach((choice) => choice.addEventListener("change", () => {
+      const selected = choices.filter((item) => item.checked).map((item) => item.value);
+      if (selected.length) { preferences.select(selected); document.dispatchEvent(new Event("torahpod:discoverychange")); }
+      syncChoices(); render();
+    }));
+    all?.addEventListener("change", () => {
+      preferences.select(TorahPodDiscovery.languages); syncChoices();
+      document.dispatchEvent(new Event("torahpod:discoverychange")); render();
+    });
+    page.querySelector("[data-discovery-widen]")?.addEventListener("click", () => {
+      preferences.select(TorahPodDiscovery.languages); syncChoices();
+      document.dispatchEvent(new Event("torahpod:discoverychange")); render();
+    });
+    syncChoices();
     filter.addEventListener("input", render);
     sort.addEventListener("change", render);
     document.addEventListener("torahpod:languagechange", render, { signal: listBindingsAbortController?.signal });
@@ -3584,11 +3667,15 @@
   }
 
   function setupLanguage(options = {}) {
-    const toggle = document.querySelector("[data-language-toggle]");
+    const toggle = document.querySelector("[data-language-select]");
     function setLanguage(lang, refreshUi = true) {
+      if (!TorahPodDiscovery.validLanguage(lang)) lang = "he";
+      const changed = preferences.setLanguage(lang);
+      nativePrompt("language", { language: lang });
       const next = labels[lang] || labels.he;
-      html.lang = next.lang;
-      html.dir = next.dir;
+      html.lang = lang;
+      html.dir = lang === "he" ? "rtl" : "ltr";
+      if (toggle) toggle.value = lang;
       document.querySelectorAll("[data-i18n]").forEach((node) => {
         const value = next[node.dataset.i18n] || runtimeLabels[lang]?.[node.dataset.i18n];
         if (value) node.innerHTML = value;
@@ -3620,17 +3707,9 @@
     }
     if (toggle && toggle.dataset.languageBound !== "true") {
       toggle.dataset.languageBound = "true";
-      toggle.addEventListener("click", () => {
-        setLanguage(html.lang === "he" ? "en" : "he");
-      });
+      toggle.addEventListener("change", () => setLanguage(toggle.value));
     }
-    let stored = "he";
-    try {
-      stored = localStorage.getItem("torahpod-language") || "he";
-    } catch {
-      stored = "he";
-    }
-    setLanguage(stored, options.refreshUi !== false);
+    setLanguage(preferences.language, options.refreshUi !== false);
   }
 
   function setupOnboardingForms(language = html.lang === "en" ? "en" : "he") {
@@ -3641,7 +3720,7 @@
     const submitButton = form.querySelector("#submit-button");
     const successPanel = document.querySelector("#onboarding-success");
     const anotherRequestButton = document.querySelector("[data-onboarding-another]");
-    const languageToggle = document.querySelector("[data-language-toggle]");
+    const languageToggle = document.querySelector("[data-language-select]");
     const sourceInputs = Array.from(form.querySelectorAll('input[name="source"]'));
     const sourceYoutube = form.querySelector("#source-youtube");
     const youtubeUrl = form.querySelector("#youtube-url");
@@ -3763,7 +3842,8 @@
         failure: "Could not submit the request. Try again later.",
       },
     };
-    let currentLanguage = language === "en" ? "en" : "he";
+    for (const code of ["ru", "fr", "es"]) text[code] = { ...text.en, ...window.TorahPodMessages?.[code] };
+    let currentLanguage = TorahPodDiscovery.validLanguage(language) ? language : "he";
     let turnstileWidgetId = null;
     let turnstileLoaded = null;
 
@@ -3830,9 +3910,9 @@
       sourceYoutube?.setCustomValidity(sourceSelected ? "" : text[currentLanguage].sourceRequired);
     }
     function applyOnboardingLanguage(language) {
-      currentLanguage = language === "en" ? "en" : "he";
-      const labels = text[currentLanguage];
-      if (languageToggle) languageToggle.textContent = labels.toggle;
+      currentLanguage = TorahPodDiscovery.validLanguage(language) ? language : "he";
+      const labels = { ...text[currentLanguage], ...(window.TorahPodMessages?.[language] || {}) };
+      if (languageToggle) languageToggle.value = language;
       form.closest("main")?.querySelectorAll("[data-i18n]").forEach((element) => {
         const nextText = labels[element.dataset.i18n];
         if (nextText) element.textContent = nextText;
@@ -3852,6 +3932,7 @@
       const useFeedMetadata = source === "feed";
       return {
         source,
+        showLanguage: form.querySelector("[data-show-language-input]")?.value || "",
         sourceUrl: sourceUrl(),
         youtubeUrl: value(youtubeUrl),
         driveUrl: value(driveUrl),

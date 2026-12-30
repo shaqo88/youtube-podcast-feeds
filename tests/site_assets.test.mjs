@@ -334,6 +334,7 @@ test("unchanged episode refreshes preserve rows and audio while changes still re
     set innerHTML(markup) { writes++; this.children = [{ markup }]; },
   };
   const context = {
+    document: { addEventListener() {} },
     activeAudio: audio, dockActiveAudio: () => { docks++; }, setupEpisodes() {},
     updateVisibleEpisodeActions: () => { actions++; },
     updateVisibleEpisodeProgress: () => { progress++; },
@@ -374,8 +375,9 @@ test("navigation and player landmarks follow the selected language", () => {
   assert.match(source, /data-i18n-aria="primary_navigation"/);
   assert.match(source, /data-i18n-aria="app_navigation"/);
   assert.match(source, /data-i18n-aria="audio_player"/);
-  assert.match(source, /"audio_player": "נגן שמע"/);
-  assert.match(source, /"audio_player": "Audio player"/);
+  const messages = JSON.parse(readFileSync("podcast_feeds/web/messages.v1.json", "utf8"));
+  assert.equal(messages.he.audio_player, "נגן שמע");
+  assert.equal(messages.en.audio_player, "Audio player");
 });
 
 test("the seek control exposes its current playback position", () => {
@@ -524,8 +526,10 @@ test("player and episode controls use the polished compact hierarchy", () => {
 
 test("onboarding accessibility labels follow the selected language", () => {
   assert.match(source, /data-i18n-aria="onboarding_steps"/);
-  assert.match(source, /"onboarding_steps": "שלבי צירוף פודקאסט"/);
-  assert.match(source, /"onboarding_steps": "Podcast onboarding steps"/);
+  const messages = JSON.parse(readFileSync("podcast_feeds/web/messages.v1.json", "utf8"));
+  assert.equal(messages.he.onboarding_steps, "שלבי צירוף פודקאסט");
+  assert.equal(messages.en.onboarding_steps, "Podcast onboarding steps");
+  for (const language of ["ru", "fr", "es"]) assert.ok(messages[language].onboarding_steps);
 });
 
 test("in-place navigation rejects invalid responses and only the newest request may render", () => {

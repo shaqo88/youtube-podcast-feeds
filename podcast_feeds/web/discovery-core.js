@@ -1,0 +1,36 @@
+// Shared device-local language preferences. Library synchronization never uses these keys.
+(() => {
+  const languages = ["he", "en", "ru", "fr", "es"];
+  const validLanguage = (language) => languages.includes(language);
+  const normalize = (value, fallback) => {
+    const selected = Array.isArray(value) ? languages.filter((language) => value.includes(language)) : [];
+    return selected.length ? selected : [validLanguage(fallback) ? fallback : "he"];
+  };
+  function createPreferences(storage) {
+    const read = (key) => { try { return storage.getItem(key); } catch { return null; } };
+    const write = (key, value) => { try { storage.setItem(key, value); } catch { /* Memory remains authoritative. */ } };
+    let language = read("torahpod-language");
+    if (!validLanguage(language)) language = "he";
+    let selection;
+    try { selection = normalize(JSON.parse(read("torahpod-discovery-languages")), language); }
+    catch { selection = [language]; }
+    return {
+      get language() { return language; },
+      get selection() { return [...selection]; },
+      setLanguage(next) {
+        if (!validLanguage(next) || next === language) return false;
+        language = next;
+        selection = [next];
+        write("torahpod-language", next);
+        write("torahpod-discovery-languages", JSON.stringify(selection));
+        return true;
+      },
+      select(next) {
+        selection = normalize(next, language);
+        write("torahpod-discovery-languages", JSON.stringify(selection));
+      },
+      matches(showLanguage) { return selection.includes(showLanguage || "he"); },
+    };
+  }
+  globalThis.TorahPodDiscovery = { languages, validLanguage, normalize, createPreferences };
+})();

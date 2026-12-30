@@ -1,0 +1,23 @@
+slug: tora-cast
+enabled: true
+sources:
+- type: existing_feed
+  feed_url: https://feeds.castos.com/q4kp1
+  delivery_mode: linked
+  start_date: '1900-01-01'
+podcast:
+  title: Тора-каст
+  owner_name: Torah Pod
+  author: Rabbi Velvel Belinsky
+  description: Тора-каст
+  language: ru
+  category: Religion & Spirituality
+  subcategory: Judaism
+  explicit: 'no'
+  copyright: Copyright and other rights remain with the respective rights holders.
+  website_url: https://feeds.castos.com/q4kp1
+  feed_url: https://feeds.castos.com/q4kp1
+  artwork_path: shows/tora-cast/assets/podcast-cover.png
+  artwork_url: https://torah-pod.pages.dev/tora-cast/assets/podcast-cover.png
+r2:
+  prefix: tora-cast

@@ -1,0 +1,23 @@
+slug: un-moment-de-torah
+enabled: true
+sources:
+- type: existing_feed
+  feed_url: https://anchor.fm/s/73e1ba2c/podcast/rss
+  delivery_mode: linked
+  start_date: '1900-01-01'
+podcast:
+  title: Un moment de Torah
+  owner_name: Torah Pod
+  author: Rav Mickaël Ceylon
+  description: Un moment de Torah
+  language: fr
+  category: Religion & Spirituality
+  subcategory: Judaism
+  explicit: 'no'
+  copyright: Copyright and other rights remain with the respective rights holders.
+  website_url: https://anchor.fm/s/73e1ba2c/podcast/rss
+  feed_url: https://anchor.fm/s/73e1ba2c/podcast/rss
+  artwork_path: shows/un-moment-de-torah/assets/podcast-cover.png
+  artwork_url: https://torah-pod.pages.dev/un-moment-de-torah/assets/podcast-cover.png
+r2:
+  prefix: un-moment-de-torah

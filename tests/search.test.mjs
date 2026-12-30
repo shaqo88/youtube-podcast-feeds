@@ -11,7 +11,8 @@ runInNewContext(functions, search);
 
 test("the committed app bundle matches its generated source", () => {
   const listening = readFileSync("podcast_feeds/web/listening-pages.js", "utf8");
-  assert.equal(readFileSync("public/assets/app.js", "utf8"), source.replace("  // LISTENING_PAGES", listening));
+  const discovery = readFileSync("podcast_feeds/web/discovery-core.js", "utf8");
+  assert.equal(readFileSync("public/assets/app.js", "utf8"), discovery + "\n" + source.replace("  // LISTENING_PAGES", listening));
 });
 
 test("prepared scores retain title, show, author, and multi-token relevance", () => {

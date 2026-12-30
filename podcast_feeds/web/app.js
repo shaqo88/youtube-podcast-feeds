@@ -1,6 +1,7 @@
 (() => {
   const appScript = document.currentScript || document.querySelector("script[data-torah-pod-labels]");
-  let labels = JSON.parse(appScript?.dataset.torahPodLabels || "{}");
+  let labels = window.TorahPodMessages || JSON.parse(appScript?.dataset.torahPodLabels || "{}");
+  const preferences = TorahPodDiscovery.createPreferences({getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value)});
   const runtimeLabels = {
     he: {
       skip_to_content: "דילוג לתוכן הראשי",
@@ -268,7 +269,7 @@
   document.body.append(audioDock);
 
   function t(key) {
-    const lang = html.lang === "en" ? "en" : "he";
+    const lang = TorahPodDiscovery.validLanguage(html.lang) ? html.lang : "he";
     return (labels[lang] && labels[lang][key]) || runtimeLabels[lang]?.[key] ||
       (labels.he && labels.he[key]) || runtimeLabels.he[key] || key;
   }
@@ -3347,11 +3348,15 @@
   }
 
   function setupLanguage(options = {}) {
-    const toggle = document.querySelector("[data-language-toggle]");
+    const toggle = document.querySelector("[data-language-select]");
     function setLanguage(lang, refreshUi = true) {
+      if (!TorahPodDiscovery.validLanguage(lang)) lang = "he";
+      const changed = preferences.setLanguage(lang);
+      nativePrompt("language", { language: lang });
       const next = labels[lang] || labels.he;
-      html.lang = next.lang;
-      html.dir = next.dir;
+      html.lang = lang;
+      html.dir = lang === "he" ? "rtl" : "ltr";
+      if (toggle) toggle.value = lang;
       document.querySelectorAll("[data-i18n]").forEach((node) => {
         const value = next[node.dataset.i18n] || runtimeLabels[lang]?.[node.dataset.i18n];
         if (value) node.innerHTML = value;
@@ -3383,17 +3388,9 @@
     }
     if (toggle && toggle.dataset.languageBound !== "true") {
       toggle.dataset.languageBound = "true";
-      toggle.addEventListener("click", () => {
-        setLanguage(html.lang === "he" ? "en" : "he");
-      });
+      toggle.addEventListener("change", () => setLanguage(toggle.value));
     }
-    let stored = "he";
-    try {
-      stored = localStorage.getItem("torahpod-language") || "he";
-    } catch {
-      stored = "he";
-    }
-    setLanguage(stored, options.refreshUi !== false);
+    setLanguage(preferences.language, options.refreshUi !== false);
   }
 
   function setupOnboardingForms(language = html.lang === "en" ? "en" : "he") {
@@ -3404,7 +3401,7 @@
     const submitButton = form.querySelector("#submit-button");
     const successPanel = document.querySelector("#onboarding-success");
     const anotherRequestButton = document.querySelector("[data-onboarding-another]");
-    const languageToggle = document.querySelector("[data-language-toggle]");
+    const languageToggle = document.querySelector("[data-language-select]");
     const sourceInputs = Array.from(form.querySelectorAll('input[name="source"]'));
     const sourceYoutube = form.querySelector("#source-youtube");
     const youtubeUrl = form.querySelector("#youtube-url");
@@ -3526,7 +3523,8 @@
         failure: "Could not submit the request. Try again later.",
       },
     };
-    let currentLanguage = language === "en" ? "en" : "he";
+    for (const code of ["ru", "fr", "es"]) text[code] = { ...text.en, ...window.TorahPodMessages?.[code] };
+    let currentLanguage = TorahPodDiscovery.validLanguage(language) ? language : "he";
     let turnstileWidgetId = null;
     let turnstileLoaded = null;
 
@@ -3593,9 +3591,9 @@
       sourceYoutube?.setCustomValidity(sourceSelected ? "" : text[currentLanguage].sourceRequired);
     }
     function applyOnboardingLanguage(language) {
-      currentLanguage = language === "en" ? "en" : "he";
-      const labels = text[currentLanguage];
-      if (languageToggle) languageToggle.textContent = labels.toggle;
+      currentLanguage = TorahPodDiscovery.validLanguage(language) ? language : "he";
+      const labels = { ...text[currentLanguage], ...(window.TorahPodMessages?.[language] || {}) };
+      if (languageToggle) languageToggle.value = language;
       form.closest("main")?.querySelectorAll("[data-i18n]").forEach((element) => {
         const nextText = labels[element.dataset.i18n];
         if (nextText) element.textContent = nextText;
@@ -3615,6 +3613,7 @@
       const useFeedMetadata = source === "feed";
       return {
         source,
+        showLanguage: form.querySelector("[data-show-language-input]")?.value || "",
         sourceUrl: sourceUrl(),
         youtubeUrl: value(youtubeUrl),
         driveUrl: value(driveUrl),
