@@ -32,6 +32,7 @@ class CatalogMetadataTests(unittest.TestCase):
             set(_catalog_metadata()["fields"]),
             {
                 "slug",
+                "language",
                 "title",
                 "author",
                 "description",

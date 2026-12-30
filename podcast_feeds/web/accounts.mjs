@@ -1,38 +1,7 @@
 import {AccountStore,openStore} from './accounts-core.mjs';
 
-const phrases={
-  title:['Account','חשבון'],google:['Continue with Google','כניסה באמצעות Google'],
-  signin:['Sign in','כניסה'],
-  yourAccount:['Your account','החשבון שלך'],syncListening:['Sync your listening','סנכרון ההאזנה שלך'],signedIn:['Signed in with Google','מחובר עם Google'],
-  signout:['Sign out','יציאה מהחשבון'],delete:['Delete account','מחיקת חשבון'],
-  deletion:['Delete your Google-linked Torah Pod account and listening data? Public shows stay published. Private publication-rights records may be retained separately.','למחוק את חשבון Torah Pod ונתוני ההאזנה? פודקאסטים ציבוריים יישארו זמינים. רישומי הרשאות לפרסום עשויים להישמר בנפרד.'],
-  cancel:['Cancel','ביטול'],confirmDelete:['Delete my account','מחיקת החשבון שלי'],
-  pending:['Waiting to synchronize','ממתין לסנכרון'],synced:['Up to date','הנתונים מסונכרנים'],offline:['Changes saved on this device; waiting for a connection.','השינויים נשמרו במכשיר; ממתינים לחיבור.'],
-  connecting:['Connecting…','מתחבר…'],reauthentication:['Sign in again to deliver your saved changes.','היכנסו שוב כדי לשלוח את השינויים השמורים.'],
-  signInAgain:['Sign in again','כניסה מחדש'],
-  confirmWithGoogle:['Confirm with Google','אישור באמצעות Google'],deleteReauth:['Confirm your identity with Google to delete this account.','אשרו את זהותכם באמצעות Google כדי למחוק את החשבון.'],
-  deleteListening:['Permanently delete your Torah Pod account and listening data?','למחוק לצמיתות את חשבון תורה־פּוֹד ונתוני ההאזנה שלכם?'],
-  publisherSoon:['Podcast management will be available here in the future.','ניהול פודקאסטים יהיה זמין כאן בהמשך.'],
-  publisherExplain:['Sign in to manage your podcasts and publication requests.','היכנסו כדי לנהל פודקאסטים ובקשות לפרסום.'],
-  failure:['Could not complete this action. Your player is still available. Please try again.','לא ניתן להשלים את הפעולה. הנגן עדיין זמין. נסו שוב.'],
-  authFailure:['Sign-in was canceled or the popup could not open. Please try again.','הכניסה בוטלה או שהחלון לא נפתח. נסו שוב.'],
-  oldWrapper:['Update Torah Pod from Google Play to use accounts. Anonymous listening remains available.','עדכנו את Torah Pod דרך Google Play כדי להשתמש בחשבונות. אפשר להמשיך להאזין ללא חשבון.'],
-  discard:['Offline changes remain. Signing out now discards them from this device.','נותרו שינויים שלא סונכרנו. יציאה עכשיו תמחק אותם מהמכשיר הזה.'],
-  stay:['Stay signed in','להישאר בחשבון'],discardSignout:['Discard changes and sign out','מחיקת השינויים ויציאה'],
-  conflict:['Another device changed this item. Choose which change to keep.','מכשיר אחר שינה את הפריט הזה. בחרו איזה שינוי לשמור.'],
-  devicePosition:['Keep this device’s position','שמירת המיקום במכשיר הזה'],cloudPosition:['Use cloud position','שימוש במיקום מהענן'],
-  deviceChange:['Keep this device’s change','שמירת השינוי במכשיר הזה'],cloudChange:['Use cloud change','שימוש בשינוי מהענן'],
-  publisher:['Publisher','מפרסם'],shows:['My Shows','הפודקאסטים שלי'],submit:['Submit Podcast','צירוף פודקאסט'],claim:['Claim Existing Show','בקשת שיוך פודקאסט קיים'],requests:['My Requests','הבקשות שלי'],
-  rights:['I own this content or have authorization to publish it.','אני בעל התוכן או מורשה לפרסם אותו.'],
-  manual:['An owner reviews every request. For a claim, place the one-time challenge on your original feed, source or website. Email matching does not grant ownership.','כל בקשה נבדקת ידנית. לשיוך פודקאסט, פרסמו את קוד האימות החד־פעמי במקור, בפיד או באתר שלכם. כתובת דוא״ל זהה אינה מעניקה בעלות.'],
-  noShows:['No verified shows yet.','אין עדיין פודקאסטים מאומתים.'],noRequests:['No requests yet.','אין עדיין בקשות.'],
-  submitted:['Submitted','נשלחה'],under_review:['Under review','בבדיקה'],needs_information:['Needs information','נדרש מידע נוסף'],approved:['Approved','אושרה'],published:['Published','פורסמה'],declined:['Declined','נדחתה'],
-  send:['Send request','שליחת בקשה'],source:['Source','מקור'],sourceUrl:['Source or feed URL','כתובת מקור או פיד'],showSlug:['Show URL name','שם הפודקאסט בכתובת'],
-  podcastTitle:['Podcast title','שם הפודקאסט'],speaker:['Speaker','שם הרב / הדובר'],startDate:['First episode date','תאריך הפרק הראשון'],
-  contact:['Contact email (private)','דוא״ל ליצירת קשר (פרטי)'],notes:['Notes or authorization details (private)','הערות או פרטי הרשאה (פרטיים)'],proofUrl:['Original source or website for verification','מקור או אתר לצורך אימות'],
-  requestPending:['This request is awaiting confirmation. Retry with the same details; My Requests shows its status.','הבקשה ממתינה לאישור קבלה. נסו שוב עם אותם הפרטים; אפשר לעקוב בבקשות שלי.'],
-};
-const t=key=>phrases[key]?.[document.documentElement.lang==='he'?1:0]||key;
+const t=key=>window.TorahPodMessages?.[document.documentElement.lang]?.["account_"+key]
+  || window.TorahPodMessages?.he?.["account_"+key] || key;
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(key,action,extra='')=>`<button type="button" class="button secondary" data-account-action="${action}" ${extra}>${t(key)}</button>`;
 
@@ -181,7 +150,7 @@ export async function initialize(config,base) {
       } catch(error){
         if(!current())return;
         if(error.body?.error==='account_deleted'){await removeDeleted();return;}
-        if(!config.listenerAccounts){store=null;target.active=false;problem=t('failure');render();return;}
+        if(!config.listenerAccounts){store=null;target.active=false;problem='failure';render();return;}
         // Restore an existing offline account cache without mixing in guest
         // state. Mutations stay namespaced to the identity that created them.
         await target.update(s=>s);if(!current())return;
@@ -219,7 +188,7 @@ export async function initialize(config,base) {
     if(['submit','claim'].includes(publisherView)) {
       const field=(key,type='text',required=true)=>`<label>${t(key)}<input name="${key}" type="${type}" maxlength="${key==='notes'?2000:320}" ${required?'required':''}></label>`;
       body=`<p>${t('manual')}</p><form data-publisher-form data-kind="${publisherView}">
-        ${publisherView==='submit'?`<label>${t('source')}<select name="source"><option value="feed">RSS</option><option value="youtube">YouTube</option><option value="drive">Google Drive</option></select></label>${field('sourceUrl','url')}${field('podcastTitle','text',false)}${field('showSlug','text',false)}${field('speaker','text',false)}${field('startDate','date',false)}`:field('showSlug')+field('proofUrl','url',false)}
+        ${publisherView==='submit'?`<label>${window.TorahPodMessages[document.documentElement.lang].show_language}<select name="showLanguage" required><option value="">—</option><option value="he">עברית</option><option value="en">English</option><option value="ru">Русский</option><option value="fr">Français</option><option value="es">Español</option></select></label><label>${t('source')}<select name="source"><option value="feed">RSS</option><option value="youtube">YouTube</option><option value="drive">Google Drive</option></select></label>${field('sourceUrl','url')}${field('podcastTitle','text',false)}${field('showSlug','text',false)}${field('speaker','text',false)}${field('startDate','date',false)}`:field('showSlug')+field('proofUrl','url',false)}
         ${field('contact','email',false)}<label>${t('notes')}<textarea name="notes" maxlength="2000"></textarea></label>
         <label class="account-check"><input name="rights" type="checkbox" required>${t('rights')}</label>
         <div data-publisher-turnstile></div><button class="button" type="submit">${t('send')}</button><p role="status" data-publisher-result></p></form>`;
@@ -308,7 +277,7 @@ export async function initialize(config,base) {
         if(!token)throw new Error('verification_required');
         const data=Object.fromEntries(new FormData(form));
         const payload=form.dataset.kind==='claim'?{contact:data.contact,notes:data.notes,proofUrl:data.proofUrl,authorizationConfirmed:data.rights==='on',turnstileToken:token}
-          :{source:data.source,sourceUrl:data.sourceUrl,title:data.podcastTitle,slug:data.showSlug,speaker:data.speaker,startDate:data.startDate,contact:data.contact,notes:data.notes,authorizationConfirmed:data.rights==='on',turnstileToken:token};
+          :{source:data.source,showLanguage:data.showLanguage,sourceUrl:data.sourceUrl,title:data.podcastTitle,slug:data.showSlug,speaker:data.speaker,startDate:data.startDate,contact:data.contact,notes:data.notes,authorizationConfirmed:data.rights==='on',turnstileToken:token};
         // Turnstile tokens expire between retries; stable request content excludes
         // that transient token from its idempotency digest on the server.
         if(!publisherAttempt||publisherAttempt.kind!==form.dataset.kind)publisherAttempt={kind:form.dataset.kind,frozen:{operationId:crypto.randomUUID(),showSlug:form.dataset.kind==='claim'?data.showSlug:undefined,payload}};
@@ -316,7 +285,7 @@ export async function initialize(config,base) {
         frozen.payload.turnstileToken=token;
         await request(`/publisher/${form.dataset.kind==='claim'?'claims':'requests'}`,{method:'POST',body:frozen});
         publisherAttempt=null;publisherView='requests';mode='';contentReset();await loadPublisher();
-      }catch(error){if(error.body?.error==='request_not_accepted')publisherAttempt=null;result.textContent=t(error.body?.error==='request_pending'?'requestPending':'failure');}
+      }catch(error){if(error.body?.error==='request_not_accepted')publisherAttempt=null;result.textContent=error.message==='verification_required'?window.TorahPodMessages[document.documentElement.lang].verificationRequired:t(error.body?.error==='request_pending'?'requestPending':'failure');}
       finally{submit.disabled=false;token='';if(widget!==null)window.turnstile.reset(widget);}
     });
   }
@@ -333,7 +302,7 @@ export async function initialize(config,base) {
     if(action==='cancel-delete'){closeDeleteDialog();return;}
     const deletingAction=['confirm-delete','reauthenticate-delete'].includes(action);
     if(deletingAction){if(deleting||!deleteDialog?.open||!user)return;deleting=true;deleteProblem='';renderDeleteDialog();}
-    if(action.startsWith('publisher-')){publisherView=action.slice(10);contentReset();render();if(['shows','requests'].includes(publisherView))void loadPublisher().catch(()=>{problem=t('failure');render();});return;}
+    if(action.startsWith('publisher-')){publisherView=action.slice(10);contentReset();render();if(['shows','requests'].includes(publisherView))void loadPublisher().catch(()=>{problem='failure';render();});return;}
     control.disabled=true;
     void (async()=>{
       problem='';

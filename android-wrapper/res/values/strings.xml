@@ -7,4 +7,13 @@
     <string name="stop">Stop</string>
     <string name="back_15_seconds">Back 15 seconds</string>
     <string name="forward_30_seconds">Forward 30 seconds</string>
+    <string name="slow">Torah Pod is taking longer to open. You can try reloading.</string>
+    <string name="version_label">Version</string>
+    <string name="loading">Loading podcasts...</string>
+    <string name="retry">Try again</string>
+    <string name="offline">You’re offline. Connect to the internet and try again.</string>
+    <string name="open_failed">Torah Pod could not open. Try again.</string>
+    <string name="pull">Pull to refresh</string>
+    <string name="release">Release to refresh</string>
+    <string name="refreshing">Refreshing...</string>
 </resources>

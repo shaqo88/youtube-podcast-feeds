@@ -3,7 +3,7 @@ import test from 'node:test';
 import {handlePublisherSubmission} from '../src/index.mjs';
 
 const id='12345678-1234-1234-1234-123456789012';
-const payload={source:'youtube',youtubeUrl:'https://www.youtube.com/@example',title:'Example lessons',slug:'example-lessons',speaker:'Example',startDate:'2026-07-19',contact:'owner@example.org',authorizationConfirmed:true,turnstileToken:'challenge'};
+const payload={source:'youtube',showLanguage:'fr',youtubeUrl:'https://www.youtube.com/@example',title:'Example lessons',slug:'example-lessons',speaker:'Example',startDate:'2026-07-19',contact:'owner@example.org',authorizationConfirmed:true,turnstileToken:'challenge'};
 const env={PUBLISHER_SERVICE_TOKEN:'service-secret',PUBLISHER_ACCESS:'true',GITHUB_TOKEN:'private-token',ENVIRONMENT:'preview',TURNSTILE_SECRET:'turnstile-secret',TURNSTILE_ALLOWED_HOSTNAMES:'accounts-preview.torah-pod.pages.dev',GLOBAL_SUBMIT_LIMITER:{limit:async()=>({success:true})}};
 const body=(extra={})=>({requestId:id,uid:'verified-server-user',environment:'preview',kind:'submission',allowCreate:true,payload,...extra});
 const request=(value,secret='service-secret')=>new Request('https://internal.example/internal/publisher',{method:'POST',headers:{'X-Publisher-Service-Token':secret,'Content-Type':'application/json'},body:JSON.stringify(value)});

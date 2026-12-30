@@ -11,7 +11,8 @@ runInNewContext(functions, search);
 
 test("the committed app bundle matches its generated source", () => {
   const listening = readFileSync("podcast_feeds/web/listening-pages.js", "utf8");
-  assert.equal(readFileSync("public/assets/app.js", "utf8"), source.replace("  // LISTENING_PAGES", listening));
+  const discovery = readFileSync("podcast_feeds/web/discovery-core.js", "utf8");
+  assert.equal(readFileSync("public/assets/app.js", "utf8"), discovery + "\n" + source.replace("  // LISTENING_PAGES", listening));
 });
 
 test("prepared scores retain title, show, author, and multi-token relevance", () => {
@@ -35,6 +36,16 @@ test("prepared ranking keeps date ties stable and returns original unmodified re
   assert.deepEqual(Array.from(matches, item => item.id), ["newer", "same-date", "older", "prefix"]);
   assert.equal(matches[0], items[1]);
   assert.equal("score" in matches[0], false);
+});
+
+test("language filtering keeps only selected shows before paging ranked matches", () => {
+  const prepared = ["a", "b", "c"].map(show_slug => ({
+    item: { show_slug }, text: search.prepareSearchText("Torah"),
+  }));
+  const rank = slugs => Array.from(search.rankPreparedEpisodes("torah", prepared, new Set(slugs)), row => row.show_slug);
+  assert.deepEqual(rank(["a", "c"]), ["a", "c"]);
+  assert.deepEqual(rank([]), []);
+  assert.equal(search.rankPreparedEpisodes("torah", prepared).length, 3);
 });
 
 // Compatibility oracle: the pre-change algorithm. This intentionally stays

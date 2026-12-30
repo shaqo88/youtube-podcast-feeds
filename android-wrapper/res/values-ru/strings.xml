@@ -1,0 +1,18 @@
+<resources>
+    <string name="playback_channel_name">Воспроизведение Torah Pod</string>
+    <string name="playback_channel_description">Управление воспроизведением Torah Pod</string>
+    <string name="play">Воспроизвести</string>
+    <string name="pause">Пауза</string>
+    <string name="stop">Остановить</string>
+    <string name="back_15_seconds">Назад на 15 секунд</string>
+    <string name="forward_30_seconds">Вперёд на 30 секунд</string>
+    <string name="slow">Загрузка Torah Pod занимает больше времени. Попробуйте обновить.</string>
+    <string name="version_label">Версия</string>
+    <string name="loading">Загрузка подкастов...</string>
+    <string name="retry">Повторить</string>
+    <string name="offline">Нет сети. Подключитесь и повторите.</string>
+    <string name="open_failed">Не удалось открыть Torah Pod. Повторите.</string>
+    <string name="pull">Потяните для обновления</string>
+    <string name="release">Отпустите для обновления</string>
+    <string name="refreshing">Обновление...</string>
+</resources>

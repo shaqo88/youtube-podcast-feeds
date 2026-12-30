@@ -1,0 +1,23 @@
+slug: best-shiurim
+enabled: true
+sources:
+- type: existing_feed
+  feed_url: https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml
+  delivery_mode: linked
+  start_date: '1900-01-01'
+podcast:
+  title: BEST SHIURIM
+  owner_name: Torah Pod
+  author: BEST SHIURIM
+  description: BEST SHIURIM
+  language: es
+  category: Religion & Spirituality
+  subcategory: Judaism
+  explicit: 'no'
+  copyright: Copyright and other rights remain with the respective rights holders.
+  website_url: https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml
+  feed_url: https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml
+  artwork_path: shows/best-shiurim/assets/podcast-cover.png
+  artwork_url: https://torah-pod.pages.dev/best-shiurim/assets/podcast-cover.png
+r2:
+  prefix: best-shiurim

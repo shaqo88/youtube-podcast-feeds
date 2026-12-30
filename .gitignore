@@ -1,4 +1,12 @@
 .venv/
+.deps/
+.tools/
+.python/
+.venv312/
+node-tests.log
+*-candidate.log
+launch-refresh.log
+public-cf/
 __pycache__/
 *.py[cod]
 .pytest_cache/

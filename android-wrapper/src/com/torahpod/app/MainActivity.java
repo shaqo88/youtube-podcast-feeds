@@ -80,10 +80,7 @@ public class MainActivity extends Activity {
     private final Runnable loadTimeout = () -> {
         if (pageInteractive || mainFrameLoadFailed) return;
         finishPullRefresh();
-        showStartupRetry(localizedText(
-            "הטעינה נמשכת זמן רב מהרגיל. אפשר לנסות לטעון מחדש.",
-            "Torah Pod is taking longer to open. You can try reloading."
-        ));
+        showStartupRetry(localizedText(R.string.slow));
     };
     private boolean nativeAudioReceiverRegistered = false;
     private final BroadcastReceiver nativeAudioReceiver = new BroadcastReceiver() {
@@ -166,7 +163,7 @@ public class MainActivity extends Activity {
                 loadHandler.postDelayed(loadTimeout, PAGE_LOAD_TIMEOUT_MS);
                 showStartupIndicator();
                 if (pullRefreshing) {
-                    showRefreshIndicator(localizedText("מרענן...", "Refreshing..."), true);
+                    showRefreshIndicator(localizedText(R.string.refreshing), true);
                 }
             }
 
@@ -274,7 +271,7 @@ public class MainActivity extends Activity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        overlay.setLayoutDirection(AppLanguage.direction(this));
         card.setPadding(dp(28), dp(24), dp(28), dp(24));
 
         TextView heading = new TextView(this);
@@ -288,7 +285,7 @@ public class MainActivity extends Activity {
         ));
 
         TextView versionLabel = new TextView(this);
-        versionLabel.setText(localizedText("גרסה ", "Version ") + installedVersionLabel());
+        versionLabel.setText(localizedText(R.string.version_label) + " " + installedVersionLabel());
         startupVersion = versionLabel;
         versionLabel.setTextSize(13);
         versionLabel.setPadding(0, dp(4), 0, 0);
@@ -306,7 +303,7 @@ public class MainActivity extends Activity {
         card.addView(startupProgress, loadingBarParams);
 
         startupMessage = new TextView(this);
-        startupMessage.setText(localizedText("טוען פודקאסטים...", "Loading podcasts..."));
+        startupMessage.setText(localizedText(R.string.loading));
         startupMessage.setTextSize(15);
         startupMessage.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         startupMessage.setPadding(0, dp(12), 0, 0);
@@ -316,7 +313,7 @@ public class MainActivity extends Activity {
         ));
 
         retryButton = new Button(this);
-        retryButton.setText(localizedText("נסו שוב", "Try again"));
+        retryButton.setText(localizedText(R.string.retry));
         retryButton.setAllCaps(false);
         retryButton.setTextSize(15);
         retryButton.setGravity(Gravity.CENTER);
@@ -393,10 +390,10 @@ public class MainActivity extends Activity {
         webView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         startupProgress.setVisibility(View.VISIBLE);
         if (startupMessage != null) {
-            startupMessage.setText(localizedText("טוען פודקאסטים...", "Loading podcasts..."));
+            startupMessage.setText(localizedText(R.string.loading));
         }
         if (retryButton != null) {
-            retryButton.setText(localizedText("נסו שוב", "Try again"));
+            retryButton.setText(localizedText(R.string.retry));
             retryButton.setVisibility(View.GONE);
         }
         startupOverlay.setAlpha(1f);
@@ -408,8 +405,8 @@ public class MainActivity extends Activity {
         loadHandler.removeCallbacks(loadTimeout);
         finishPullRefresh();
         showStartupRetry(isNetworkAvailable()
-            ? localizedText("לא הצלחנו לפתוח את Torah Pod. נסו שוב.", "Torah Pod could not open. Try again.")
-            : localizedText("אין חיבור לאינטרנט. התחברו לרשת ונסו שוב.", "You’re offline. Connect to the internet and try again."));
+            ? localizedText(R.string.open_failed)
+            : localizedText(R.string.offline));
     }
 
     private void showStartupRetry(String message) {
@@ -439,7 +436,7 @@ public class MainActivity extends Activity {
 
     private TextView createRefreshIndicator() {
         TextView view = new TextView(this);
-        view.setText(localizedText("משכו לרענון", "Pull to refresh"));
+        view.setText(localizedText(R.string.pull));
         view.setTextColor(Color.rgb(18, 40, 77));
         view.setTextSize(14);
         view.setGravity(Gravity.CENTER);
@@ -533,8 +530,8 @@ public class MainActivity extends Activity {
         int offset = Math.min(dp(72), Math.round(drag * 0.42f));
         showRefreshIndicator(
             pullReady
-                ? localizedText("שחררו לרענון", "Release to refresh")
-                : localizedText("משכו לרענון", "Pull to refresh"),
+                ? localizedText(R.string.release)
+                : localizedText(R.string.pull),
             false
         );
         refreshIndicator.setTranslationY(-dp(48) + offset);
@@ -553,7 +550,7 @@ public class MainActivity extends Activity {
 
     private void triggerPullRefresh() {
         pullRefreshing = true;
-        showRefreshIndicator(localizedText("מרענן...", "Refreshing..."), true);
+        showRefreshIndicator(localizedText(R.string.refreshing), true);
         if (webView != null) {
             webView.reload();
         }
@@ -594,8 +591,8 @@ public class MainActivity extends Activity {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
-    private String localizedText(String hebrew, String english) {
-        return "he".equals(Locale.getDefault().getLanguage()) ? hebrew : english;
+    private String localizedText(int resource) {
+        return AppLanguage.resources(this).getString(resource);
     }
 
     private void registerNativeAudioReceiver() {
@@ -743,6 +740,17 @@ public class MainActivity extends Activity {
             JSONObject payload = envelope.optJSONObject("payload");
             if (payload == null) payload = new JSONObject();
             Intent intent = new Intent(MainActivity.this, NativeAudioService.class);
+            if ("language".equals(command)) {
+                String language = payload.optString("language", "");
+                if (!java.util.Arrays.asList("he", "en", "ru", "fr", "es").contains(language)) return false;
+                getSharedPreferences("torahpod", MODE_PRIVATE).edit().putString("language", language).apply();
+                if (startupOverlay != null) {
+                    startupOverlay.setLayoutDirection(AppLanguage.direction(this));
+                    startupVersion.setText(localizedText(R.string.version_label) + " " + installedVersionLabel());
+                    retryButton.setText(localizedText(R.string.retry));
+                }
+                return true;
+            }
             if ("play".equals(command)) {
                 if (!isHttpsUrl(payload.optString("src"), true) || !isHttpsUrl(payload.optString("artwork"), false) || !validText(payload, "title") || !validText(payload, "show")) return false;
                 int startPosition = payload.optInt("position", 0);

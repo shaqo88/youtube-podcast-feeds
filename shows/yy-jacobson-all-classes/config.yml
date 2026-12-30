@@ -1,0 +1,23 @@
+slug: yy-jacobson-all-classes
+enabled: true
+sources:
+- type: existing_feed
+  feed_url: https://portal.theyeshiva.net/api/itunes/podcasts/33
+  delivery_mode: linked
+  start_date: '1900-01-01'
+podcast:
+  title: Rabbi YY Jacobson — All Classes
+  owner_name: Torah Pod
+  author: Rabbi YY Jacobson
+  description: Rabbi YY Jacobson — All Classes
+  language: en
+  category: Religion & Spirituality
+  subcategory: Judaism
+  explicit: 'no'
+  copyright: Copyright and other rights remain with the respective rights holders.
+  website_url: https://portal.theyeshiva.net/api/itunes/podcasts/33
+  feed_url: https://portal.theyeshiva.net/api/itunes/podcasts/33
+  artwork_path: shows/yy-jacobson-all-classes/assets/podcast-cover.png
+  artwork_url: https://torah-pod.pages.dev/yy-jacobson-all-classes/assets/podcast-cover.png
+r2:
+  prefix: yy-jacobson-all-classes

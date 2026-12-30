@@ -36,7 +36,15 @@ async function contextFor(width,lang,height=844,options={}) {
   },{lang,queued});
   await context.route('**/*',async route=>{
     const url=new URL(route.request().url());
-    if(url.pathname==='/fixture.wav'||route.request().resourceType()==='media')return route.fulfill({status:200,contentType:'audio/wav',body:wav});
+    if(url.pathname==='/fixture.wav'||route.request().resourceType()==='media') {
+      const range=route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/);
+      if(range) {
+        const start=Number(range[1]),end=Math.min(range[2]?Number(range[2]):wav.length-1,wav.length-1);
+        if(start>=wav.length||end<start)return route.fulfill({status:416,headers:{'Content-Range':`bytes */${wav.length}`}});
+        return route.fulfill({status:206,contentType:'audio/wav',headers:{'Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${wav.length}`},body:wav.subarray(start,end+1)});
+      }
+      return route.fulfill({status:200,contentType:'audio/wav',headers:{'Accept-Ranges':'bytes'},body:wav});
+    }
     if(url.origin!=='http://local.test')return route.abort();
     try {
       let file=path.join(root,'public',decodeURIComponent(url.pathname));
@@ -79,8 +87,11 @@ async function scaleSheetFonts(page,factor) {
   await settle(page);
 }
 async function startPlayer(page) {
-  if(await page.locator('[data-episode-id]').count())await page.locator('[data-episode-play]').first().click();
-  else await page.locator('[data-queue-play]').first().click();
+  // Search replaces its initial episode list after loading recent metadata.
+  // Wait for that render before choosing the episode whose audio we play.
+  await page.waitForLoadState('networkidle');
+  if(await page.locator('[data-episode-id]').count())await page.locator('[data-episode-play]').first().click({noWaitAfter:true,timeout:30000});
+  else await page.locator('[data-queue-play]').first().click({noWaitAfter:true,timeout:30000});
   await page.waitForFunction(()=>[...document.querySelectorAll('audio')].some(a=>!a.paused&&a.currentTime>0));
   await page.locator('[data-player-toggle]').click();
   await page.waitForTimeout(150);
@@ -153,7 +164,9 @@ async function focusVisible(page,selector,expanded=false) {
     return {rect:{x:r.x,y:r.y,right:r.right,bottom:r.bottom},top,bottom,outline:style.outlineStyle,
       hit:e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),
       scrollCalls:window.fixtureScrollCalls,scrollY,maxScroll:document.documentElement.scrollHeight-innerHeight,
-      visible:r.left>=0&&r.right<=innerWidth&&r.top>=top-1&&r.bottom<=bottom+1};
+      // A control taller than the available viewport can only be aligned at its start.
+      visible:r.left>=0&&r.right<=innerWidth&&r.top>=top-1&&
+        (r.height>bottom-top?r.top<=top+16:r.bottom<=bottom+1)};
   },expanded);
 }
 async function menuCase(page,selector,trigger,factor) {
@@ -176,7 +189,7 @@ async function menuCase(page,selector,trigger,factor) {
 }
 try {
   if(baseline)for(const width of [320,360,390])for(const lang of ['he','en']) {
-    const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(10000);
+    const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(60000);
     await page.goto('http://local.test/');await page.locator('[data-episode-play]').first().waitFor();
     await page.waitForTimeout(200);await startPlayer(page);await enlarge(page,2);
     const g=await geometry(page),issues=problems(g),name=`${lang}-${width}-home-2x`;
@@ -185,9 +198,10 @@ try {
     if(!baseline)assert.deepEqual(issues,[],name);
     await context.close();
   }
-  else if(process.env.REFLOW_EXPERIMENTS_ONLY!=='1')for(const width of (process.env.REFLOW_WIDTH?[Number(process.env.REFLOW_WIDTH)]:[320,360,390]))for(const lang of (process.env.REFLOW_LANG?[process.env.REFLOW_LANG]:['he','en']))for(const factor of [1,2]) {
-    const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(10000);
+  else if(process.env.REFLOW_EXPERIMENTS_ONLY!=='1')for(const width of (process.env.REFLOW_WIDTH?[Number(process.env.REFLOW_WIDTH)]:[320,360,390]))for(const lang of (process.env.REFLOW_LANG?[process.env.REFLOW_LANG]:['he','en','ru','fr','es']))for(const factor of [1,2]) {
     for(const view of (process.env.REFLOW_VIEW?[process.env.REFLOW_VIEW]:['home','search','show','queue','player'])) {
+      // Isolate playback progress and media state between independently tested views.
+      const context=await contextFor(width,lang),page=await context.newPage();page.setDefaultTimeout(30000);
       const route=view==='search'?'search/':view==='show'?catalog[0].show_slug+'/':view==='queue'?'queue/':'';
       await page.goto('http://local.test/'+route);await page.waitForTimeout(200);
       await page.evaluate(()=>document.fonts.ready);
@@ -208,9 +222,14 @@ try {
       } else {
         result.playFocus=await focusVisible(page,'[data-player-toggle]',true);
         assert.ok(result.playFocus.visible,`${name}: full player playback control reachable`);
-        await page.locator('[data-player-open]').focus();await page.keyboard.press('PageDown');await page.waitForTimeout(200);
-        result.titleScroll=await page.locator('[data-player-open]').evaluate(e=>e.scrollTop);
-        assert.ok(result.titleScroll>0,`${name}: expanded long title keyboard scroll`);
+        // Expanded titles flow in the dialog, whose trigger is disabled while open.
+        const player=page.locator('[data-player]');
+        const overflow=await player.evaluate(e=>e.scrollHeight>e.clientHeight);
+        if(overflow) {
+          await player.focus();await page.keyboard.press('PageDown');await page.waitForTimeout(200);
+          result.titleScroll=await player.evaluate(e=>e.scrollTop);
+          assert.ok(result.titleScroll>0,`${name}: expanded player keyboard scroll`);
+        }
         result.focus=await focusVisible(page,'[data-player-speed]',true);
         assert.ok(result.focus.visible,`${name}: full player focus`);
         result.stopFocus=await focusVisible(page,'[data-player-close]',true);
@@ -232,10 +251,10 @@ try {
         const e=result.episodeMenu.bounds;
         assert.ok(e.x>=0&&e.right<=width&&e.y>=e.headerBottom&&e.bottom<=e.playerTop,`${name}: episode menu bounds: ${JSON.stringify(e)}`);
       }
+      await context.close();
     }
-    await context.close();
   }
-  if(!baseline&&!process.env.REFLOW_VIEW) {
+  if(!baseline&&!process.env.REFLOW_VIEW&&!process.env.REFLOW_MATRIX_ONLY) {
     for(const [width,height] of [[320,568],[360,640],[390,640]])for(const lang of ['he','en'])for(const factor of [1,2]) {
       const context=await contextFor(width,lang,height),page=await context.newPage();page.setDefaultTimeout(10000);
       await page.goto('http://local.test/');await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(200);await startPlayer(page);

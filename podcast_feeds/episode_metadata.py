@@ -56,7 +56,7 @@ def read_snapshot(path: Path) -> list[dict] | None:
 def write_snapshot(path: Path, items: list[dict]) -> list[dict]:
     episodes = validated_episodes(items)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"schema_version": 1, "episodes": episodes}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    path.write_text(json.dumps({"schema_version": 1, "episodes": episodes}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     return episodes
 
 

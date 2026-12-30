@@ -11,7 +11,7 @@ function fixture(fetchConfig) {
     querySelector(selector){if(selector==='[data-account-menu]:not([hidden])')return menu.hidden?null:menu;return {'[data-account-toggle]':toggle,'[data-account-menu]':menu,'[data-account-menu-content]':content}[selector]||null;},
     createElement(){return {dataset:{},setAttribute(){}};},
     addEventListener(type,callback){events.set(type,callback);}};
-  runInNewContext(readFileSync('podcast_feeds/web/accounts-bootstrap.js','utf8'),{document,URL,localStorage:{getItem:()=>null},fetch:fetchConfig});
+  runInNewContext(readFileSync('podcast_feeds/web/accounts-bootstrap.js','utf8'),{document,URL,window:{TorahPodMessages:JSON.parse(readFileSync('podcast_feeds/web/messages.v1.json','utf8'))},localStorage:{getItem:()=>null},fetch:fetchConfig});
   const click=kind=>events.get('click')({target:{closest(selector){return (kind==='toggle'&&selector==='[data-account-toggle]')?toggle:(kind==='retry'&&selector==='[data-account-load]')?{}:null;}}});
   return {menu,content,attributes,click,events,get focused(){return focused;}};
 }

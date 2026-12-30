@@ -5,6 +5,7 @@ import worker, { handleSubmit } from "../src/index.mjs";
 
 const origin = "https://torah-pod.pages.dev";
 const validPayload = {
+  showLanguage: "fr",
   source: "youtube",
   youtubeUrl: "https://www.youtube.com/@example",
   title: "Example lessons",
@@ -82,7 +83,8 @@ test("private intake success is origin-scoped and does not expose a GitHub URL",
     assert.equal(response.headers.get("Cache-Control"), "no-store");
     assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
     assert.ok(calls.some((call) => call.url.includes("siteverify")));
-    assert.ok(calls.some((call) => call.url.endsWith("/repos/shaqo88/torah-pod-intake/issues")));
+    const issue = calls.find(call => call.url.endsWith("/repos/shaqo88/torah-pod-intake/issues"));
+    assert.match(JSON.parse(issue.options.body).body, /^- Podcast language: fr$/m);
   });
 });
 

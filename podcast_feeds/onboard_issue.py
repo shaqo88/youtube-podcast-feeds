@@ -407,6 +407,10 @@ def _config_for_issue(
     ).lower() != "yes":
         raise OnboardingNotReady("Requester did not confirm authority to distribute the content.")
 
+    language = _optional(_field(fields, "podcast language")).lower().replace("_", "-").split("-")[0]
+    if language not in {"he", "en", "ru", "fr", "es"}:
+        raise OnboardingNotReady("Podcast language needs explicit review.")
+
     source_type = _optional(_field(fields, "source type")).lower()
     fallback_source_url = _field(
         fields,
@@ -468,6 +472,8 @@ def _config_for_issue(
         if not existing_path.exists():
             raise ValueError(f"Show slug directory exists without config.yml: {slug}")
         existing_config = yaml.safe_load(existing_path.read_text(encoding="utf-8")) or {}
+        if existing_config.get("podcast", {}).get("language") != language:
+            raise OnboardingNotReady("Podcast language differs from the existing show. Review before adding sources.")
         existing_sources = _source_list(existing_config)
         existing_signatures = {_source_signature(source) for source in existing_sources}
         added_sources = [
@@ -518,7 +524,7 @@ def _config_for_issue(
             "owner_email": OWNER_EMAIL,
             "author": author,
             "description": description,
-            "language": "he",
+            "language": language,
             "category": DEFAULT_CATEGORY,
             "subcategory": DEFAULT_SUBCATEGORY,
             "explicit": "no",

@@ -104,11 +104,16 @@ jobs:
           python -m podcast_feeds.release_artifact create \
             --revision "$(git rev-parse HEAD)" --output release-test-bundle
 
+          python -m podcast_feeds.cloudflare_package public release-test-cloudflare
+
       - name: Run Python unit and recovery tests
         run: python -m unittest discover -s tests
 
       - name: Test website assets and onboarding worker
-        run: node --test tests/site_assets.test.mjs tests/listening.test.mjs workers/onboarding/test/submit.test.mjs
+        run: >-
+          node --test tests/site_assets.test.mjs tests/listening.test.mjs
+          tests/discovery.test.mjs tests/cloudflare-function.test.mjs
+          workers/onboarding/test/submit.test.mjs
 
       - name: Verify live deployment receipts
         if: github.event_name == 'workflow_dispatch' && inputs.revision != ''

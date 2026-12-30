@@ -7,6 +7,7 @@ class AndroidNotificationResourceTests(unittest.TestCase):
     def test_notification_controls_are_localized(self) -> None:
         root = Path("android-wrapper/res")
         names = {
+            "version_label", "loading", "offline", "retry", "slow", "open_failed", "pull", "release", "refreshing",
             "playback_channel_name",
             "playback_channel_description",
             "play",
@@ -15,7 +16,7 @@ class AndroidNotificationResourceTests(unittest.TestCase):
             "back_15_seconds",
             "forward_30_seconds",
         }
-        for directory in ("values", "values-he"):
+        for directory in ("values", "values-he", "values-fr", "values-es", "values-ru"):
             with self.subTest(resources=directory):
                 tree = ET.parse(root / directory / "strings.xml")
                 values = {

@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-30T00:00:00Z",
-  "show_count": 22,
-  "episode_count": 7511,
+  "show_count": 34,
+  "episode_count": 17685,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -114,6 +114,31 @@
       ]
     },
     {
+      "slug": "best-shiurim",
+      "enabled": true,
+      "title": "BEST SHIURIM",
+      "author": "BEST SHIURIM",
+      "feed_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+      "website_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+      "platforms": {},
+      "episode_count": 3654,
+      "latest_episode": {
+        "title": "Rab Shlomo Benhamu - El secreto de Elhanan #2",
+        "published": "20261229",
+        "url": "https://www.ivoox.com/rab-shlomo-benhamu-el-secreto-elhanan_mf_185997633_feed_1.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
       "slug": "chsydvt-ltvrh-vmtzvvt-am-mshmavt",
       "enabled": true,
       "title": "חסידות • לתורה ומצוות עם משמעות",
@@ -133,6 +158,31 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.captivate.fm/rabbifarkash/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "historias-jasidicas",
+      "enabled": true,
+      "title": "Historias Jasídicas",
+      "author": "Rab Najum Lifsitz",
+      "feed_url": "https://anchor.fm/s/1d820d80/podcast/rss",
+      "website_url": "https://anchor.fm/s/1d820d80/podcast/rss",
+      "platforms": {},
+      "episode_count": 762,
+      "latest_episode": {
+        "title": "LO ECHARON POR GUARDAR SHABAT... y al abrir el nuevo sobre no lo podía creer",
+        "published": "20261229",
+        "url": "https://anchor.fm/s/1d820d80/podcast/play/132493715/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-29%2F440883031-44100-2-3ea01d09d654d8.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/1d820d80/podcast/rss",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -224,6 +274,31 @@
       ]
     },
     {
+      "slug": "rabbi-sacks-legacy",
+      "enabled": true,
+      "title": "The Rabbi Sacks Legacy",
+      "author": "Rabbi Jonathan Sacks",
+      "feed_url": "https://feeds.soundcloud.com/users/soundcloud:users:58624303/sounds.rss",
+      "website_url": "https://feeds.soundcloud.com/users/soundcloud:users:58624303/sounds.rss",
+      "platforms": {},
+      "episode_count": 500,
+      "latest_episode": {
+        "title": "Women as Leaders (Rabbi Sacks on Shemot)",
+        "published": "20261229",
+        "url": "https://feeds.soundcloud.com/stream/2465816655-office-of-rabbi-sacks-shemot-ethics-women-as-leaders.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.soundcloud.com/users/soundcloud:users:58624303/sounds.rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
       "slug": "rav-yval-byytsh-hfvdkast",
       "enabled": true,
       "title": "הרב יואל בייטש - הפודקאסט",
@@ -251,6 +326,56 @@
       ]
     },
     {
+      "slug": "tanya-rabbi-gordon",
+      "enabled": true,
+      "title": "Tanya With Rabbi Gordon",
+      "author": "Rabbi Gordon",
+      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "platforms": {},
+      "episode_count": 21,
+      "latest_episode": {
+        "title": "Tanya: Chapter 12 - Part 1",
+        "published": "20261229",
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4993886.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830078206&sig=nMn7n8lOjIwqKbNHUFDYKwgcLmI%3d"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "the-parsha-podcast",
+      "enabled": true,
+      "title": "The Parsha Podcast",
+      "author": "Rabbi Yaakov Wolbe",
+      "feed_url": "https://rabbiwolbe.com/feed/parsha/",
+      "website_url": "https://rabbiwolbe.com/feed/parsha/",
+      "platforms": {},
+      "episode_count": 810,
+      "latest_episode": {
+        "title": "Shemos – The Name Game (5785)",
+        "published": "20261229",
+        "url": "https://media.blubrry.com/rabbiwolbe/content.blubrry.com/rabbiwolbe/Shemos_5785-The_Name_Game_updated_for_5787.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://rabbiwolbe.com/feed/parsha/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
       "slug": "rabbi-elimelech-biderman-hrh-tz-r-alymlch-bydrmn-shlyt-a",
       "enabled": true,
       "title": "Rabbi Elimelech Biderman הרה\"צ ר' אלימלך בידרמן שליט\"א",
@@ -268,6 +393,81 @@
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/d6ba26fc/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "yoav-akrish",
+      "enabled": true,
+      "title": "פרשת השבוע במבט עכשווי",
+      "author": "Rabbi Yoav Akrish",
+      "feed_url": "https://feeds.captivate.fm/rakrish/",
+      "website_url": "https://feeds.captivate.fm/rakrish/",
+      "platforms": {},
+      "episode_count": 316,
+      "latest_episode": {
+        "title": "מרגיש שהחיים מנהלים אותך? כך תחזיר לעצמך את השליטה! | פרשת שמות",
+        "published": "20261228",
+        "url": "https://episodes.captivate.fm/episode/e0dd1d7f-7d29-4451-b703-45f37c9e8b9a.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.captivate.fm/rakrish/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "yy-jacobson-all-classes",
+      "enabled": true,
+      "title": "Rabbi YY Jacobson — All Classes",
+      "author": "Rabbi YY Jacobson",
+      "feed_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
+      "website_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
+      "platforms": {},
+      "episode_count": 1588,
+      "latest_episode": {
+        "title": "Review of Entire Maamar #1: The Tzaddik Is the Biggest Addict of All - Monday: Maamar Yafeh Sha'ah Achas #20",
+        "published": "20261228",
+        "url": "https://mediafiles.theyeshiva.net/video_file/ytdemo/output/yt_6b3287b84603a3.35247357_audio.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "eclairages-sur-la-paracha",
+      "enabled": true,
+      "title": "Éclairages sur la Paracha",
+      "author": "Rav Levi Azimov",
+      "feed_url": "https://feed.ausha.co/4AAJxS2z5xPk",
+      "website_url": "https://feed.ausha.co/4AAJxS2z5xPk",
+      "platforms": {},
+      "episode_count": 240,
+      "latest_episode": {
+        "title": "Paracha Chemot – Double descente, double élévation",
+        "published": "20261227",
+        "url": "https://audio.ausha.co/oaePwi0Oql0e.mp3?t=1798369373"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feed.ausha.co/4AAJxS2z5xPk",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -411,6 +611,56 @@
       ]
     },
     {
+      "slug": "nedelnye-glavy-tory",
+      "enabled": true,
+      "title": "Недельные главы Торы",
+      "author": "Rabbi Benzion Zilber",
+      "feed_url": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
+      "website_url": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
+      "platforms": {},
+      "episode_count": 563,
+      "latest_episode": {
+        "title": "Пророчество Яакова о конце дней",
+        "published": "20261224",
+        "url": "https://media.toldot.com/ZOOM/4037_Benzion_Zilber.mp3?podcast=true"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "un-moment-de-torah",
+      "enabled": true,
+      "title": "Un moment de Torah",
+      "author": "Rav Mickaël Ceylon",
+      "feed_url": "https://anchor.fm/s/73e1ba2c/podcast/rss",
+      "website_url": "https://anchor.fm/s/73e1ba2c/podcast/rss",
+      "platforms": {},
+      "episode_count": 545,
+      "latest_episode": {
+        "title": "Paracha Vaye'hi - Yaakov, Une Vie Tri-Dimensionnelle",
+        "published": "20261224",
+        "url": "https://anchor.fm/s/73e1ba2c/podcast/play/132160308/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-24%2F440452280-44100-2-f4fda6c86fd65.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/73e1ba2c/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
       "slug": "rav-g-yykvbsvn-hfvdkast",
       "enabled": true,
       "title": "הרב ג'ייקובסון • הפודקאסט",
@@ -438,6 +688,31 @@
       ]
     },
     {
+      "slug": "tora-cast",
+      "enabled": true,
+      "title": "Тора-каст",
+      "author": "Rabbi Velvel Belinsky",
+      "feed_url": "https://feeds.castos.com/q4kp1",
+      "website_url": "https://feeds.castos.com/q4kp1",
+      "platforms": {},
+      "episode_count": 150,
+      "latest_episode": {
+        "title": "Как появились идолопоклоннические религии?",
+        "published": "20261223",
+        "url": "https://episodes.castos.com/606355e9c64958-27059064/2712017/c1e-x8x2pukppk7s4g89w-1ppj75rdb57g-ogztg1.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.castos.com/q4kp1",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
       "slug": "rav-shneur-ashchnzy",
       "enabled": true,
       "title": "הרב שניאור אשכנזי",
@@ -457,6 +732,31 @@
         {
           "type": "existing_feed",
           "identity": "https://rss.buzzsprout.com/217776.rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "rabino-amram-anidjar",
+      "enabled": true,
+      "title": "Rabino Amram Anidjar",
+      "author": "Rabino Amram Anidjar",
+      "feed_url": "https://feeds.ivoox.com/feed_fg_f12750625_filtro_1.xml",
+      "website_url": "https://feeds.ivoox.com/feed_fg_f12750625_filtro_1.xml",
+      "platforms": {},
+      "episode_count": 1025,
+      "latest_episode": {
+        "title": "La política en Israel - Rabino Amram Anidjar",
+        "published": "20261216",
+        "url": "https://www.ivoox.com/poli-tica-israel-rabino-amram-anidjar_mf_185478738_feed_1.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.ivoox.com/feed_fg_f12750625_filtro_1.xml",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,

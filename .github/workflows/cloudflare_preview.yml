@@ -28,7 +28,6 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
       PROJECT_NAME: torah-pod
-      ACCOUNTS_ENVIRONMENT: preview
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
@@ -41,17 +40,24 @@ jobs:
         run: python -m pip install --requirement requirements.txt
 
       - name: Build the application with isolated preview configuration
+        env:
+          ACCOUNTS_ENVIRONMENT: preview
+          TORAH_POD_RELEASE_RENDER: '1'
         run: |
+          export TORAH_POD_BUILD_INSTANT="$(git show -s --format=%cI HEAD)"
           python -m podcast_feeds.build
           python scripts/check-public-accounts.py
 
       - name: Verify generated site and contracts
         run: |
           python -m unittest discover -s tests
-          node --test tests/site_assets.test.mjs workers/onboarding/test/submit.test.mjs
+          node --test tests/site_assets.test.mjs tests/discovery.test.mjs tests/cloudflare-function.test.mjs workers/onboarding/test/submit.test.mjs
 
       - name: Prepare preview site
+        env:
+          ACCOUNTS_ENVIRONMENT: preview
         run: |
+          python scripts/check-public-accounts.py
           cp -R public public-dist
           python -m podcast_feeds.deployment_manifest \
             --target cloudflare-pages-preview \
@@ -60,5 +66,8 @@ jobs:
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --output public-dist/deployment.json
 
+      - name: Package episode pages
+        run: python -m podcast_feeds.cloudflare_package public-dist public-cf
+
       - name: Deploy isolated branch preview
-        run: npx --yes wrangler@4.113.0 pages deploy public-dist --project-name "$PROJECT_NAME" --branch accounts-preview
+        run: (cd public-cf && npx --yes wrangler@4.113.0 pages deploy . --project-name "$PROJECT_NAME" --branch accounts-preview)

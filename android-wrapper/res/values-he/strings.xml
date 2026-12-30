@@ -7,4 +7,13 @@
     <string name="stop">עצור</string>
     <string name="back_15_seconds">חזרה 15 שניות</string>
     <string name="forward_30_seconds">קדימה 30 שניות</string>
+    <string name="slow">הטעינה נמשכת זמן רב מהרגיל. אפשר לנסות לטעון מחדש.</string>
+    <string name="version_label">גרסה</string>
+    <string name="loading">טוען פודקאסטים...</string>
+    <string name="retry">נסו שוב</string>
+    <string name="offline">אין חיבור לאינטרנט. התחברו לרשת ונסו שוב.</string>
+    <string name="open_failed">לא הצלחנו לפתוח את Torah Pod. נסו שוב.</string>
+    <string name="pull">משכו לרענון</string>
+    <string name="release">שחררו לרענון</string>
+    <string name="refreshing">מרענן...</string>
 </resources>

@@ -3,12 +3,13 @@
   const script=document.currentScript;
   const base=new URL('../',script.src);
   let controller=null,loading=null,config=null;
-  const phrase=(en,he)=>document.documentElement.lang==='he'?he:en;
+  const t=key=>window.TorahPodMessages?.[document.documentElement.lang]?.[key]
+    || window.TorahPodMessages?.he?.[key] || '';
   function menuMessage(message,retry=false) {
     const content=document.querySelector('[data-account-menu-content]');if(!content)return;
     const text=document.createElement('p');text.setAttribute('role','status');text.textContent=message;
     content.replaceChildren(text);
-    if(retry){const button=document.createElement('button');button.type='button';button.dataset.accountLoad='true';button.textContent=phrase('Try again','ניסיון נוסף');content.append(button);}
+    if(retry){const button=document.createElement('button');button.type='button';button.dataset.accountLoad='true';button.textContent=t('navigation_retry');content.append(button);}
   }
   function closeMenu(restoreFocus=false) {
     const toggle=document.querySelector('[data-account-toggle]');
@@ -19,10 +20,8 @@
     config ||= await fetch(new URL('accounts-config.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json();});
     if(!config.listenerAccounts&&!config.publisherAccess) {
       const page=document.querySelector('[data-account-page]');
-      if(page)page.querySelector('[data-account-content]').textContent=document.documentElement.lang==='he'
-        ?'חשבונות יהיו זמינים בקרוב. אפשר להמשיך להאזין ולשמור במכשיר הזה.'
-        :'Accounts will be available soon. You can keep listening and saving on this device.';
-      menuMessage(phrase('Accounts will be available soon.','חשבונות יהיו זמינים בקרוב.'));
+      if(page)page.querySelector('[data-account-content]').textContent=t('account_soon')+' '+t('account_local');
+      menuMessage(t('account_soon'));
       return;
     }
     loading ||= import(new URL('assets/accounts.js',base)).then(module=>module.initialize(config,base));
@@ -30,12 +29,12 @@
   }
   function load() {
     if(controller){controller.render();return;}
-    menuMessage(phrase('Connecting…','מתחבר…'));
+    menuMessage(t('account_connecting'));
     return start().catch(()=>{
-      menuMessage(phrase('Account is unavailable.','לא ניתן לפתוח חשבון כרגע.'),true);
+      menuMessage(t('account_unavailable'),true);
       const content=document.querySelector('[data-account-content]');
       if(content){
-        content.textContent=phrase('Account is unavailable. ','לא ניתן לפתוח חשבון כרגע. ');
+        content.textContent=t('account_unavailable');
       }
       loading=null;
     });
@@ -66,5 +65,5 @@
   document.addEventListener('torahpod:closeaccountmenu',()=>closeMenu(true));
   document.addEventListener('torahpod:navigation',()=>{closeMenu();onRoute();});
   document.addEventListener('torahpod:languagechange',()=>controller?controller.render():onRoute());
-  onRoute();
+  // The app dispatches languagechange after restoring the device preference.
 })();
