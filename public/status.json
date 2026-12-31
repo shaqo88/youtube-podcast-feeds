@@ -1,8 +1,35 @@
 {
   "generated_at": "2026-12-31T00:00:00Z",
   "show_count": 34,
-  "episode_count": 17711,
+  "episode_count": 17716,
   "shows": [
+    {
+      "slug": "alvnymyyl-alonimail",
+      "enabled": true,
+      "title": "עלונימייל | Alonimail",
+      "author": "Alonimail",
+      "feed_url": "https://feeds.transistor.fm/alonimail",
+      "website_url": "http://did.li/Alonimail",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
+      },
+      "episode_count": 1938,
+      "latest_episode": {
+        "title": "הילד החצוף הסתיר סוד שנים - מה גילה בעל הפיצה? 🍕 הרב אהרן לוי • פרשת שמות תשפ״ז (2027) | עלונימייל",
+        "published": "20261231",
+        "url": "https://media.transistor.fm/d2de9f44/92ecc6f5.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.transistor.fm/alonimail",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
     {
       "slug": "best-shiurim",
       "enabled": true,
@@ -29,33 +56,6 @@
       ]
     },
     {
-      "slug": "alvnymyyl-alonimail",
-      "enabled": true,
-      "title": "עלונימייל | Alonimail",
-      "author": "Alonimail",
-      "feed_url": "https://feeds.transistor.fm/alonimail",
-      "website_url": "http://did.li/Alonimail",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
-      },
-      "episode_count": 1935,
-      "latest_episode": {
-        "title": "פרעה ידע מי הציל את מצרים - אז למה כפר בטובה? 🙏 הרב יגאל כהן • פרשת שמות תשפ״ז (2027) | עלונימייל",
-        "published": "20261230",
-        "url": "https://media.transistor.fm/9acdbaf9/4c22624e.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.transistor.fm/alonimail",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
       "slug": "hynvka-rav-shlmh-yhvdh-bary",
       "enabled": true,
       "title": "הינוקא - הרב שלמה יהודה בארי",
@@ -65,16 +65,95 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
       },
-      "episode_count": 193,
+      "episode_count": 194,
       "latest_episode": {
-        "title": "הינוקא • תיעוד רגעים משמחת חג במעמד הקבלת פני רבו וברכת חג בהשתתפות מרנן ורבנן | סוכות תש\"פ ירושלים",
-        "published": "20261230",
-        "url": "https://anchor.fm/s/fe83d818/podcast/play/132012950/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440245249-44100-2-acc105304de6b8.mp3"
+        "title": "הינוקא -\"בכוח התורה תתרפא עכשיו\" תיעוד מבהיל שנלכד במצלמה. יום קודם החלטה על ניתוח הסתיימו שנות סבל.",
+        "published": "20261231",
+        "url": "https://anchor.fm/s/fe83d818/podcast/play/132015005/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440248142-44100-2-119939970343d8.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/fe83d818/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "nachmanson",
+      "enabled": true,
+      "title": "שיעורי הרב אלחנן נחמנסון",
+      "author": "הרב אלחנן נחמנסון",
+      "feed_url": "https://torah-pod.pages.dev/nachmanson/feed.xml",
+      "website_url": "https://www.youtube.com/channel/UCo1meCzdI-qJLYl_wtQpFSQ",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%90%D7%9C%D7%97%D7%A0%D7%9F-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1879359742?uo=4",
+        "spotify": "https://open.spotify.com/show/4L5uYe7yGitsip9lnh44yL",
+        "amazon": "https://music.amazon.com/podcasts/c845e46a-4f59-4ca1-9894-4cdd26dfca78"
+      },
+      "episode_count": 165,
+      "latest_episode": {
+        "title": "פרשת שמות: הסוד לבחור ולנתב את הקשיים בחיים! | הרב נחמנסון",
+        "published": "20261231",
+        "url": "https://pub-b400aa4c88824b35b3f15c2b1559fb97.r2.dev/nachmanson/4URqq_wXbcQ-0628c858ad18ba76.mp3"
+      },
+      "sources": [
+        {
+          "type": "youtube",
+          "identity": "https://www.youtube.com/channel/UCo1meCzdI-qJLYl_wtQpFSQ",
+          "start_date": "2026-02-01",
+          "delivery_mode": "",
+          "scan_limit_per_tab": 300,
+          "max_episodes_per_run": 15
+        }
+      ]
+    },
+    {
+      "slug": "tanya-rabbi-gordon",
+      "enabled": true,
+      "title": "Tanya With Rabbi Gordon",
+      "author": "Rabbi Gordon",
+      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "platforms": {},
+      "episode_count": 21,
+      "latest_episode": {
+        "title": "Tanya: Chapter 12 - Part 3",
+        "published": "20261231",
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4996625.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830229390&sig=X21YBf475jQBNrVbPWgCB%2bdWBEM%3d"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "the-parsha-podcast",
+      "enabled": true,
+      "title": "The Parsha Podcast",
+      "author": "Rabbi Yaakov Wolbe",
+      "feed_url": "https://rabbiwolbe.com/feed/parsha/",
+      "website_url": "https://rabbiwolbe.com/feed/parsha/",
+      "platforms": {},
+      "episode_count": 810,
+      "latest_episode": {
+        "title": "Shemos – Who Was Mitzrayim (Founder of Egypt)?",
+        "published": "20261231",
+        "url": "https://media.blubrry.com/rabbiwolbe/content.blubrry.com/rabbiwolbe/Shemos_5787-PP-Who_Was_Mitzrayim_Founder_of_Egypt_.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://rabbiwolbe.com/feed/parsha/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -162,31 +241,6 @@
       ]
     },
     {
-      "slug": "tanya-rabbi-gordon",
-      "enabled": true,
-      "title": "Tanya With Rabbi Gordon",
-      "author": "Rabbi Gordon",
-      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-      "platforms": {},
-      "episode_count": 21,
-      "latest_episode": {
-        "title": "Tanya: Chapter 12 - Part 2",
-        "published": "20261230",
-        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4993891.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830207886&sig=B0LJnKJB9SJJzcLYUJYWLe%2bt4qY%3d"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
       "slug": "tora-cast",
       "enabled": true,
       "title": "Тора-каст",
@@ -250,7 +304,7 @@
       "platforms": {},
       "episode_count": 1590,
       "latest_episode": {
-        "title": "Wednesday Chassidus Class - Wednesday: Review Maamar Yafeh Sha'ah Achas - Part 2",
+        "title": "When death becomes life and you discover the only “I” that ever existed - Review Maamar Yafeh Sha'ah Achas - Part 2",
         "published": "20261230",
         "url": "https://mediafiles.theyeshiva.net/video_file/10075/yafa_sha_achas_-_review_part_2_audio.mp3"
       },
@@ -372,35 +426,6 @@
       ]
     },
     {
-      "slug": "nachmanson",
-      "enabled": true,
-      "title": "שיעורי הרב אלחנן נחמנסון",
-      "author": "הרב אלחנן נחמנסון",
-      "feed_url": "https://torah-pod.pages.dev/nachmanson/feed.xml",
-      "website_url": "https://www.youtube.com/channel/UCo1meCzdI-qJLYl_wtQpFSQ",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%90%D7%9C%D7%97%D7%A0%D7%9F-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1879359742?uo=4",
-        "spotify": "https://open.spotify.com/show/4L5uYe7yGitsip9lnh44yL",
-        "amazon": "https://music.amazon.com/podcasts/c845e46a-4f59-4ca1-9894-4cdd26dfca78"
-      },
-      "episode_count": 164,
-      "latest_episode": {
-        "title": "הלכות מכין משבת לחול: מדריך מעשי ופרקטי | הרב נחמנסון",
-        "published": "20261229",
-        "url": "https://pub-b400aa4c88824b35b3f15c2b1559fb97.r2.dev/nachmanson/wLmzVe2w5-4-ae0490a925b79495.mp3"
-      },
-      "sources": [
-        {
-          "type": "youtube",
-          "identity": "https://www.youtube.com/channel/UCo1meCzdI-qJLYl_wtQpFSQ",
-          "start_date": "2026-02-01",
-          "delivery_mode": "",
-          "scan_limit_per_tab": 300,
-          "max_episodes_per_run": 15
-        }
-      ]
-    },
-    {
       "slug": "rabbi-sacks-legacy",
       "enabled": true,
       "title": "The Rabbi Sacks Legacy",
@@ -445,31 +470,6 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.captivate.fm/ryoelbaitch/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "the-parsha-podcast",
-      "enabled": true,
-      "title": "The Parsha Podcast",
-      "author": "Rabbi Yaakov Wolbe",
-      "feed_url": "https://rabbiwolbe.com/feed/parsha/",
-      "website_url": "https://rabbiwolbe.com/feed/parsha/",
-      "platforms": {},
-      "episode_count": 810,
-      "latest_episode": {
-        "title": "Shemos – The Name Game (5785)",
-        "published": "20261229",
-        "url": "https://media.blubrry.com/rabbiwolbe/content.blubrry.com/rabbiwolbe/Shemos_5785-The_Name_Game_updated_for_5787.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://rabbiwolbe.com/feed/parsha/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
