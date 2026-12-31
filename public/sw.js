@@ -1,4 +1,4 @@
-const CACHE_NAME = "torah-pod-shell-3c93bc5d4b96";
+const CACHE_NAME = "torah-pod-shell-169144c9fd69";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -15,6 +15,7 @@ const SHELL_ASSETS = [
   "./metadata/v1/latest.json",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
+  "./assets/icon-maskable-512.png",
   "./manifest.webmanifest",
   "./catalog.json",
   "./catalog-meta.json",

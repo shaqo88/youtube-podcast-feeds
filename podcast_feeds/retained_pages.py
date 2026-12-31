@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-from .site import language_picker
+from .site import _brand_mark, language_picker
 
 SELECT = ('<label class="theme-setting"><span data-i18n="language">שפת הממשק</span>'
           '<select data-language-select aria-label="שפת הממשק" data-i18n-aria="language">'
@@ -35,6 +35,7 @@ def upgrade_retained_pages(public: Path, asset_version: str, build_id: str):
             text = re.sub(r"[ \t]*" + re.escape(SELECT), "", text, count=1)
             text = text.replace(menu[0], language_picker() + "\n        " + menu[0], 1)
         # Pages absent from the index keep their original publisher and player data.
+        text = re.sub(r'<svg class="brand-mark"[^>]*>.*?</svg>', _brand_mark(), text, flags=re.S)
         text = re.sub(r'((?:src|href)="(?:\.\./)+assets/[\w.-]+\?v=)[a-zA-Z0-9]+(?=")',
                       lambda m: m[1] + asset_version, text)
         text = re.sub(r'data-site-build="[a-f0-9]+" data-app-version>Site [a-f0-9]+',
