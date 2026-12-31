@@ -14,7 +14,7 @@ from datetime import timezone
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from .config import (
     PUBLIC_DIR,
@@ -45,7 +45,7 @@ def _site_build_id() -> str:
         sorted(
             path
             for path in (source_dir / "web").iterdir()
-            if path.suffix in {".js", ".mjs", ".css", ".json"}
+            if path.suffix in {".js", ".mjs", ".css", ".json", ".png"}
         )
     )
     digest = hashlib.sha256()
@@ -305,12 +305,7 @@ def _platform_buttons(platforms: dict[str, str]) -> str:
 
 
 def _brand_mark() -> str:
-    return """<svg class="brand-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
-        <path class="mark-book-page" d="M14 23c12-6 25-5 34 2v50c-9-7-22-9-34-3Z"/>
-        <path class="mark-book-page" d="M82 23c-12-6-25-5-34 2v50c9-7 22-9 34-3Z"/>
-        <path class="mark-book-spine" d="M48 25v50"/>
-        <path class="mark-book-line" d="M25 35c5-1 9-1 13 1M25 45c5-1 9-1 13 1M58 36c4-2 9-2 14-1M58 46c4-2 9-2 14-1"/>
-      </svg>"""
+    return '<span class="brand-mark" aria-hidden="true"></span>'
 
 
 def _linked_feed_episode(item: ExistingFeedItem) -> dict[str, Any]:
@@ -833,57 +828,15 @@ def _save_icon_if_pixels_changed(icon: Image.Image, path: Path) -> None:
 def _write_pwa_assets() -> None:
     assets = PUBLIC_DIR / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    for size in (192, 512):
-        icon = Image.new("RGB", (size, size), "#12284d")
-        draw = ImageDraw.Draw(icon)
-        pad = size // 9
-        draw.rounded_rectangle(
-            [pad, pad, size - pad, size - pad],
-            radius=size // 5,
-            fill="#f6e4bd",
-        )
-        center = size // 2
-        top = size * 29 // 100
-        bottom = size * 70 // 100
-        outer_left = size * 22 // 100
-        outer_right = size * 78 // 100
-        page_fill = "#fff8eb"
-        page_outline = "#12284d"
-        line_width = max(5, size // 32)
-        left_page = [
-            (outer_left, top),
-            (center, top + size * 7 // 100),
-            (center, bottom),
-            (outer_left, bottom - size * 6 // 100),
-        ]
-        right_page = [
-            (outer_right, top),
-            (center, top + size * 7 // 100),
-            (center, bottom),
-            (outer_right, bottom - size * 6 // 100),
-        ]
-        draw.polygon(left_page, fill=page_fill)
-        draw.polygon(right_page, fill=page_fill)
-        draw.line(left_page + [left_page[0]], fill=page_outline, width=line_width, joint="curve")
-        draw.line(right_page + [right_page[0]], fill=page_outline, width=line_width, joint="curve")
-        draw.line((center, top + size * 7 // 100, center, bottom), fill="#c78a2f", width=max(4, size // 38))
-        for offset in (0, size * 9 // 100):
-            y = top + size * 16 // 100 + offset
-            draw.arc(
-                [outer_left + size * 7 // 100, y - size * 4 // 100, center - size * 5 // 100, y + size * 5 // 100],
-                start=190,
-                end=350,
-                fill="#0f766e",
-                width=max(3, size // 48),
-            )
-            draw.arc(
-                [center + size * 5 // 100, y - size * 4 // 100, outer_right - size * 7 // 100, y + size * 5 // 100],
-                start=190,
-                end=350,
-                fill="#0f766e",
-                width=max(3, size // 48),
-            )
-        _save_icon_if_pixels_changed(icon, assets / f"icon-{size}.png")
+    with Image.open(Path(__file__).parent / "web" / "icon.png") as source:
+        for size in (192, 512):
+            icon = source.resize((size, size), Image.Resampling.LANCZOS)
+            _save_icon_if_pixels_changed(icon, assets / f"icon-{size}.png")
+
+        # Keep the ends of the rollers within the maskable 80% safe circle.
+        maskable = Image.new("RGB", (512, 512), source.getpixel((0, 0)))
+        maskable.paste(source.resize((416, 416), Image.Resampling.LANCZOS), (48, 48))
+        _save_icon_if_pixels_changed(maskable, assets / "icon-maskable-512.png")
 
     _write_text(
         PUBLIC_DIR / "manifest.webmanifest",
@@ -904,13 +857,19 @@ def _write_pwa_assets() -> None:
                         "src": "assets/icon-192.png",
                         "sizes": "192x192",
                         "type": "image/png",
-                        "purpose": "any maskable",
+                        "purpose": "any",
                     },
                     {
                         "src": "assets/icon-512.png",
                         "sizes": "512x512",
                         "type": "image/png",
-                        "purpose": "any maskable",
+                        "purpose": "any",
+                    },
+                    {
+                        "src": "assets/icon-maskable-512.png",
+                        "sizes": "512x512",
+                        "type": "image/png",
+                        "purpose": "maskable",
                     },
                 ],
             },
@@ -966,6 +925,7 @@ const SHELL_ASSETS = [
   "./metadata/v1/latest.json",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
+  "./assets/icon-maskable-512.png",
   "./manifest.webmanifest",
   "./catalog.json",
   "./catalog-meta.json",

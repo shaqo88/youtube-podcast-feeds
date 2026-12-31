@@ -130,33 +130,10 @@ a {
 .brand-mark {
   width: 42px;
   height: 42px;
-  color: var(--royal);
+  background: url("./icon-192.png") center / cover no-repeat;
+  border-radius: 22%;
   flex: 0 0 auto;
   filter: drop-shadow(0 8px 10px rgba(38, 26, 16, 0.12));
-}
-
-.mark-book-page {
-  fill: var(--gold-soft);
-  stroke: currentColor;
-  stroke-linejoin: round;
-  stroke-width: 4.5;
-}
-
-.mark-book-spine,
-.mark-book-line {
-  fill: none;
-  stroke: var(--accent);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.mark-book-spine {
-  stroke: var(--gold);
-  stroke-width: 5;
-}
-
-.mark-book-line {
-  stroke-width: 3.5;
 }
 
 .nav-actions {

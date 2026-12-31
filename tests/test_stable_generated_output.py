@@ -122,6 +122,31 @@ class StablePageTests(unittest.TestCase):
                 site._write_pwa_assets()
                 self.assertNotEqual((output / "sw.js").read_bytes(), first)
 
+    def test_launcher_icons_match_manifest_and_fit_round_masks(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            (output / "assets").mkdir()
+            with patch.object(site, "PUBLIC_DIR", output):
+                site._write_css()
+                site._write_app_js()
+                site._write_pwa_assets()
+            icons = json.loads((output / "manifest.webmanifest").read_text(encoding="utf8"))["icons"]
+            self.assertEqual({entry["purpose"] for entry in icons}, {"any", "maskable"})
+            worker = (output / "sw.js").read_text(encoding="utf8")
+            for entry in icons:
+                self.assertIn(f'"./{entry["src"]}"', worker)
+                with Image.open(output / entry["src"]) as icon:
+                    self.assertEqual(entry["sizes"], f"{icon.width}x{icon.height}")
+                    if entry["purpose"] == "maskable":
+                        background = icon.getpixel((0, 0))
+                        radius = icon.width * 0.4
+                        for y in range(icon.height):
+                            for x in range(icon.width):
+                                if (x + 0.5 - icon.width / 2)**2 + (y + 0.5 - icon.height / 2)**2 > radius**2:
+                                    self.assertEqual(icon.getpixel((x, y)), background)
+
     def test_identical_icon_pixels_keep_prior_png_bytes(self):
         from PIL import Image
 
