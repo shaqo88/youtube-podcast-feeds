@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-31T00:00:00Z",
   "show_count": 34,
-  "episode_count": 17716,
+  "episode_count": 17717,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -13,11 +13,11 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1938,
+      "episode_count": 1939,
       "latest_episode": {
-        "title": "הילד החצוף הסתיר סוד שנים - מה גילה בעל הפיצה? 🍕 הרב אהרן לוי • פרשת שמות תשפ״ז (2027) | עלונימייל",
+        "title": "למה אנשים חזקים חיים בחרדה? הסוד בתיבת משה 🌊 הרב אייל אונגר • פרשת שמות תשפ״ז (2027) | עלונימייל",
         "published": "20261231",
-        "url": "https://media.transistor.fm/d2de9f44/92ecc6f5.mp3"
+        "url": "https://media.transistor.fm/155f959e/158afe7f.mp3"
       },
       "sources": [
         {
@@ -65,7 +65,7 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
       },
-      "episode_count": 194,
+      "episode_count": 195,
       "latest_episode": {
         "title": "הינוקא -\"בכוח התורה תתרפא עכשיו\" תיעוד מבהיל שנלכד במצלמה. יום קודם החלטה על ניתוח הסתיימו שנות סבל.",
         "published": "20261231",
@@ -123,7 +123,7 @@
       "latest_episode": {
         "title": "Tanya: Chapter 12 - Part 3",
         "published": "20261231",
-        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4996625.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830229390&sig=X21YBf475jQBNrVbPWgCB%2bdWBEM%3d"
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4996625.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830272635&sig=9lIylag%2bAx%2f8p4x0y40xWUJ7%2bn4%3d"
       },
       "sources": [
         {
@@ -154,31 +154,6 @@
         {
           "type": "existing_feed",
           "identity": "https://rabbiwolbe.com/feed/parsha/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "rabbi-elimelech-biderman-hrh-tz-r-alymlch-bydrmn-shlyt-a",
-      "enabled": true,
-      "title": "Rabbi Elimelech Biderman הרה\"צ ר' אלימלך בידרמן שליט\"א",
-      "author": "הרה\"צ ר' אלימלך בידרמן שליט\"א",
-      "feed_url": "https://anchor.fm/s/d6ba26fc/podcast/rss",
-      "website_url": "https://anchor.fm/rabbi-elimelech",
-      "platforms": {},
-      "episode_count": 608,
-      "latest_episode": {
-        "title": "אידיש - פרשת שמות כ' טבת תשפ\"ז",
-        "published": "20261230",
-        "url": "https://anchor.fm/s/d6ba26fc/podcast/play/132659246/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-30%2F7bb4fb8b-633c-9760-63c6-81a2d7bf24e7.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://anchor.fm/s/d6ba26fc/podcast/rss",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -470,6 +445,31 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.captivate.fm/ryoelbaitch/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "rabbi-elimelech-biderman-hrh-tz-r-alymlch-bydrmn-shlyt-a",
+      "enabled": true,
+      "title": "Rabbi Elimelech Biderman הרה\"צ ר' אלימלך בידרמן שליט\"א",
+      "author": "הרה\"צ ר' אלימלך בידרמן שליט\"א",
+      "feed_url": "https://anchor.fm/s/d6ba26fc/podcast/rss",
+      "website_url": "https://anchor.fm/rabbi-elimelech",
+      "platforms": {},
+      "episode_count": 607,
+      "latest_episode": {
+        "title": "עברית - פרשת שמות יח' טבת תשפ\"ז",
+        "published": "20261228",
+        "url": "https://anchor.fm/s/d6ba26fc/podcast/play/132459927/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-28%2Fe42028fc-f2dd-c71e-a8e0-16f0a24e0267.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/d6ba26fc/podcast/rss",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
