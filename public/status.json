@@ -1,8 +1,33 @@
 {
-  "generated_at": "2026-12-30T00:00:00Z",
+  "generated_at": "2026-12-31T00:00:00Z",
   "show_count": 34,
-  "episode_count": 17707,
+  "episode_count": 17711,
   "shows": [
+    {
+      "slug": "best-shiurim",
+      "enabled": true,
+      "title": "BEST SHIURIM",
+      "author": "BEST SHIURIM",
+      "feed_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+      "website_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+      "platforms": {},
+      "episode_count": 3669,
+      "latest_episode": {
+        "title": "Rab Shlomo Benhamu - El secreto de Elhanan #4",
+        "published": "20261231",
+        "url": "https://www.ivoox.com/rab-shlomo-benhamu-el-secreto-elhanan_mf_186110700_feed_1.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
     {
       "slug": "alvnymyyl-alonimail",
       "enabled": true,
@@ -13,7 +38,7 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1934,
+      "episode_count": 1935,
       "latest_episode": {
         "title": "פרעה ידע מי הציל את מצרים - אז למה כפר בטובה? 🙏 הרב יגאל כהן • פרשת שמות תשפ״ז (2027) | עלונימייל",
         "published": "20261230",
@@ -23,31 +48,6 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.transistor.fm/alonimail",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "best-shiurim",
-      "enabled": true,
-      "title": "BEST SHIURIM",
-      "author": "BEST SHIURIM",
-      "feed_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
-      "website_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
-      "platforms": {},
-      "episode_count": 3668,
-      "latest_episode": {
-        "title": "Rab Yosef Tawil - Muktzé Majmat Jesarón Kis",
-        "published": "20261230",
-        "url": "https://www.ivoox.com/rab-yosef-tawil-muktze-majmat-jesaron-kis_mf_186104267_feed_1.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -173,7 +173,7 @@
       "latest_episode": {
         "title": "Tanya: Chapter 12 - Part 2",
         "published": "20261230",
-        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4993891.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830186283&sig=NM1rMb%2bp4FKNY8Ut2eJ5LJXOiYo%3d"
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4993891.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830207886&sig=B0LJnKJB9SJJzcLYUJYWLe%2bt4qY%3d"
       },
       "sources": [
         {
@@ -252,7 +252,7 @@
       "latest_episode": {
         "title": "Wednesday Chassidus Class - Wednesday: Review Maamar Yafeh Sha'ah Achas - Part 2",
         "published": "20261230",
-        "url": "https://mediafiles.theyeshiva.net/video_file/10075/Chassidus_-_Dec_30-00.00.21.975-02.53.04.893_audio.mp3"
+        "url": "https://mediafiles.theyeshiva.net/video_file/10075/yafa_sha_achas_-_review_part_2_audio.mp3"
       },
       "sources": [
         {
@@ -555,6 +555,31 @@
       ]
     },
     {
+      "slug": "nedelnye-glavy-tory",
+      "enabled": true,
+      "title": "Недельные главы Торы",
+      "author": "Rabbi Benzion Zilber",
+      "feed_url": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
+      "website_url": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
+      "platforms": {},
+      "episode_count": 565,
+      "latest_episode": {
+        "title": "Йосеф и мир с братьями",
+        "published": "20261227",
+        "url": "https://media.toldot.com/ZOOM/8455_Benzion_Zilber.mp3?podcast=true"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
       "slug": "shyavr-bayvn-abryt",
       "enabled": true,
       "title": "שיעור בעיון עברית",
@@ -658,31 +683,6 @@
           "start_date": "2026-01-01",
           "delivery_mode": "",
           "scan_limit_per_tab": 300,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "nedelnye-glavy-tory",
-      "enabled": true,
-      "title": "Недельные главы Торы",
-      "author": "Rabbi Benzion Zilber",
-      "feed_url": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
-      "website_url": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
-      "platforms": {},
-      "episode_count": 563,
-      "latest_episode": {
-        "title": "Пророчество Яакова о конце дней",
-        "published": "20261224",
-        "url": "https://media.toldot.com/ZOOM/4037_Benzion_Zilber.mp3?podcast=true"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://toldot.com/rss/iTunesPodcasts/podcast_755.rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
           "max_episodes_per_run": null
         }
       ]
