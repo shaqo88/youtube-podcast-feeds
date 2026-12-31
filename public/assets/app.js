@@ -3641,7 +3641,14 @@
       const next = labels[lang] || labels.he || {};
       html.lang = lang;
       html.dir = lang === "he" ? "rtl" : "ltr";
-      if (toggle) toggle.value = lang;
+      if (toggle) {
+        toggle.value = lang;
+        const code = toggle.parentElement.querySelector("[data-language-code]");
+        if (code) code.textContent = lang.toUpperCase();
+        toggle.title = next.language;
+      }
+      const themePicker = document.querySelector("[data-theme-select]");
+      if (themePicker) themePicker.title = next.theme;
       document.querySelectorAll("[data-i18n]").forEach((node) => {
         const value = next[node.dataset.i18n];
         if (value) node.innerHTML = value;

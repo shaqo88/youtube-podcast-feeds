@@ -2,8 +2,33 @@ import json
 import gzip
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from podcast_feeds.retained_pages import SELECT, upgrade_retained_pages
 from podcast_feeds.site import CATALOG_SCHEMA_VERSION, _catalog_metadata, _search_excerpt
+
+
+class RetainedHeaderTests(unittest.TestCase):
+    def test_globe_precedes_both_legacy_menu_types_and_survives_rebuilds(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for menu in ("details", "div"):
+                with self.subTest(menu=menu):
+                    page = root / menu / "episodes" / "episode-id" / "index.html"
+                    page.parent.mkdir(parents=True)
+                    marker = f'<{menu} class="nav-overflow">'
+                    page.write_text(
+                        f'<script src="../../../assets/messages.js?v=old"></script>'
+                        f'{marker}{SELECT}</{menu}><audio src="original.mp3"></audio>',
+                        encoding="utf8",
+                    )
+                    for version in ("first", "second"):
+                        upgrade_retained_pages(root, version, "1234567")
+                        rendered = page.read_text(encoding="utf8")
+                        self.assertEqual(rendered.count("data-language-select"), 1)
+                        self.assertLess(rendered.index("data-language-select"), rendered.index(marker))
+                        self.assertIn('src="original.mp3"', rendered)
+                        self.assertIn(f"messages.js?v={version}", rendered)
 
 
 class SearchExcerptTests(unittest.TestCase):
