@@ -411,6 +411,7 @@ def _nav_icon(name: str) -> str:
 
 def _ui_icon(name: str) -> str:
     paths = {
+        "globe": '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
         "play": '<path d="m9 7 9 5-9 5Z" fill="currentColor" stroke="none"/>',
         "previous": '<path d="M7 6v12M18 7l-8 5 8 5Z"/>',
         "next": '<path d="M17 6v12M6 7l8 5-8 5Z"/>',
@@ -426,6 +427,18 @@ def _ui_icon(name: str) -> str:
         "close": '<path d="m7 7 10 10M17 7 7 17"/>',
     }
     return f'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{paths[name]}</svg>'
+
+
+@lru_cache(maxsize=1)
+def language_picker() -> str:
+    options = "".join(
+        f'<option value="{code}" lang="{code}" dir="auto">{name}</option>'
+        for code, name in LANGUAGE_NAMES.items()
+    )
+    return f'''<label class="language-picker">
+          {_ui_icon("globe")}<bdi data-language-code aria-hidden="true">HE</bdi>{_ui_icon("down")}
+          <select data-language-select aria-label="{HE["language"]}" data-i18n-aria="language">{options}</select>
+        </label>'''
 
 
 @lru_cache(maxsize=1)
@@ -521,13 +534,13 @@ def _page(title: str, body: str, *, site_config: SiteConfig, relative_prefix: st
             <div data-account-menu-content></div>
           </div>
         </div>
+        {language_picker()}
         <div class="nav-overflow">
           <button class="nav-menu-toggle" type="button" data-nav-menu-toggle aria-controls="app-options" aria-expanded="false" data-i18n-aria="nav_menu" aria-label="{HE["nav_menu"]}">{_ui_icon("more")}</button>
           <div class="nav-overflow-menu" id="app-options">
             <a href="{onboard}" data-app-route="/onboard/" data-i18n="onboard">{HE["onboard"]}</a>
             <a href="{about}" data-app-route="/about/" data-i18n="about">{HE["about"]}</a>{donation_nav}
             <label class="theme-setting"><span data-i18n="theme">{HE["theme"]}</span><select data-theme-select aria-label="{HE['theme']}" data-i18n-aria="theme"><option value="system" data-i18n="theme_system">{HE["theme_system"]}</option><option value="light" data-i18n="theme_light">{HE["theme_light"]}</option><option value="dark" data-i18n="theme_dark">{HE["theme_dark"]}</option></select></label>
-            <label class="theme-setting"><span data-i18n="language">{HE["language"]}</span><select data-language-select aria-label="{HE["language"]}" data-i18n-aria="language"><option value="he">עברית</option><option value="en">English</option><option value="ru">Русский</option><option value="fr">Français</option><option value="es">Español</option></select></label>
           </div>
         </div>
       </div>

@@ -131,7 +131,7 @@ async function geometry(page) {
       header:rect(document.querySelector('.site-header')),nav:rect(document.querySelector('.app-bottom-nav')),
       player:rect(document.querySelector('[data-player]')),expanded:!!document.querySelector('.is-expanded[data-player]'),
       flow:document.documentElement.classList.contains('mobile-chrome-flow'),
-      headerControls:[...document.querySelectorAll('.brand,.account-toggle,.nav-menu-toggle,.nav-search-shortcut')].map(e=>({name:e.getAttribute('aria-label')||e.textContent,box:rect(e)})).filter(x=>x.box),
+      headerControls:[...document.querySelectorAll('.brand,.account-toggle,.language-picker,.nav-menu-toggle,.nav-search-shortcut')].map(e=>({name:e.getAttribute('aria-label')||e.textContent,box:rect(e)})).filter(x=>x.box),
       playerToggle:rect(document.querySelector('[data-player-toggle]')),labels,
       targets,textOutside,controlTextOutside,titleOverflow:getComputedStyle(title).overflowY,titleLength:title.textContent.length,
       padding:parseFloat(getComputedStyle(document.body).paddingBottom)};

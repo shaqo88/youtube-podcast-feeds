@@ -40,6 +40,35 @@ h1, h2, h3, .brand, .footer-brand { color: var(--text); }
 .nav-overflow-menu a, .nav-overflow-menu button { color: var(--text); background: transparent; }
 .theme-setting { display: grid; gap: 8px; padding: 10px; color: var(--text); }
 .theme-setting select { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); padding-inline: 10px; }
+/* Keep the native picker as the full hit target, including on Android. */
+.language-picker {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  flex: none; min-width: 44px; min-height: 44px; padding-inline: 12px 9px; gap: 6px;
+  color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+}
+.language-picker .ui-icon { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.language-picker .ui-icon:last-of-type { width: 16px; height: 16px; color: var(--muted); }
+.language-picker bdi { font-size: 14px; font-weight: 700; letter-spacing: .03em; }
+.language-picker select {
+  position: absolute; inset: -1px; margin: 0; width: calc(100% + 2px); height: calc(100% + 2px); min-height: 0;
+  opacity: 0; cursor: pointer; font-size: 16px; color: var(--text); background: var(--panel);
+}
+.language-picker:hover, .nav-menu-toggle:hover { background: var(--accent-soft); }
+.language-picker:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .site-header .nav-actions { gap: 6px; }
+  .site-header .nav-search-shortcut { display: none; }
+  .language-picker { padding: 0; }
+  .language-picker bdi, .language-picker .ui-icon:last-of-type { display: none; }
+}
+@media (min-width: 381px) and (max-width: 480px) {
+  .site-header .account-toggle[data-signed-out=true] { padding-inline: 10px; font-size: 14px; }
+  .site-header .account-toggle[data-signed-out=true] [data-account-avatar] { display: none; }
+}
+@media (max-width: 380px) {
+  .site-header .account-toggle[data-signed-out=true] { width: 44px; padding: 0; }
+  .site-header [data-account-signin] { display: none; }
+}
 main { min-height: 65vh; }
 .section { width: min(1080px, calc(100% - 72px)); }
 .app-page-heading { padding-block: 30px 12px; }
@@ -286,8 +315,18 @@ body.has-player { padding-bottom: calc(208px + var(--safe-bottom)); }
   .nav-menu-toggle { display: none; }
   .nav-overflow-menu, .nav-overflow[data-menu-open=true] .nav-overflow-menu { display: flex; position: static; width: auto; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
   .nav-overflow-menu a, .nav-overflow-menu button { padding: 8px 12px; font-size: 14px; font-weight: 600; }
-  .theme-setting { gap: 0; padding: 0; font-size: 11px; }
-  .theme-setting select { width: 150px; min-height: 44px; font-size: 14px; }
+  .theme-setting {
+    position: relative; display: grid; place-items: center; padding: 0; width: 44px; height: 44px;
+    border: 1px solid var(--line); border-radius: 50%; background: var(--panel);
+  }
+  .theme-setting::before {
+    content: ""; width: 17px; height: 17px; border-radius: 50%; border: 2px solid currentColor;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  }
+  .theme-setting > span { display: none; }
+  .theme-setting select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); min-height: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+  .theme-setting:hover { background: var(--accent-soft); }
+  .theme-setting:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 }
 @media (min-width: 901px) { body.has-player { padding-bottom: 140px; } }
 @media (max-width: 900px) {

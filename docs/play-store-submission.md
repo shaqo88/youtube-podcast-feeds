@@ -1,5 +1,7 @@
 # Torah Pod Google Play submission
 
+Use the [five-language listing and release notes for 0.6.1](play-listing-0.6.1.md) for the current candidate. The October notes below describe the earlier 0.5.0 release.
+
 Current as of 2026-10-14. The private intake repository's
 `docs/google-play/PRODUCTION_RELEASE_CHECKLIST.md` is the production decision
 record. This public note records only nonprivate implementation facts and copy.

@@ -2,6 +2,8 @@
 import re
 from pathlib import Path
 
+from .site import language_picker
+
 SELECT = ('<label class="theme-setting"><span data-i18n="language">שפת הממשק</span>'
           '<select data-language-select aria-label="שפת הממשק" data-i18n-aria="language">'
           '<option value="he">עברית</option><option value="en">English</option>'
@@ -25,6 +27,13 @@ def upgrade_retained_pages(public: Path, asset_version: str, build_id: str):
                                      f'<script src="{m[1]}app.js?v={asset_version}"'), text)
             if "assets/messages.js" not in text:
                 raise ValueError(f"Missing app script: {path}")
+        if 'class="language-picker"' not in text:
+            # Early episode pages used a native details menu instead of a div.
+            menu = re.search(r'<(?:div|details) class="nav-overflow">', text)
+            if not menu or SELECT not in text:
+                raise ValueError(f"Missing retained header controls: {path}")
+            text = re.sub(r"[ \t]*" + re.escape(SELECT), "", text, count=1)
+            text = text.replace(menu[0], language_picker() + "\n        " + menu[0], 1)
         # Pages absent from the index keep their original publisher and player data.
         text = re.sub(r'((?:src|href)="(?:\.\./)+assets/[\w.-]+\?v=)[a-zA-Z0-9]+(?=")',
                       lambda m: m[1] + asset_version, text)

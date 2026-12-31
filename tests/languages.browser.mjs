@@ -26,15 +26,36 @@ try {
   const context = await browser.newContext({ viewport: { width: 320, height: 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
   async function language(code) {
-    await page.locator("[data-nav-menu-toggle]").click();
+    assert.equal(await page.locator("[data-language-select]").isVisible(), true);
     await page.locator("[data-language-select]").selectOption(code);
-    await page.locator("[data-nav-menu-toggle]").click();
+    assert.equal(await page.locator("[data-language-code]").textContent(), code.toUpperCase());
+    assert.equal(await page.locator("[data-nav-menu-toggle]").getAttribute("aria-expanded"), "false");
     assert.equal(await page.locator("html").getAttribute("lang"), code);
     assert.equal(await page.locator("html").getAttribute("dir"), code === "he" ? "rtl" : "ltr");
   }
   const visible = () => page.locator("[data-explore-grid] [data-show-card]:visible").count();
   await page.goto(origin + "/explore/");
   assert.equal(await visible(), 23);
+  for (const width of [320, 390, 430, 1280]) {
+    await page.setViewportSize({width, height: 844});
+    for (const code of ["fr", "es", "he"]) {
+      await language(code);
+      const header = await page.locator(".site-header").boundingBox();
+      const globe = await page.locator("[data-language-select]").boundingBox();
+      assert.ok(header.height <= 80, `Header wrapped at ${width}px in ${code}`);
+      assert.ok(globe.width >= 44 && globe.height >= 44);
+      assert.equal(await page.locator("[data-language-code]").isVisible(), width > 600);
+      assert.equal(await page.locator("[data-language-select]").evaluate(select => {
+        const {x,y,width,height} = select.getBoundingClientRect();
+        return document.elementFromPoint(x + width / 2, y + height / 2) === select;
+      }), true);
+    }
+  }
+  const theme = page.locator("[data-theme-select]");
+  await theme.selectOption("dark");
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  await theme.selectOption("system");
+  await page.setViewportSize({width: 320, height: 844});
   for (const [code, count] of [["en",4],["ru",2],["fr",2],["es",3],["he",23]]) {
     await language(code);
     assert.equal(await visible(), count);
@@ -259,7 +280,6 @@ try {
   tab.setDefaultTimeout(12000);
   await tab.goto(origin + "/explore/");
   await tab.waitForFunction(() => navigator.serviceWorker.controller);
-  await tab.locator("[data-nav-menu-toggle]").click();
   await tab.locator("[data-language-select]").selectOption("ru");
   await tab.goto(origin + "/tora-cast/");
   const href = await tab.locator("main a[href*='/episodes/'], main a[href^='episodes/']").first().getAttribute("href");

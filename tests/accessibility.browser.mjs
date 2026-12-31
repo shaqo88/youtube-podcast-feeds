@@ -182,12 +182,11 @@ try {
       assert.equal(await link.getAttribute('aria-label'),await link.evaluate(e=>e.closest('[data-show-card]').dataset.showTitle));
     }
     for (const language of ['en','ru','fr','es','he','en']) {
-      const toggle=page.locator('[data-nav-menu-toggle]');
-      if(await toggle.isVisible()) await toggle.click();
+      assert.ok(await page.locator('[data-language-select]').isVisible());
       await page.locator('[data-language-select]').selectOption(language);
       assert.equal(await page.locator('html').getAttribute('lang'),language);
       assert.equal(await page.locator('html').getAttribute('dir'),language==='he'?'rtl':'ltr');
-      if(await toggle.isVisible()) await toggle.click();
+      assert.equal(await page.locator('[data-language-code]').textContent(),language.toUpperCase());
     }
     assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
     await noOverflow(page);await axe(page,'English desktop search');
