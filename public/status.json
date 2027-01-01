@@ -1,7 +1,7 @@
 {
   "generated_at": "2027-01-01T00:00:00Z",
   "show_count": 34,
-  "episode_count": 17739,
+  "episode_count": 17746,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -38,16 +38,43 @@
       "feed_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
       "website_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
       "platforms": {},
-      "episode_count": 3676,
+      "episode_count": 3682,
       "latest_episode": {
-        "title": "Rab Yosef Birch - Parashat Shemot 5786",
+        "title": "Rab Sally Zaed - Libro de Shemot: La energía del nombre",
         "published": "20270101",
-        "url": "https://www.ivoox.com/rab-yosef-birch-parashat-shemot-5786_mf_186153803_feed_1.mp3"
+        "url": "https://www.ivoox.com/rab-sally-zaed-libro-shemot-la_mf_186181674_feed_1.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "hshychh-rav-menachem-dvbrvskyn",
+      "enabled": true,
+      "title": "השיחה, הרב מנחם דוברוסקין",
+      "author": "Project Likkutei Sichos",
+      "feed_url": "https://feeds.captivate.fm/mainshiurhe/",
+      "website_url": "https://mainshiurhe.captivate.fm",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%A9%D7%99%D7%97%D7%94-%D7%94%D7%A8%D7%91-%D7%9E%D7%A0%D7%97%D7%9D-%D7%93%D7%95%D7%91%D7%A8%D7%95%D7%A1%D7%A7%D7%99%D7%9F/id1497012073?uo=4"
+      },
+      "episode_count": 200,
+      "latest_episode": {
+        "title": "חלק כו, וארא ב' - הרב מנחם דוברוסקין",
+        "published": "20270101",
+        "url": "https://episodes.captivate.fm/episode/719a1bb2-09ff-4dd5-8ed9-e7443229ad02.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.captivate.fm/mainshiurhe/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -148,12 +175,37 @@
       "latest_episode": {
         "title": "Tanya: Chapter 12 - Part 4",
         "published": "20270101",
-        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4999331.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830337394&sig=jBE1VlPLR7ZbUI4JJF%2fpbX1%2fxKc%3d"
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4999331.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830359028&sig=KTSl2AuccaERuWRJ24Z0i1hSTYk%3d"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "yy-jacobson-all-classes",
+      "enabled": true,
+      "title": "Rabbi YY Jacobson — All Classes",
+      "author": "Rabbi YY Jacobson",
+      "feed_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
+      "website_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
+      "platforms": {},
+      "episode_count": 1591,
+      "latest_episode": {
+        "title": "The End of Band-Aid Judaism: Are You Ready to Confront the Core Wound? - Friday: Basi Legani 5727 #1",
+        "published": "20270101",
+        "url": "https://mediafiles.theyeshiva.net/video_file/ytdemo/output/yt_6b37c9022ba6f9.90582648_audio.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -366,31 +418,6 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.castos.com/q4kp1",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "yy-jacobson-all-classes",
-      "enabled": true,
-      "title": "Rabbi YY Jacobson — All Classes",
-      "author": "Rabbi YY Jacobson",
-      "feed_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
-      "website_url": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
-      "platforms": {},
-      "episode_count": 1590,
-      "latest_episode": {
-        "title": "When Death Becomes Life and You Discover the Only “I” that Ever Existed - Review Maamar Yafeh Sha'ah Achas - Part 2",
-        "published": "20261230",
-        "url": "https://mediafiles.theyeshiva.net/video_file/10075/yafa_sha_achas_-_review_part_2_audio.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://portal.theyeshiva.net/api/itunes/podcasts/33",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -678,33 +705,6 @@
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/113df5958/podcast/rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "hshychh-rav-menachem-dvbrvskyn",
-      "enabled": true,
-      "title": "השיחה, הרב מנחם דוברוסקין",
-      "author": "Project Likkutei Sichos",
-      "feed_url": "https://feeds.captivate.fm/mainshiurhe/",
-      "website_url": "https://mainshiurhe.captivate.fm",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%A9%D7%99%D7%97%D7%94-%D7%94%D7%A8%D7%91-%D7%9E%D7%A0%D7%97%D7%9D-%D7%93%D7%95%D7%91%D7%A8%D7%95%D7%A1%D7%A7%D7%99%D7%9F/id1497012073?uo=4"
-      },
-      "episode_count": 200,
-      "latest_episode": {
-        "title": "חלק כו, שמות ג' - הרב מנחם דוברוסקין",
-        "published": "20261225",
-        "url": "https://episodes.captivate.fm/episode/d2f8e9dd-f144-4858-9a93-b541e897f378.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.captivate.fm/mainshiurhe/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
