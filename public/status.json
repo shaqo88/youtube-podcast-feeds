@@ -1,7 +1,7 @@
 {
   "generated_at": "2027-01-01T00:00:00Z",
   "show_count": 34,
-  "episode_count": 17734,
+  "episode_count": 17739,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -13,11 +13,11 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1943,
+      "episode_count": 1946,
       "latest_episode": {
-        "title": "לא נעים, לא נורא - זה יעבור! 🌅 הרב יצחק פנגר • פרשת שמות תשפ״ז (2027) | עלונימייל",
+        "title": "מכרו את יוסף לעבד - ודווקא כך נהיה מלך? 👑 הרב ברוך רוזנבלום • פרשת שמות תשפ״ז (2027) | עלונימייל",
         "published": "20270101",
-        "url": "https://media.transistor.fm/a0d8bb06/43d8307b.mp3"
+        "url": "https://media.transistor.fm/95a7e463/6a22265f.mp3"
       },
       "sources": [
         {
@@ -48,6 +48,60 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "hynvka-rav-shlmh-yhvdh-bary",
+      "enabled": true,
+      "title": "הינוקא - הרב שלמה יהודה בארי",
+      "author": "הינוקא",
+      "feed_url": "https://anchor.fm/s/fe83d818/podcast/rss",
+      "website_url": "https://podcasters.spotify.com/pod/show/---9258",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
+      },
+      "episode_count": 196,
+      "latest_episode": {
+        "title": "המקובל הנודע רבי אברהם דוגר אצל הגאון הינוקא | איך נכון ללמוד קבלה וכתבי האריז\"ל? (המפגש המלא)",
+        "published": "20270101",
+        "url": "https://anchor.fm/s/fe83d818/podcast/play/132742949/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-31%2F441213682-44100-2-c6980afb9da0d.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/fe83d818/podcast/rss",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "shyavry-chsydvt-al-frsht-hshbva-rav-tmyr-kstyal",
+      "enabled": true,
+      "title": "שיעורי חסידות על פרשת השבוע | הרב תמיר קסטיאל",
+      "author": "בית חב״ד קטמון",
+      "feed_url": "https://anchor.fm/s/10f912bec/podcast/rss",
+      "website_url": "https://podcasters.spotify.com/pod/show/--95974",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA-%D7%A2%D7%9C-%D7%A4%D7%A8%D7%A9%D7%AA-%D7%94%D7%A9%D7%91%D7%95%D7%A2-%D7%94%D7%A8%D7%91-%D7%AA%D7%9E%D7%99%D7%A8-%D7%A7%D7%A1%D7%98%D7%99%D7%90%D7%9C/id1883473749?uo=4"
+      },
+      "episode_count": 24,
+      "latest_episode": {
+        "title": "למה משה רבנו היה חייב להיוולד בנס? | פרשת שמות | הרב תמיר קסטיאל",
+        "published": "20270101",
+        "url": "https://anchor.fm/s/10f912bec/podcast/play/132767978/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2027-0-1%2F888d4000-06f6-dcda-6f9e-131899812909.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://anchor.fm/s/10f912bec/podcast/rss",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -94,39 +148,12 @@
       "latest_episode": {
         "title": "Tanya: Chapter 12 - Part 4",
         "published": "20270101",
-        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4999331.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830315782&sig=WlFjHzClg7xUJEua%2bZFX84HMpr4%3d"
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4999331.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830337394&sig=jBE1VlPLR7ZbUI4JJF%2fpbX1%2fxKc%3d"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "hynvka-rav-shlmh-yhvdh-bary",
-      "enabled": true,
-      "title": "הינוקא - הרב שלמה יהודה בארי",
-      "author": "הינוקא",
-      "feed_url": "https://anchor.fm/s/fe83d818/podcast/rss",
-      "website_url": "https://podcasters.spotify.com/pod/show/---9258",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%94%D7%99%D7%A0%D7%95%D7%A7%D7%90-%D7%94%D7%A8%D7%91-%D7%A9%D7%9C%D7%9E%D7%94-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%91%D7%90%D7%A8%D7%99/id1789046075?uo=4"
-      },
-      "episode_count": 195,
-      "latest_episode": {
-        "title": "הינוקא -\"בכוח התורה תתרפא עכשיו\" תיעוד מבהיל שנלכד במצלמה. יום קודם החלטה על ניתוח הסתיימו שנות סבל.",
-        "published": "20261231",
-        "url": "https://anchor.fm/s/fe83d818/podcast/play/132015005/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-22%2F440248142-44100-2-119939970343d8.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://anchor.fm/s/fe83d818/podcast/rss",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -160,6 +187,33 @@
           "delivery_mode": "",
           "scan_limit_per_tab": 300,
           "max_episodes_per_run": 15
+        }
+      ]
+    },
+    {
+      "slug": "shyavr-bayvn-abryt",
+      "enabled": true,
+      "title": "שיעור בעיון עברית",
+      "author": "Project Likkutei Sichos",
+      "feed_url": "https://feeds.captivate.fm/iyunhebrew/",
+      "website_url": "https://iyunhebrew.captivate.fm",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8-%D7%91%D7%A2%D7%99%D7%95%D7%9F-%D7%A2%D7%91%D7%A8%D7%99%D7%AA/id1578330156?uo=4"
+      },
+      "episode_count": 200,
+      "latest_episode": {
+        "title": "לא גיליתי את עצמי - הרב שאול רייצס - ליקוטי שיחות חלק ל''א שיחה א' לפרשת וארא",
+        "published": "20261231",
+        "url": "https://episodes.captivate.fm/episode/39a32989-5365-45ae-9474-a9b81fc26f61.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.captivate.fm/iyunhebrew/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
         }
       ]
     },
@@ -605,33 +659,6 @@
       ]
     },
     {
-      "slug": "shyavr-bayvn-abryt",
-      "enabled": true,
-      "title": "שיעור בעיון עברית",
-      "author": "Project Likkutei Sichos",
-      "feed_url": "https://feeds.captivate.fm/iyunhebrew/",
-      "website_url": "https://iyunhebrew.captivate.fm",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8-%D7%91%D7%A2%D7%99%D7%95%D7%9F-%D7%A2%D7%91%D7%A8%D7%99%D7%AA/id1578330156?uo=4"
-      },
-      "episode_count": 200,
-      "latest_episode": {
-        "title": "הרמב״ם ואדמו''ר הזקן נפגשים - הרב שאול רייצס לקו\"ש חלק כו כ כד טבת",
-        "published": "20261226",
-        "url": "https://episodes.captivate.fm/episode/d35b9151-62e4-415b-a983-2e709227320b.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.captivate.fm/iyunhebrew/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
       "slug": "dbr-mlchvt-rav-gynzbvrg",
       "enabled": true,
       "title": "דבר מלכות • הרב גינזבורג",
@@ -784,33 +811,6 @@
         {
           "type": "existing_feed",
           "identity": "https://anchor.fm/s/105140324/podcast/rss",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "shyavry-chsydvt-al-frsht-hshbva-rav-tmyr-kstyal",
-      "enabled": true,
-      "title": "שיעורי חסידות על פרשת השבוע | הרב תמיר קסטיאל",
-      "author": "בית חב״ד קטמון",
-      "feed_url": "https://anchor.fm/s/10f912bec/podcast/rss",
-      "website_url": "https://podcasters.spotify.com/pod/show/--95974",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA-%D7%A2%D7%9C-%D7%A4%D7%A8%D7%A9%D7%AA-%D7%94%D7%A9%D7%91%D7%95%D7%A2-%D7%94%D7%A8%D7%91-%D7%AA%D7%9E%D7%99%D7%A8-%D7%A7%D7%A1%D7%98%D7%99%D7%90%D7%9C/id1883473749?uo=4"
-      },
-      "episode_count": 23,
-      "latest_episode": {
-        "title": "מה יש מעל השכל? הסוד של ניסוך המים בסוכות | הרב תמיר קסטיאל",
-        "published": "20260925",
-        "url": "https://anchor.fm/s/10f912bec/podcast/play/126280884/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-25%2F9b2a359d-f7f4-576b-fb96-79df904c72ba.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://anchor.fm/s/10f912bec/podcast/rss",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
