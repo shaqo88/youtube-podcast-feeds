@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T00:00:00Z",
+  "generated_at": "2027-01-01T00:00:00Z",
   "show_count": 34,
-  "episode_count": 17725,
+  "episode_count": 17734,
   "shows": [
     {
       "slug": "alvnymyyl-alonimail",
@@ -13,11 +13,11 @@
       "platforms": {
         "apple": "https://podcasts.apple.com/il/podcast/%D7%A2%D7%9C%D7%95%D7%A0%D7%99%D7%9E%D7%99%D7%99%D7%9C-alonimail/id1801552536?uo=4"
       },
-      "episode_count": 1942,
+      "episode_count": 1943,
       "latest_episode": {
-        "title": "פרעה לא פחד מהמכות - הוא פחד שתאמינו? 🧱 הרב אשר דרוק • פרשת שמות תשפ״ז (2027) | עלונימייל",
-        "published": "20261231",
-        "url": "https://media.transistor.fm/af6f3e43/77fc70a7.mp3"
+        "title": "לא נעים, לא נורא - זה יעבור! 🌅 הרב יצחק פנגר • פרשת שמות תשפ״ז (2027) | עלונימייל",
+        "published": "20270101",
+        "url": "https://media.transistor.fm/a0d8bb06/43d8307b.mp3"
       },
       "sources": [
         {
@@ -38,16 +38,68 @@
       "feed_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
       "website_url": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
       "platforms": {},
-      "episode_count": 3669,
+      "episode_count": 3676,
       "latest_episode": {
-        "title": "Rab Shlomo Benhamu - El secreto de Elhanan #4",
-        "published": "20261231",
-        "url": "https://www.ivoox.com/rab-shlomo-benhamu-el-secreto-elhanan_mf_186110700_feed_1.mp3"
+        "title": "Rab Yosef Birch - Parashat Shemot 5786",
+        "published": "20270101",
+        "url": "https://www.ivoox.com/rab-yosef-birch-parashat-shemot-5786_mf_186153803_feed_1.mp3"
       },
       "sources": [
         {
           "type": "existing_feed",
           "identity": "https://feeds.ivoox.com/feed_fg_f12013128_filtro_1.xml",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "shyavry-rav-nchmnsvn",
+      "enabled": true,
+      "title": "שיעורי הרב נחמנסון",
+      "author": "הרב יהודה לייב נחמנסון",
+      "feed_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "website_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+      "platforms": {
+        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
+      },
+      "episode_count": 785,
+      "latest_episode": {
+        "title": "מים קרים ממיניבר בשבת - מה כבר יכול להיות אסור בזה?▪️הרב נחמנסון▪️(בית מנחם כפר חב\"ד)",
+        "published": "20270101",
+        "url": "https://media.transistor.fm/584df87d/27c239e3.mp3"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
+    {
+      "slug": "tanya-rabbi-gordon",
+      "enabled": true,
+      "title": "Tanya With Rabbi Gordon",
+      "author": "Rabbi Gordon",
+      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "platforms": {},
+      "episode_count": 21,
+      "latest_episode": {
+        "title": "Tanya: Chapter 12 - Part 4",
+        "published": "20270101",
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4999331.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830315782&sig=WlFjHzClg7xUJEua%2bZFX84HMpr4%3d"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
@@ -108,58 +160,6 @@
           "delivery_mode": "",
           "scan_limit_per_tab": 300,
           "max_episodes_per_run": 15
-        }
-      ]
-    },
-    {
-      "slug": "shyavry-rav-nchmnsvn",
-      "enabled": true,
-      "title": "שיעורי הרב נחמנסון",
-      "author": "הרב יהודה לייב נחמנסון",
-      "feed_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-      "website_url": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-      "platforms": {
-        "apple": "https://podcasts.apple.com/il/podcast/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%94%D7%A8%D7%91-%D7%A0%D7%97%D7%9E%D7%A0%D7%A1%D7%95%D7%9F/id1836003074?uo=4"
-      },
-      "episode_count": 784,
-      "latest_episode": {
-        "title": "הפועל גנב ציוד בשווי 10,000 שקל – האם בעל הבית חייב לשלם לנגנב?▪️הרב נחמנסון▪️(שטיינבאך שול כפ\"ח)",
-        "published": "20261231",
-        "url": "https://media.transistor.fm/15673ddf/27081675.mp3"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "tanya-rabbi-gordon",
-      "enabled": true,
-      "title": "Tanya With Rabbi Gordon",
-      "author": "Rabbi Gordon",
-      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-      "platforms": {},
-      "episode_count": 21,
-      "latest_episode": {
-        "title": "Tanya: Chapter 12 - Part 3",
-        "published": "20261231",
-        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4996625.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830294244&sig=aAxWQ6lhkZsVlAShYy0IKTwtkuE%3d"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
         }
       ]
     },
@@ -329,7 +329,7 @@
       "platforms": {},
       "episode_count": 1590,
       "latest_episode": {
-        "title": "When death becomes life and you discover the only “I” that ever existed - Review Maamar Yafeh Sha'ah Achas - Part 2",
+        "title": "When Death Becomes Life and You Discover the Only “I” that Ever Existed - Review Maamar Yafeh Sha'ah Achas - Part 2",
         "published": "20261230",
         "url": "https://mediafiles.theyeshiva.net/video_file/10075/yafa_sha_achas_-_review_part_2_audio.mp3"
       },
