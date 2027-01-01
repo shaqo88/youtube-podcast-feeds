@@ -103,7 +103,10 @@ jobs:
         with:
           packages: platform-tools
       - run: sdkmanager "build-tools;36.0.0"
-      - run: python -m pip install google-auth==2.56.2 requests==2.34.2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.15'
+      - run: python -m pip install google-auth==2.62.0 requests==2.34.2
       - name: Verify current Play signing certificate without publishing
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}

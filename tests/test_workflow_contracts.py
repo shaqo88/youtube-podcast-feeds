@@ -161,7 +161,7 @@ class WorkflowContractTests(unittest.TestCase):
             for step in workflow["jobs"]["sync"]["steps"]
             if str(step.get("uses", "")).startswith("actions/setup-node@")
         )
-        self.assertEqual(setup_node["with"]["node-version"], "22")
+        self.assertEqual(setup_node["with"]["node-version"], "26")
         self.assertRegex(
             setup_node["uses"],
             r"^actions/setup-node@[0-9a-f]{40}$",
