@@ -20,7 +20,7 @@ jobs:
     environment: accounts-${{ matrix.account-environment }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
@@ -39,7 +39,7 @@ jobs:
           echo '### Account identity readiness' >> "$GITHUB_STEP_SUMMARY"
           echo 'Not run on pull requests. Credential-backed preview and production identity checks run only on trusted main; this PR result does not establish identity readiness.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
       - name: Install locked JavaScript dependencies
