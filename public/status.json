@@ -1,8 +1,33 @@
 {
-  "generated_at": "2027-01-01T00:00:00Z",
+  "generated_at": "2027-01-02T00:00:00Z",
   "show_count": 34,
   "episode_count": 17747,
   "shows": [
+    {
+      "slug": "tanya-rabbi-gordon",
+      "enabled": true,
+      "title": "Tanya With Rabbi Gordon",
+      "author": "Rabbi Gordon",
+      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+      "platforms": {},
+      "episode_count": 21,
+      "latest_episode": {
+        "title": "Tanya: Chapter 12 - Part 5",
+        "published": "20270102",
+        "url": "https://http-vod-cdn.chabad.org/api/utils/file/5009017.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830402190&sig=n4n1TpxkO0%2bkJ3P%2fHf6%2b9L0%2bLqI%3d"
+      },
+      "sources": [
+        {
+          "type": "existing_feed",
+          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
+          "start_date": "1900-01-01",
+          "delivery_mode": "linked",
+          "scan_limit_per_tab": null,
+          "max_episodes_per_run": null
+        }
+      ]
+    },
     {
       "slug": "alvnymyyl-alonimail",
       "enabled": true,
@@ -156,31 +181,6 @@
         {
           "type": "existing_feed",
           "identity": "https://feeds.transistor.fm/19817b21-c5ce-432b-82f9-37e81dfa7eff",
-          "start_date": "1900-01-01",
-          "delivery_mode": "linked",
-          "scan_limit_per_tab": null,
-          "max_episodes_per_run": null
-        }
-      ]
-    },
-    {
-      "slug": "tanya-rabbi-gordon",
-      "enabled": true,
-      "title": "Tanya With Rabbi Gordon",
-      "author": "Rabbi Gordon",
-      "feed_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-      "website_url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
-      "platforms": {},
-      "episode_count": 21,
-      "latest_episode": {
-        "title": "Tanya: Chapter 12 - Part 4",
-        "published": "20270101",
-        "url": "https://http-vod-cdn.chabad.org/api/utils/file/4999331.mp3?id=4A665C2C-D81B-4313-999C-3D24CB22911E&ts=1830380685&sig=b1rn7OMaOKEX5JKvj7fExJuKaIo%3d"
-      },
-      "sources": [
-        {
-          "type": "existing_feed",
-          "identity": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/",
           "start_date": "1900-01-01",
           "delivery_mode": "linked",
           "scan_limit_per_tab": null,
